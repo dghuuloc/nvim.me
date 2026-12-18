@@ -157,3 +157,13 @@ vim.api.nvim_buf_create_user_command(bufnr, "A", function()
     vim.notify("Alternate not found: " .. alt, vim.log.levels.WARN)
   end
 end, { desc = "goto alternate (test ↔ impl)" })
+
+-- ── Execute selected Python code ────────────────────────────────────
+vim.keymap.set("v", "<leader>r", function()
+    vim.cmd('normal! "xy')
+    vim.cmd('new')
+    vim.cmd('put x')
+    vim.cmd('w !python')
+    vim.cmd('bd!')
+end, { desc = "Run selected Python code" })
+
