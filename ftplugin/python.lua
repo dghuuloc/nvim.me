@@ -167,3 +167,9 @@ vim.keymap.set("v", "<leader>r", function()
     vim.cmd('bd!')
 end, { desc = "Run selected Python code" })
 
+-- ── Execute Python file ────────────────────────────────────
+vim.keymap.set("n", "<leader>r", function()
+    vim.cmd("write")
+    vim.cmd("!python %")
+end, { desc = "Run current Python file" })
+
