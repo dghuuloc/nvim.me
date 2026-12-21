@@ -225,7 +225,8 @@ vim.g.gruvbox_material_enable_italic = 1
 vim.g.gruvbox_material_better_performance = 1
 
 local loaded, err = pcall(function()
-  vim.cmd("silent colorscheme gruvbox-material")
+  -- vim.cmd("silent colorscheme gruvbox-material")
+  vim.cmd("silent colorscheme nord")
 end)
 
 if not loaded then
