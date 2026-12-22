@@ -63,18 +63,21 @@ local nord = {
 }
 
 -- Configuration
-local function is_enabled(value)
+local function is_enabled(value, default)
+  if value == nil then
+    value = default
+  end
+
   return value == true or value == 1
 end
 
-local function is_disabled(value)
-  return value == false or value == 0
-end
+local italic_default =
+  vim.fn.has("gui_running") == 1 or vim.env.TERM_ITALICS == "true"
 
 local config = {
   -- General
-  contrast = is_enabled(vim.g.nord_contrast),
-  cursorline_transparent = is_enabled(vim.g.nord_cursorline_transparent),
+  contrast = is_enabled(vim.g.nord_contrast, false),
+  cursorline_transparent = is_enabled(vim.g.nord_cursorline_transparent, false),
 
   -- Editor
   cursor_line_number_background =
@@ -92,8 +95,12 @@ local config = {
   underline = is_enabled(vim.g.nord_underline, true),
 
   -- Syntax
-  italicize_comments = is_enabled(vim.g.nord_italicize_comments, false),
+  italicize_comments =
+    is_enabled(vim.g.nord_italicize_comments, false),
 
+  -- Diff
+  uniform_diff_background =
+    is_enabled(vim.g.nord_uniform_diff_background, true),
 }
 
 -- ---------------------------------------------------------------------------
