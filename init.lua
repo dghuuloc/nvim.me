@@ -135,12 +135,6 @@ vim.pack.add({
   --- #Fexptr file explorer
   { src = "https://github.com/dghuuloc/fexptr.nvim" },
 
-  --- #Colorscheme
-  {
-    src = "https://github.com/sainnhe/gruvbox-material",
-    name = "gruvbox-material",
-  },
-
   --- #Treesitter
   {
     src = "https://github.com/nvim-treesitter/nvim-treesitter",
@@ -217,26 +211,7 @@ require("me.dap")
 -- ── Gruvbox Material Colorscheme ─────────────────────────────
 vim.opt.background = "dark"
 vim.opt.termguicolors = true
-
-vim.g.gruvbox_material_background = "hard"
-vim.g.gruvbox_material_foreground = "original"
-vim.g.gruvbox_material_enable_bold = 1
-vim.g.gruvbox_material_enable_italic = 1
-vim.g.gruvbox_material_better_performance = 1
-
-local loaded, err = pcall(function()
-  -- vim.cmd("silent colorscheme gruvbox-material")
-  vim.cmd("silent colorscheme nord")
-end)
-
-if not loaded then
-  vim.notify(
-    "Failed to load gruvbox-material:\n" .. tostring(err),
-    vim.log.levels.ERROR
-  )
-
-  vim.cmd.colorscheme("unokai")
-end
+vim.cmd.colorscheme("nord")
 
 -- ── fexptr file explorer ──────────────────────────────────────────────────────
 local ok_fex, fex = pcall(require, "fexptr")
