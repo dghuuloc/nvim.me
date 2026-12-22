@@ -211,6 +211,20 @@ require("me.dap")
 -- ── Gruvbox Material Colorscheme ─────────────────────────────
 vim.opt.background = "dark"
 vim.opt.termguicolors = true
+
+-- Nord configuration
+vim.g.nord_cursor_line_number_background = true
+vim.g.nord_uniform_status_lines = true
+vim.g.nord_bold_vertical_split_line = false
+
+-- Attributes
+vim.g.nord_bold = true
+vim.g.nord_italic = true
+vim.g.nord_underline = true
+
+-- Syntax
+vim.g.nord_italicize_comments = true
+
 vim.cmd.colorscheme("nord")
 
 -- ── fexptr file explorer ──────────────────────────────────────────────────────
