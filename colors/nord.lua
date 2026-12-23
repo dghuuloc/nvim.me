@@ -659,7 +659,7 @@ hi("vimUserFunc", { link = "Function" })
 
 -- XML
 hi("xmlAttrib", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
-hi("xmlCdataStart", { fg = nord.nord3_gui_bright, ctermfg = nord.nord3_term, bold = config.bold, cterm = { bold = config.bold }, })
+hi("xmlCdataStart", { fg = nord.nord3_gui_, ctermfg = nord.nord3_term, bold = config.bold, cterm = { bold = config.bold }, })
 hi("xmlNamespace", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
 
 -- XML Links
@@ -678,25 +678,26 @@ hi("yamlBlockMappingKey", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
 hi("yamlBool", { link = "Keyword" })
 hi("yamlDocumentStart", { link = "Keyword" })
 
--- Neovim
-if vim.fn.has("nvim") == 1 then
-  -- LSP
-  hi("LspCodeLens", { fg = nord.nord3_gui_bright, ctermfg = nord.nord3_term, })
+-- LSP
+hi("LspCodeLens", { fg = nord.nord3_gui_, ctermfg = nord.nord3_term, })
+hi("LspReferenceText", { bg = nord.nord1_gui, ctermbg = nord.nord1_term })
+hi("LspReferenceRead", { bg = nord.nord1_gui, ctermbg = nord.nord1_term })
+hi("LspReferenceWrite", { bg = nord.nord1_gui, ctermbg = nord.nord1_term })
+hi("LspSignatureActiveParameter", { fg = nord.nord13_gui, ctermfg = nord.nord13_term, bold = config.bold, })
 
-  if vim.fn.has("nvim-0.5") == 1 then
-    hi("LspDiagnosticsDefaultWarning", { fg = nord.nord13_gui, ctermfg = nord.nord13_term, })
-    hi("LspDiagnosticsDefaultError", { fg = nord.nord11_gui, ctermfg = nord.nord11_term, })
-    hi("LspDiagnosticsDefaultInformation", { fg = nord.nord8_gui, ctermfg = nord.nord8_term, })
-    hi("LspDiagnosticsDefaultHint", { fg = nord.nord10_gui, ctermfg = nord.nord10_term, })
-    hi("LspDiagnosticsUnderlineWarning", { fg = nord.nord13_gui, ctermfg = nord.nord13_term, undercurl = true, cterm = { underline = config.underline }, })
-    hi("LspDiagnosticsUnderlineError", { fg = nord.nord11_gui, ctermfg = nord.nord11_term, undercurl = true, cterm = { underline = config.underline }, })
-    hi("LspDiagnosticsUnderlineInformation", { fg = nord.nord8_gui, ctermfg = nord.nord8_term, undercurl = true, cterm = { underline = config.underline }, })
-    hi("LspDiagnosticsUnderlineHint", { fg = nord.nord10_gui, ctermfg = nord.nord10_term, undercurl = true, cterm = { underline = config.underline }, })
-  end
+-- Diagnostics
+hi("DiagnosticWarn", { fg = nord.nord13_gui, ctermfg = nord.nord13_term })
+hi("DiagnosticError", { fg = nord.nord11_gui, ctermfg = nord.nord11_term })
+hi("DiagnosticInfo", { fg = nord.nord8_gui, ctermfg = nord.nord8_term })
+hi("DiagnosticHint", { fg = nord.nord10_gui, ctermfg = nord.nord10_term })
 
-  -- Gitsigns
-  hi("GitSignsCurrentLineBlame", { link = "Comment" })
-end
+hi("DiagnosticUnderlineWarn", { undercurl = true, sp = nord.nord13_gui })
+hi("DiagnosticUnderlineError", { undercurl = true, sp = nord.nord11_gui })
+hi("DiagnosticUnderlineInfo", { undercurl = true, sp = nord.nord8_gui })
+hi("DiagnosticUnderlineHint", { undercurl = true, sp = nord.nord10_gui })
+
+-- Gitsigns
+hi("GitSignsCurrentLineBlame", { link = "Comment" })
 
 -- vim-pandoc/vim-pandoc-syntax
 hi("pandocDefinitionBlockTerm", { fg = nord.nord7_gui, ctermfg = nord.nord7_term, italic = config.italic, cterm = { italic = config.italic }, })
