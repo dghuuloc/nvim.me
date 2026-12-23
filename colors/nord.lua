@@ -111,35 +111,35 @@ local config = {
 if config.contrast then
   nord.sidebar = nord.nord1_gui
   nord.float = nord.nord1_gui
-
-  local group = vim.api.nvim_create_augroup("nord", {
-    clear = true,
-  })
-
-  vim.api.nvim_create_autocmd("ColorScheme", {
-    group = group,
-    callback = function()
-      if vim.g.colors_name ~= "nord" then
-        vim.api.nvim_del_augroup_by_id(group)
-      end
-    end,
-  })
-
-  vim.api.nvim_create_autocmd("TermOpen", {
-    group = group,
-    command = "setlocal winhighlight=Normal:NormalFloat,SignColumn:NormalFloat",
-  })
-
-  vim.api.nvim_create_autocmd("FileType", {
-    group = group,
-    pattern = { "packer", "qf" },
-    command = "setlocal winhighlight=Normal:NormalFloat,SignColumn:NormalFloat",
-  })
-
 else
   nord.sidebar = nord.nord0_gui
   nord.float = nord.nord0_gui
 end
+
+local group = vim.api.nvim_create_augroup("nord", {
+  clear = true,
+})
+
+vim.api.nvim_create_autocmd("ColorScheme", {
+  group = group,
+  callback = function()
+    if vim.g.colors_name ~= "nord" then
+      vim.api.nvim_del_augroup_by_id(group)
+    end
+  end,
+})
+
+vim.api.nvim_create_autocmd("TermOpen", {
+  group = group,
+  command = "setlocal winhighlight=Normal:NormalFloat,SignColumn:NormalFloat",
+})
+
+vim.api.nvim_create_autocmd("FileType", {
+  group = group,
+  pattern = { "packer", "qf" },
+  command = "setlocal winhighlight=Normal:NormalFloat,SignColumn:NormalFloat",
+})
+
 
 -- CursorLine background.
 if config.cursorline_transparent then
@@ -238,7 +238,6 @@ hi("iCursor", { fg = nord.nord0_gui, bg = nord.nord4_gui, ctermbg = "NONE", })
 hi("LineNr", { fg = nord.nord3_gui, bg = "NONE", ctermfg = nord.nord3_term, ctermbg = "NONE", })
 hi("MatchParen", { fg = nord.nord8_gui, bg = nord.nord3_gui, ctermfg = nord.nord8_term, ctermbg = nord.nord3_term, })
 hi("NonText", { fg = nord.nord2_gui, ctermfg = nord.nord3_term, })
-hi("Normal", { fg = nord.nord4_gui, bg = nord.nord0_gui, ctermfg = "NONE", ctermbg = "NONE", })
 hi("Pmenu", { fg = nord.nord4_gui, bg = nord.nord2_gui, ctermfg = "NONE", ctermbg = nord.nord1_term, attr = "NONE" })
 hi("PmenuSbar", { fg = nord.nord4_gui, bg = nord.nord2_gui, ctermfg = "NONE", ctermbg = nord.nord1_term, })
 hi("PmenuSel", { fg = nord.nord8_gui, bg = nord.nord3_gui, ctermfg = nord.nord8_term, ctermbg = nord.nord3_term, })
@@ -328,6 +327,9 @@ hi("TabLineFill", { fg = nord.nord4_gui, bg = nord.nord1_gui, ctermfg = "NONE", 
 hi("TabLineSel", { fg = nord.nord8_gui, bg = nord.nord3_gui, ctermfg = nord.nord8_term, ctermbg = nord.nord3_term, attr = "NONE", })
 
 -- Window
+hi("Normal", { fg = nord.nord4_gui, bg = nord.nord0_gui, ctermfg = "NONE", ctermbg = "NONE", })
+hi("NormalFloat", {  fg = nord.nord4_gui, bg = nord.float, })
+hi("FloatBorder", { fg = nord.nord4_gui, bg = nord.float, })
 hi("Title", { fg = nord.nord4_gui, ctermfg = "NONE", attr = "NONE", })
 
 if config.bold_vertical_split_line == false then
@@ -706,26 +708,6 @@ hi("yamlBlockMappingKey", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
 hi("yamlBool", { link = "Keyword" })
 hi("yamlDocumentStart", { link = "Keyword" })
 
---[[
-  ALE
-  w0rp/ale
-]]
-hi("ALEWarningSign", { fg = nord.nord13_gui, ctermfg = nord.nord13_term, })
-hi("ALEErrorSign", { fg = nord.nord11_gui, ctermfg = nord.nord11_term, })
-hi("ALEWarning", { fg = nord.nord13_gui, ctermfg = nord.nord13_term, undercurl = true, cterm = { underline = config.underline }, })
-hi("ALEError", { fg = nord.nord11_gui, ctermfg = nord.nord11_term, undercurl = true, cterm = { underline = config.underline }, })
-
---[[
-  Coc
-  neoclide/coc.nvim
-]]
-hi("CocWarningHighlight", { fg = nord.nord13_gui, ctermfg = nord.nord13_term, undercurl = true, cterm = { underline = config.underline }, })
-hi("CocErrorHighlight", { fg = nord.nord11_gui, ctermfg = nord.nord11_term, undercurl = true, cterm = { underline = config.underline }, })
-hi("CocWarningSign", { fg = nord.nord13_gui, ctermfg = nord.nord13_term, })
-hi("CocErrorSign", { fg = nord.nord11_gui, ctermfg = nord.nord11_term, })
-hi("CocInfoSign", { fg = nord.nord8_gui, ctermfg = nord.nord8_term, })
-hi("CocHintSign", { fg = nord.nord10_gui, ctermfg = nord.nord10_term, })
-
 -- Neovim
 if vim.fn.has("nvim") == 1 then
   -- LSP
@@ -745,30 +727,6 @@ if vim.fn.has("nvim") == 1 then
   -- Gitsigns
   hi("GitSignsCurrentLineBlame", { link = "Comment" })
 end
-
---[[
-  GitGutter
-  airblade/vim-gitgutter
-]]
-hi("GitGutterAdd", { fg = nord.nord14_gui, ctermfg = nord.nord14_term, })
-hi("GitGutterChange", { fg = nord.nord13_gui, ctermfg = nord.nord13_term, })
-hi("GitGutterChangeDelete", { fg = nord.nord11_gui, ctermfg = nord.nord11_term, })
-hi("GitGutterDelete", { fg = nord.nord11_gui, ctermfg = nord.nord11_term, })
-
---[[
-  Signify
-  mhinz/vim-signify
-]]
-hi("SignifySignAdd", { fg = nord.nord14_gui, ctermfg = nord.nord14_term, })
-hi("SignifySignChange", { fg = nord.nord13_gui, ctermfg = nord.nord13_term, })
-hi("SignifySignChangeDelete", { fg = nord.nord11_gui, ctermfg = nord.nord11_term, })
-hi("SignifySignDelete", { fg = nord.nord11_gui, ctermfg = nord.nord11_term, })
-
---[[
-  Sneak
-  justinmk/vim-sneak
-]]
-hi("Sneak", { link = "Search" })
 
 --[[
   fugitive.vim
@@ -792,13 +750,6 @@ hi("jediFat", { fg = nord.nord8_gui, bg = nord.nord3_gui, ctermfg = nord.nord8_t
 hi("NERDTreeExecFile", { fg = nord.nord7_gui, ctermfg = nord.nord7_term, })
 hi("NERDTreeDirSlash", { link = "Keyword" })
 hi("NERDTreeHelp", { link = "Comment" })
-
---[[
-  CtrlP
-  ctrlpvim/ctrlp.vim
-]]
-hi("CtrlPMatch", { link = "Keyword" })
-hi("CtrlPBufferHid", { link = "Normal" })
 
 --[[
   vim-clap
@@ -851,20 +802,6 @@ hi("plugDeleted", { fg = nord.nord11_gui, ctermbg = nord.nord11_term, })
   kshenoy/vim-signature
 ]]
 hi("SignatureMarkText", { fg = nord.nord8_gui, ctermfg = nord.nord8_term, })
-
---[[
-  vim-startify
-  mhinz/vim-startify
-]]
-hi("StartifyFile", { fg = nord.nord6_gui, ctermfg = nord.nord6_term, })
-hi("StartifyFooter", { fg = nord.nord7_gui, ctermfg = nord.nord7_term, })
-hi("StartifyHeader", { fg = nord.nord8_gui, ctermfg = nord.nord8_term, })
-hi("StartifyNumber", { fg = nord.nord7_gui, ctermfg = nord.nord7_term, })
-hi("StartifyPath", { fg = nord.nord8_gui, ctermfg = nord.nord8_term, })
-
-hi("StartifyBracket", { link = "Delimiter" })
-hi("StartifySlash", { link = "Normal" })
-hi("StartifySpecial", { link = "Comment" })
 
 --[[
   Haskell
