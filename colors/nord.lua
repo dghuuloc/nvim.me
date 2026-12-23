@@ -382,26 +382,6 @@ hi("asciidocQuotedUnconstrainedBold", { link = "asciidocQuotedBold" })
 hi("asciidocQuotedUnconstrainedEmphasized", { link = "asciidocQuotedEmphasized" })
 hi("asciidocURL", { link = "markdownLinkText" })
 
--- AWK
-hi("awkCharClass", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
-hi("awkPatterns", { fg = nord.nord9_gui, ctermfg = nord.nord9_term, bold = config.bold, cterm = { bold = config.bold }, })
-
--- AWK Links
-hi("awkArrayElement", { link = "Identifier" })
-hi("awkBoolLogic", { link = "Keyword" })
-hi("awkBrktRegExp", { link = "SpecialChar" })
-hi("awkComma", { link = "Delimiter" })
-hi("awkExpression", { link = "Keyword" })
-hi("awkFieldVars", { link = "Identifier" })
-hi("awkLineSkip", { link = "Keyword" })
-hi("awkOperator", { link = "Operator" })
-hi("awkRegExp", { link = "SpecialChar" })
-hi("awkSearch", { link = "Keyword" })
-hi("awkSemicolon", { link = "Delimiter" })
-hi("awkSpecialCharacter", { link = "SpecialChar" })
-hi("awkSpecialPrintf", { link = "SpecialChar" })
-hi("awkVariables", { link = "Identifier" })
-
 -- C
 hi("cIncluded", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
 
