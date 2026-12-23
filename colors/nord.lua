@@ -441,11 +441,11 @@ hi("dosiniHeader", { fg = nord.nord8_gui, ctermfg = nord.nord8_term, })
 hi("dosiniLabel", { link = "Type" })
 
 -- Desktop
-hi("dtBooleanKey", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
 hi("dtExecKey", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
-hi("dtLocaleKey", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
-hi("dtNumericKey", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
-hi("dtTypeKey", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
+hi("dtBooleanKey", { link = "dtExecKey" })
+hi("dtLocaleKey", { link = "dtExecKey" })
+hi("dtNumericKey", { link = "dtExecKey" })
+hi("dtTypeKey", { link = "dtExecKey" })
 
 -- Desktop Links
 hi("dtDelim", { link = "Delimiter" })
