@@ -211,8 +211,12 @@ end
 hi("Underline", { underline = config.underline, cterm = { underline = config.underline }, })
 
 --- Editor
-hi("ColorColumn", { bg = nord.nord1_gui, ctermfg = "NONE", ctermbg = nord.nord1_term })
+hi("Normal", { fg = nord.nord4_gui, bg = nord.nord0_gui, ctermfg = "NONE", ctermbg = "NONE", })
+hi("NormalFloat", {  fg = nord.nord4_gui, bg = nord.float, })
+hi("FloatBorder", { fg = nord.nord4_gui, bg = nord.float, })
+hi("ColorColumn", { fg = "NONE", bg = nord.nord1_gui, ctermfg = "NONE", ctermbg = nord.nord1_term })
 hi("Cursor", { fg = nord.nord0_gui, bg = nord.nord4_gui, ctermbg = "NONE" })
+hi("Title", { fg = nord.nord4_gui, ctermfg = "NONE", attr = "NONE", })
 hi("CursorLine", { bg = nord.nord1_gui, ctermfg = "NONE", ctermbg = nord.nord1_term, attr = "NONE", })
 hi("Error", {fg = nord.nord4_gui, bg = nord.nord11_gui, ctermbg = nord.nord11_term, })
 hi("LineNr", { fg = nord.nord3_gui, bg = "NONE", ctermfg = nord.nord3_term, ctermbg = "NONE", })
@@ -266,12 +270,6 @@ hi("CursorLineNr", {
   ctermbg = config.cursor_line_number_background and nord.nord1_term or "NONE",
 })
 
--- if config.cursor_line_number_background == false then
---   hi("CursorLineNr", { fg = nord.nord4_gui, ctermfg = "NONE", attr = "NONE", })
--- else
---   hi("CursorLineNr", { fg = nord.nord4_gui, bg = nord.nord1_gui, ctermfg = "NONE", ctermbg = nord.nord1_term, attr = "NONE", })
--- end
-
 hi("Folded", { fg = nord.nord3_gui, bg = nord.nord1_gui, ctermfg = nord.nord3_term, ctermbg = nord.nord1_term, bold = config.bold, cterm = { bold = config.bold }, })
 hi("FoldColumn", { fg = nord.nord3_gui, bg = nord.nord0_gui, ctermfg = nord.nord3_term, ctermbg = "NONE", })
 hi("SignColumn", { fg = nord.nord1_gui, bg = nord.nord0_gui, ctermfg = nord.nord1_term, ctermbg = "NONE", })
@@ -305,12 +303,6 @@ hi("Search", { fg = nord.nord1_gui, bg = nord.nord8_gui, ctermfg = nord.nord1_te
 hi("TabLine", { fg = nord.nord4_gui, bg = nord.nord1_gui, ctermfg = "NONE", ctermbg = nord.nord1_term, attr = "NONE", })
 hi("TabLineFill", { fg = nord.nord4_gui, bg = nord.nord1_gui, ctermfg = "NONE", ctermbg = nord.nord1_term, attr = "NONE", })
 hi("TabLineSel", { fg = nord.nord8_gui, bg = nord.nord3_gui, ctermfg = nord.nord8_term, ctermbg = nord.nord3_term, attr = "NONE", })
-
--- Window
-hi("Normal", { fg = nord.nord4_gui, bg = nord.nord0_gui, ctermfg = "NONE", ctermbg = "NONE", })
-hi("NormalFloat", {  fg = nord.nord4_gui, bg = nord.float, })
-hi("FloatBorder", { fg = nord.nord4_gui, bg = nord.float, })
-hi("Title", { fg = nord.nord4_gui, ctermfg = "NONE", attr = "NONE", })
 
 hi("VertSplit", {
   fg = nord.nord2_gui,
