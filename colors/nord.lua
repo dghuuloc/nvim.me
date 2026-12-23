@@ -215,7 +215,6 @@ hi("ColorColumn", { bg = nord.nord1_gui, ctermfg = "NONE", ctermbg = nord.nord1_
 hi("Cursor", { fg = nord.nord0_gui, bg = nord.nord4_gui, ctermbg = "NONE" })
 hi("CursorLine", { bg = nord.nord1_gui, ctermfg = "NONE", ctermbg = nord.nord1_term, attr = "NONE", })
 hi("Error", {fg = nord.nord4_gui, bg = nord.nord11_gui, ctermbg = nord.nord11_term, })
-hi("iCursor", { fg = nord.nord0_gui, bg = nord.nord4_gui, ctermbg = "NONE", })
 hi("LineNr", { fg = nord.nord3_gui, bg = "NONE", ctermfg = nord.nord3_term, ctermbg = "NONE", })
 hi("MatchParen", { fg = nord.nord8_gui, bg = nord.nord3_gui, ctermfg = nord.nord8_term, ctermbg = nord.nord3_term, })
 hi("NonText", { fg = nord.nord2_gui, ctermfg = nord.nord3_term, })
@@ -252,20 +251,26 @@ hi("DiagnosticUnderlineInfo", { fg = nord.nord8_gui, ctermfg = nord.nord8_term, 
 hi("DiagnosticUnderlineHint", { fg = nord.nord10_gui, ctermfg = nord.nord10_term, undercurl = true, cterm = { underline = config.underline, }, })
 
 -- Neovim DocumentHighlight
+hi("LspCodeLens", { fg = nord.nord3_gui_, ctermfg = nord.nord3_term, })
 hi("LspReferenceText", { bg = nord.nord3_gui, ctermbg = nord.nord3_term, })
 hi("LspReferenceRead", { bg = nord.nord3_gui, ctermbg = nord.nord3_term, })
 hi("LspReferenceWrite", { bg = nord.nord3_gui, ctermbg = nord.nord3_term, })
-
--- Neovim LspSignatureHelp
 hi("LspSignatureActiveParameter", { fg = nord.nord8_gui, ctermfg = nord.nord8_term, underline = config.underline, cterm = { underline = config.underline, }, })
 
 -- Gutter
 hi("CursorColumn", { bg = nord.nord1_gui, ctermfg = "NONE", ctermbg = nord.nord1_term, })
-if config.cursor_line_number_background == false then
-  hi("CursorLineNr", { fg = nord.nord4_gui, ctermfg = "NONE", attr = "NONE", })
-else
-  hi("CursorLineNr", { fg = nord.nord4_gui, bg = nord.nord1_gui, ctermfg = "NONE", ctermbg = nord.nord1_term, attr = "NONE", })
-end
+hi("CursorLineNr", {
+  fg = nord.nord4_gui,
+  bg = config.cursor_line_number_background and nord.nord1_gui or "NONE",
+  ctermfg = "NONE",
+  ctermbg = config.cursor_line_number_background and nord.nord1_term or "NONE",
+})
+
+-- if config.cursor_line_number_background == false then
+--   hi("CursorLineNr", { fg = nord.nord4_gui, ctermfg = "NONE", attr = "NONE", })
+-- else
+--   hi("CursorLineNr", { fg = nord.nord4_gui, bg = nord.nord1_gui, ctermfg = "NONE", ctermbg = nord.nord1_term, attr = "NONE", })
+-- end
 
 hi("Folded", { fg = nord.nord3_gui, bg = nord.nord1_gui, ctermfg = nord.nord3_term, ctermbg = nord.nord1_term, bold = config.bold, cterm = { bold = config.bold }, })
 hi("FoldColumn", { fg = nord.nord3_gui, bg = nord.nord0_gui, ctermfg = nord.nord3_term, ctermbg = "NONE", })
@@ -281,17 +286,13 @@ hi("ModeMsg", { fg = nord.nord4_gui, })
 hi("MoreMsg", { fg = nord.nord8_gui, ctermfg = nord.nord8_term, })
 hi("Question", { fg = nord.nord4_gui, ctermfg = "NONE", })
 
-if config.uniform_status_lines == false then
-  hi("StatusLine", { fg = nord.nord8_gui, bg = nord.nord3_gui, ctermfg = nord.nord8_term, ctermbg = nord.nord3_term, attr = "NONE", })
-  hi("StatusLineNC", { fg = nord.nord4_gui, bg = nord.nord1_gui, ctermfg = "NONE", ctermbg = nord.nord1_term, attr = "NONE", })
-  hi("StatusLineTerm", { fg = nord.nord8_gui, bg = nord.nord3_gui, ctermfg = nord.nord8_term, ctermbg = nord.nord3_term, attr = "NONE", })
-  hi("StatusLineTermNC", { fg = nord.nord4_gui, bg = nord.nord1_gui, ctermfg = "NONE", ctermbg = nord.nord1_term, attr = "NONE", })
-else
-  hi("StatusLine", { fg = nord.nord8_gui, bg = nord.nord3_gui, ctermfg = nord.nord8_term, ctermbg = nord.nord3_term, attr = "NONE", })
-  hi("StatusLineNC", { fg = nord.nord4_gui, bg = nord.nord3_gui, ctermfg = "NONE", ctermbg = nord.nord3_term, attr = "NONE", })
-  hi("StatusLineTerm", { fg = nord.nord8_gui, bg = nord.nord3_gui, ctermfg = nord.nord8_term, ctermbg = nord.nord3_term, attr = "NONE", })
-  hi("StatusLineTermNC", { fg = nord.nord4_gui, bg = nord.nord3_gui, ctermfg = "NONE", ctermbg = nord.nord3_term, attr = "NONE", })
-end
+local statusline_nc_bg = config.uniform_status_lines and nord.nord3_gui or nord.nord1_gui
+local statusline_nc_ctermbg = config.uniform_status_lines and nord.nord3_term or nord.nord1_term
+
+hi("StatusLine", { fg = nord.nord8_gui, bg = nord.nord3_gui, ctermfg = nord.nord8_term, ctermbg = nord.nord3_term, })
+hi("StatusLineNC", { fg = nord.nord4_gui, bg = statusline_nc_bg, ctermfg = "NONE", ctermbg = statusline_nc_ctermbg, })
+hi("StatusLineTerm", { link = "StatusLine" })
+hi("StatusLineTermNC", { link = "StatusLineNC" })
 
 hi("WarningMsg", { fg = nord.nord0_gui, bg = nord.nord13_gui, ctermfg = nord.nord1_term, ctermbg = nord.nord13_term, })
 hi("WildMenu", { fg = nord.nord8_gui, bg = nord.nord1_gui, ctermfg = nord.nord8_term, ctermbg = nord.nord1_term, })
@@ -311,11 +312,12 @@ hi("NormalFloat", {  fg = nord.nord4_gui, bg = nord.float, })
 hi("FloatBorder", { fg = nord.nord4_gui, bg = nord.float, })
 hi("Title", { fg = nord.nord4_gui, ctermfg = "NONE", attr = "NONE", })
 
-if config.bold_vertical_split_line == false then
-  hi("VertSplit", { fg = nord.nord2_gui, bg = nord.nord0_gui, ctermfg = nord.nord3_term, ctermbg = "NONE", attr = "NONE", })
-else
-  hi("VertSplit", { fg = nord.nord2_gui, bg = nord.nord1_gui, ctermfg = nord.nord3_term, ctermbg = nord.nord1_term, attr = "NONE", })
-end
+hi("VertSplit", {
+  fg = nord.nord2_gui,
+  bg = config.bold_vertical_split_line and nord.nord1_gui or nord.nord0_gui,
+  ctermfg = nord.nord3_term,
+  ctermbg = config.bold_vertical_split_line and nord.nord1_term or "NONE",
+})
 
 -- Language Base Groups
 -- Syntax
@@ -371,7 +373,6 @@ hi("asciidocTriplePlusPassthrough", { fg = nord.nord7_gui, ctermfg = nord.nord7_
 
 -- AsciiDoc Links
 hi("asciidocAdmonition", { link = "Keyword" })
-hi("asciidocAttributeRef", { link = "markdownH1" })
 hi("asciidocBackslash", { link = "Keyword" })
 hi("asciidocMacro", { link = "Keyword" })
 hi("asciidocQuotedBold", { link = "Bold" })
@@ -478,11 +479,9 @@ hi("elixirAtom", { fg = nord.nord6_gui, ctermfg = nord.nord6_term, bold = config
 -- Git
 hi("gitconfigVariable", { fg = nord.nord7_gui, ctermfg = nord.nord7_term, })
 
--- Go
+-- Go & go.mod
 hi("goBuiltins", { fg = nord.nord7_gui, ctermfg = nord.nord7_term, })
 hi("goConstants", { link = "Keyword" })
-
--- Go
 hi("gomodVersion", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
 hi("gomodGoVersion", { fg = nord.nord8_gui, ctermfg = nord.nord8_term })
 
@@ -550,7 +549,6 @@ hi("markdownH1", { fg = nord.nord8_gui, ctermfg = nord.nord8_term })
 hi("markdownLinkText", { fg = nord.nord8_gui, ctermfg = nord.nord8_term })
 hi("markdownUrl", { fg = nord.nord4_gui, ctermfg = "NONE", attr = "NONE", })
 
--- Markdown Links
 hi("markdownBold", { link = "Bold" })
 hi("markdownBoldDelimiter", { link = "Keyword" })
 hi("markdownFootnoteDefinition", { link = "markdownFootnote" })
@@ -568,40 +566,9 @@ hi("markdownListMarker", { link = "Keyword" })
 hi("markdownRule", { link = "Keyword" })
 hi("markdownHeadingDelimiter", { link = "Keyword" })
 
--- Perl
-hi("perlPackageDecl", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
-
--- PHP
-hi("phpClasses", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
-hi("phpDocTags", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
-
--- PHP Links
-hi("phpDocCustomTags", { link = "phpDocTags" })
-hi("phpMemberSelector", { link = "Keyword" })
-
--- POD
-hi("podCmdText", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
-hi("podVerbatimLine", { fg = nord.nord4_gui, ctermfg = "NONE", })
-
--- POD Links
-hi("podFormat", { link = "Keyword" })
-
 -- Python Links
 hi("pythonBuiltin", { link = "Type" })
 hi("pythonEscape", { link = "SpecialChar" })
-
--- Ruby
-hi("rubyConstant", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
-hi("rubySymbol", { fg = nord.nord6_gui, ctermfg = nord.nord6_term, bold = config.bold, cterm = { bold = config.bold }, })
-
--- Ruby Links
-hi("rubyAttribute", { link = "Identifier" })
-hi("rubyBlockParameterList", { link = "Operator" })
-hi("rubyInterpolationDelimiter", { link = "Keyword" })
-hi("rubyKeywordAsMethod", { link = "Function" })
-hi("rubyLocalVariableOrMethod", { link = "Function" })
-hi("rubyPseudoVariable", { link = "Keyword" })
-hi("rubyRegexp", { link = "SpecialChar" })
 
 -- Rust
 hi("rustAttribute", { fg = nord.nord10_gui, ctermfg = nord.nord10_term })
@@ -611,7 +578,6 @@ hi("rustModPath", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
 hi("rustPanic", { fg = nord.nord9_gui, ctermfg = nord.nord9_term, bold = config.bold, cterm = { bold = config.bold }, })
 hi("rustTrait", { fg = nord.nord7_gui, ctermfg = nord.nord7_term, italic = config.italic, cterm = { italic = config.italic }, })
 
--- Rust Links
 hi("rustCommentLineDoc", { link = "Comment" })
 hi("rustDerive", { link = "rustAttribute" })
 hi("rustEnumVariant", { link = "rustEnum" })
@@ -622,7 +588,6 @@ hi("rustQuestionMark", { link = "Keyword" })
 hi("sassClass", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
 hi("sassId", { fg = nord.nord7_gui, ctermfg = nord.nord7_term, underline = config.underline, cterm = { underline = config.underline }, })
 
--- Sass Links
 hi("sassAmpersand", { link = "Keyword" })
 hi("sassClassChar", { link = "Delimiter" })
 hi("sassControl", { link = "Keyword" })
@@ -652,7 +617,6 @@ hi("vimAugroup", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
 hi("vimMapRhs", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
 hi("vimNotation", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
 
--- Vim Links
 hi("vimFunc", { link = "Function" })
 hi("vimFunction", { link = "Function" })
 hi("vimUserFunc", { link = "Function" })
@@ -662,7 +626,6 @@ hi("xmlAttrib", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
 hi("xmlCdataStart", { fg = nord.nord3_gui_, ctermfg = nord.nord3_term, bold = config.bold, cterm = { bold = config.bold }, })
 hi("xmlNamespace", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
 
--- XML Links
 hi("xmlAttribPunct", { link = "Delimiter" })
 hi("xmlCdata", { link = "Comment" })
 hi("xmlCdataCdata", { link = "xmlCdataStart" })
@@ -674,69 +637,26 @@ hi("xmlTagName", { link = "Keyword" })
 -- YAML
 hi("yamlBlockMappingKey", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
 
--- YAML Links
 hi("yamlBool", { link = "Keyword" })
 hi("yamlDocumentStart", { link = "Keyword" })
-
--- LSP
-hi("LspCodeLens", { fg = nord.nord3_gui_, ctermfg = nord.nord3_term, })
-hi("LspReferenceText", { bg = nord.nord1_gui, ctermbg = nord.nord1_term })
-hi("LspReferenceRead", { bg = nord.nord1_gui, ctermbg = nord.nord1_term })
-hi("LspReferenceWrite", { bg = nord.nord1_gui, ctermbg = nord.nord1_term })
-hi("LspSignatureActiveParameter", { fg = nord.nord13_gui, ctermfg = nord.nord13_term, bold = config.bold, })
-
--- Diagnostics
-hi("DiagnosticWarn", { fg = nord.nord13_gui, ctermfg = nord.nord13_term })
-hi("DiagnosticError", { fg = nord.nord11_gui, ctermfg = nord.nord11_term })
-hi("DiagnosticInfo", { fg = nord.nord8_gui, ctermfg = nord.nord8_term })
-hi("DiagnosticHint", { fg = nord.nord10_gui, ctermfg = nord.nord10_term })
-
-hi("DiagnosticUnderlineWarn", { undercurl = true, sp = nord.nord13_gui })
-hi("DiagnosticUnderlineError", { undercurl = true, sp = nord.nord11_gui })
-hi("DiagnosticUnderlineInfo", { undercurl = true, sp = nord.nord8_gui })
-hi("DiagnosticUnderlineHint", { undercurl = true, sp = nord.nord10_gui })
 
 -- Gitsigns
 hi("GitSignsCurrentLineBlame", { link = "Comment" })
 
--- vim-pandoc/vim-pandoc-syntax
-hi("pandocDefinitionBlockTerm", { fg = nord.nord7_gui, ctermfg = nord.nord7_term, italic = config.italic, cterm = { italic = config.italic }, })
-hi("pandocTableDelims", { fg = nord.nord3_gui, ctermfg = nord.nord3_term, })
-hi("pandocAtxHeader", { link = "markdownH1" })
-hi("pandocBlockQuote", { link = "markdownBlockquote" })
-hi("pandocCiteAnchor", { link = "Operator" })
-hi("pandocCiteKey", { link = "pandocReferenceLabel" })
-hi("pandocDefinitionBlockMark", { link = "Operator" })
-hi("pandocEmphasis", { link = "markdownItalic" })
-hi("pandocFootnoteID", { link = "pandocReferenceLabel" })
-hi("pandocFootnoteIDHead", { link = "markdownLinkDelimiter" })
-hi("pandocFootnoteIDTail", { link = "pandocFootnoteIDHead" })
-hi("pandocGridTableDelims", { link = "pandocTableDelims" })
-hi("pandocGridTableHeader", { link = "pandocTableDelims" })
-hi("pandocOperator", { link = "Operator" })
-hi("pandocPipeTableDelims", { link = "pandocTableDelims" })
-hi("pandocReferenceDefinition", { link = "pandocReferenceLabel" })
-hi("pandocReferenceLabel", { link = "markdownLinkText" })
-hi("pandocReferenceURL", { link = "markdownUrl" })
-hi("pandocSimpleTableHeader", { link = "pandocAtxHeader" })
-hi("pandocStrong", { link = "markdownBold" })
-hi("pandocTableHeaderWord", { link = "pandocAtxHeader" })
-hi("pandocUListItemBullet", { link = "Operator" })
-
--- nvim-treesitter/nvim-treesitter
-hi("TSAnnotation", { link = "Annotation" })
-hi("TSConstBuiltin", { link = "Constant" })
-hi("TSConstructor", { link = "Function" })
-hi("TSEmphasis", { link = "Italic" })
-hi("TSFuncBuiltin", { link = "Function" })
-hi("TSFuncMacro", { link = "Function" })
-hi("TSStringRegex", { link = "SpecialChar" })
-hi("TSStrong", { link = "Bold" })
-hi("TSStructure", { link = "Structure" })
-hi("TSTagDelimiter", { link = "TSTag" })
-hi("TSUnderline", { link = "Underline" })
-hi("TSVariable", { link = "Variable" })
-hi("TSVariableBuiltin", { link = "Keyword" })
+-- Tree-sitter
+hi("@attribute", { link = "Annotation" })
+hi("@constant.builtin", { link = "Constant" })
+hi("@constructor", { link = "Function" })
+hi("@markup.italic", { link = "Italic" })
+hi("@function.builtin", { link = "Function" })
+hi("@function.macro", { link = "Function" })
+hi("@string.regexp", { link = "SpecialChar" })
+hi("@markup.strong", { link = "Bold" })
+hi("@module", { link = "Structure" })
+hi("@tag.delimiter", { link = "Delimiter" })
+hi("@markup.underline", { link = "Underline" })
+hi("@variable", { link = "Variable" })
+hi("@variable.builtin", { link = "Keyword" })
 
 -- TypeScript JSX
 hi("tsxAttrib", { fg = nord.nord7_gui, ctermfg = nord.nord7_term, })

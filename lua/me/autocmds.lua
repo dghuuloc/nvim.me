@@ -8,12 +8,12 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 
 -- Highlight yanked text
-vim.api.nvim_create_autocmd('TextYankPost', {
+vim.api.nvim_create_autocmd({ 'TextYankPost', 'TextPutPost' }, {
   group = vim.api.nvim_create_augroup("highlight_yank", { clear = true }),
   pattern = "*",
-  desc = "highlight selection on yank",
+  desc = "highlight selection on yank and put",
   callback = function()
-    vim.highlight.on_yank({ timeout = 200, visual = true })
+    vim.hl.hl_op({ timeout = 200, visual = true })
   end,
 })
 
