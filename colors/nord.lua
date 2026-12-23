@@ -134,13 +134,6 @@ vim.api.nvim_create_autocmd("TermOpen", {
   command = "setlocal winhighlight=Normal:NormalFloat,SignColumn:NormalFloat",
 })
 
-vim.api.nvim_create_autocmd("FileType", {
-  group = group,
-  pattern = { "packer", "qf" },
-  command = "setlocal winhighlight=Normal:NormalFloat,SignColumn:NormalFloat",
-})
-
-
 -- CursorLine background.
 if config.cursorline_transparent then
   nord.cursorlinefg = nord.nord0_gui
@@ -165,7 +158,6 @@ vim.g.terminal_color_12 = nord.nord9_gui
 vim.g.terminal_color_13 = nord.nord15_gui
 vim.g.terminal_color_14 = nord.nord7_gui
 vim.g.terminal_color_15 = nord.nord6_gui
-
 
 --- @param name string
 --- @param val vim.api.keyset.highlight
@@ -202,17 +194,6 @@ local function hi(name, val)
 
   -- Define global highlight
   vim.api.nvim_set_hl(0, name, val)
-end
-
-local italic_default =
-  vim.fn.has("gui_running") == 1 or vim.env.TERM_ITALICS == "true"
-
-local function is_enabled(value, default)
-  if value == nil then
-    value = default
-  end
-
-  return value ~= 0 and value ~= false
 end
 
 -- ---------------------------------------------------------------------------
@@ -253,8 +234,6 @@ hi("SpellRare", { fg = nord.nord6_gui, bg = nord.nord0_gui, sp = nord.nord6_gui,
 -- Visual
 hi("Visual", { bg = nord.nord2_gui, ctermbg = nord.nord1_term })
 hi("VisualNOS", { bg = nord.nord2_gui, ctermbg = nord.nord1_term })
-
-
 
 -- Neovim Support
 hi("healthError", { fg = nord.nord11_gui, bg = nord.nord1_gui, ctermfg = nord.nord11_term, ctermbg = nord.nord1_term, })
@@ -509,20 +488,11 @@ hi("gomodGoVersion", { fg = nord.nord8_gui, ctermfg = nord.nord8_term })
 
 -- Help
 hi("helpBar", { fg = nord.nord3_gui, ctermfg = nord.nord3_term })
-hi("helpHyperTextJump", {
-  fg = nord.nord8_gui,
-  ctermfg = nord.nord8_term,
-  underline = config.underline,
-  cterm = { underline = config.underline },
-})
+hi("helpHyperTextJump", { fg = nord.nord8_gui, ctermfg = nord.nord8_term, underline = config.underline, cterm = { underline = config.underline }, })
 
 -- HTML
 hi("htmlArg", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
-hi("htmlLink", {
-  fg = nord.nord4_gui,
-  attr = "NONE",
-  sp = "NONE",
-})
+hi("htmlLink", { fg = nord.nord4_gui, attr = "NONE", sp = "NONE", })
 
 -- HTML Links
 hi("htmlBold", { link = "Bold" })
@@ -728,110 +698,9 @@ if vim.fn.has("nvim") == 1 then
   hi("GitSignsCurrentLineBlame", { link = "Comment" })
 end
 
---[[
-  fugitive.vim
-  tpope/vim-fugitive
-]]
-hi("gitcommitDiscardedFile", { fg = nord.nord11_gui, ctermfg = nord.nord11_term, })
-hi("gitcommitUntrackedFile", { fg = nord.nord11_gui, ctermfg = nord.nord11_term, })
-hi("gitcommitSelectedFile", { fg = nord.nord14_gui, ctermfg = nord.nord14_term, })
-
---[[
-  jedi-vim
-  davidhalter/jedi-vim
-]]
-hi("jediFunction", { fg = nord.nord4_gui, bg = nord.nord3_gui, ctermbg = nord.nord3_term, })
-hi("jediFat", { fg = nord.nord8_gui, bg = nord.nord3_gui, ctermfg = nord.nord8_term, ctermbg = nord.nord3_term, underline = config.underline, bold = config.bold, cterm = { underline = config.underline, bold = config.bold, }, })
-
---[[
-  NERDTree
-  scrooloose/nerdtree
-]]
-hi("NERDTreeExecFile", { fg = nord.nord7_gui, ctermfg = nord.nord7_term, })
-hi("NERDTreeDirSlash", { link = "Keyword" })
-hi("NERDTreeHelp", { link = "Comment" })
-
---[[
-  vim-clap
-  liuchengxu/vim-clap
-]]
-hi("ClapDir", { fg = nord.nord4_gui, })
-hi("ClapDisplay", { fg = nord.nord4_gui, bg = nord.nord1_gui, ctermbg = nord.nord1_term, })
-hi("ClapFile", { fg = nord.nord4_gui, ctermbg = "NONE", })
-hi("ClapMatches", { fg = nord.nord8_gui, ctermfg = nord.nord8_term, })
-hi("ClapNoMatchesFound", { fg = nord.nord13_gui, ctermfg = nord.nord13_term, })
-hi("ClapSelected", { fg = nord.nord7_gui, ctermfg = nord.nord7_term, bold = config.bold, cterm = { bold = config.bold }, })
-hi("ClapSelectedSign", { fg = nord.nord9_gui, ctermfg = nord.nord9_term, })
-
-local clap_matches = {
-  { nord.nord8_gui, nord.nord8_term },
-  { nord.nord9_gui, nord.nord9_term },
-  { nord.nord10_gui, nord.nord10_term },
-}
-
-for i = 1, 12 do
-  local color = clap_matches[(i - 1) % #clap_matches + 1]
-
-  hi("ClapMatches" .. i, { fg = color[1], ctermfg = color[2], })
-  hi("ClapFuzzyMatches" .. i, { fg = color[1], ctermfg = color[2], })
-end
-
-hi("ClapCurrentSelection", { link = "PmenuSel" })
-hi("ClapCurrentSelectionSign", { link = "ClapSelectedSign" })
-hi("ClapInput", { link = "Pmenu" })
-hi("ClapPreview", { link = "Pmenu" })
-hi("ClapProviderAbout", { link = "ClapDisplay" })
-hi("ClapProviderColon", { link = "Type" })
-hi("ClapProviderId", { link = "Type" })
-
---[[
-  vim-indent-guides
-  nathanaelkane/vim-indent-guides
-]]
-hi("IndentGuidesEven", { bg = nord.nord1_gui, ctermbg = nord.nord1_term, })
-hi("IndentGuidesOdd", { bg = nord.nord2_gui, ctermbg = nord.nord3_term, })
-
---[[
-  vim-plug
-  junegunn/vim-plug
-]]
-hi("plugDeleted", { fg = nord.nord11_gui, ctermbg = nord.nord11_term, })
-
---[[
-  vim-signature
-  kshenoy/vim-signature
-]]
-hi("SignatureMarkText", { fg = nord.nord8_gui, ctermfg = nord.nord8_term, })
-
---[[
-  Haskell
-  neovimhaskell/haskell-vim
-]]
-hi("haskellPreProc", { fg = nord.nord10_gui, ctermfg = nord.nord10_term, })
-hi("haskellType", { fg = nord.nord7_gui, ctermfg = nord.nord7_term, })
-hi("haskellPragma", { link = "haskellPreProc" })
-
---[[
-  JavaScript
-  pangloss/vim-javascript
-]]
-hi("jsGlobalNodeObjects", { fg = nord.nord8_gui, ctermfg = nord.nord8_term, italic = config.italic, cterm = { italic = config.italic }, })
-
-hi("jsBrackets", { link = "Delimiter" })
-hi("jsFuncCall", { link = "Function" })
-hi("jsFuncParens", { link = "Delimiter" })
-hi("jsThis", { link = "Keyword" })
-hi("jsNoise", { link = "Delimiter" })
-hi("jsPrototype", { link = "Keyword" })
-hi("jsRegexpString", { link = "SpecialChar" })
-
---[[
-  Pandoc
-  vim-pandoc/vim-pandoc-syntax
-]]
+-- vim-pandoc/vim-pandoc-syntax
 hi("pandocDefinitionBlockTerm", { fg = nord.nord7_gui, ctermfg = nord.nord7_term, italic = config.italic, cterm = { italic = config.italic }, })
 hi("pandocTableDelims", { fg = nord.nord3_gui, ctermfg = nord.nord3_term, })
-
 hi("pandocAtxHeader", { link = "markdownH1" })
 hi("pandocBlockQuote", { link = "markdownBlockquote" })
 hi("pandocCiteAnchor", { link = "Operator" })
@@ -853,35 +722,20 @@ hi("pandocStrong", { link = "markdownBold" })
 hi("pandocTableHeaderWord", { link = "pandocAtxHeader" })
 hi("pandocUListItemBullet", { link = "Operator" })
 
---[[
-  Tree-sitter
-  nvim-treesitter/nvim-treesitter
-]]
-if vim.fn.has("nvim") == 1 then
-  hi("TSAnnotation", { link = "Annotation" })
-  hi("TSConstBuiltin", { link = "Constant" })
-  hi("TSConstructor", { link = "Function" })
-  hi("TSEmphasis", { link = "Italic" })
-  hi("TSFuncBuiltin", { link = "Function" })
-  hi("TSFuncMacro", { link = "Function" })
-  hi("TSStringRegex", { link = "SpecialChar" })
-  hi("TSStrong", { link = "Bold" })
-  hi("TSStructure", { link = "Structure" })
-  hi("TSTagDelimiter", { link = "TSTag" })
-  hi("TSUnderline", { link = "Underline" })
-  hi("TSVariable", { link = "Variable" })
-  hi("TSVariableBuiltin", { link = "Keyword" })
-end
-
---[[
-  TypeScript
-  HerringtonDarkholme/yats.vim
-]]
-hi("typescriptBOMWindowMethod", { fg = nord.nord8_gui, ctermfg = nord.nord8_term, italic = config.italic, cterm = { italic = config.italic }, })
-hi("typescriptClassName", { fg = nord.nord7_gui, ctermfg = nord.nord7_term, })
-hi("typescriptDecorator", { fg = nord.nord12_gui, ctermfg = nord.nord12_term, })
-hi("typescriptInterfaceName", { fg = nord.nord7_gui, ctermfg = nord.nord7_term, bold = config.bold, cterm = { bold = config.bold }, })
-hi("typescriptRegexpString", { fg = nord.nord13_gui, ctermfg = nord.nord13_term, })
+-- nvim-treesitter/nvim-treesitter
+hi("TSAnnotation", { link = "Annotation" })
+hi("TSConstBuiltin", { link = "Constant" })
+hi("TSConstructor", { link = "Function" })
+hi("TSEmphasis", { link = "Italic" })
+hi("TSFuncBuiltin", { link = "Function" })
+hi("TSFuncMacro", { link = "Function" })
+hi("TSStringRegex", { link = "SpecialChar" })
+hi("TSStrong", { link = "Bold" })
+hi("TSStructure", { link = "Structure" })
+hi("TSTagDelimiter", { link = "TSTag" })
+hi("TSUnderline", { link = "Underline" })
+hi("TSVariable", { link = "Variable" })
+hi("TSVariableBuiltin", { link = "Keyword" })
 
 -- TypeScript JSX
 hi("tsxAttrib", { fg = nord.nord7_gui, ctermfg = nord.nord7_term, })
@@ -918,10 +772,7 @@ hi("tsxEqual", { link = "Operator" })
 hi("tsxIntrinsicTagName", { link = "htmlTag" })
 hi("tsxTagName", { link = "tsxIntrinsicTagName" })
 
---[[
-  Markdown
-  plasticboy/vim-markdown
-]]
+--Markdown plasticboy/vim-markdown
 hi("mkdCode", { fg = nord.nord7_gui, ctermfg = nord.nord7_term, })
 hi("mkdFootnote", { fg = nord.nord8_gui, ctermfg = nord.nord8_term, })
 hi("mkdRule", { fg = nord.nord10_gui, ctermfg = nord.nord10_term, })
@@ -945,73 +796,3 @@ hi("mkdLinkDefTarget", { link = "mkdURL" })
 hi("mkdLinkTitle", { link = "mkdInlineURL" })
 hi("mkdDelimiter", { link = "Keyword" })
 
---[[
-  PHP
-  StanAngeloff/php.vim
-]]
-hi("phpClass", { fg = nord.nord7_gui, ctermfg = nord.nord7_term, })
-hi("phpClassImplements", { fg = nord.nord7_gui, ctermfg = nord.nord7_term, bold = config.bold, cterm = { bold = config.bold }, })
-
-hi("phpClassExtends", { link = "phpClass" })
-hi("phpFunction", { link = "Function" })
-hi("phpMethod", { link = "Function" })
-hi("phpUseClass", { link = "phpClass" })
-
---[[
-  Vimwiki
-  vimwiki/vimwiki
-]]
-if not vim.g.vimwiki_hl_headers or vim.g.vimwiki_hl_headers == 0 then
-  for i = 1, 6 do
-    hi("VimwikiHeader" .. i, {
-      fg = nord.nord8_gui,
-      ctermfg = nord.nord8_term,
-      bold = config.bold,
-      cterm = { bold = config.bold },
-    })
-  end
-else
-  local vimwiki_hcolor_guifg = {
-    nord.nord7_gui,
-    nord.nord8_gui,
-    nord.nord9_gui,
-    nord.nord10_gui,
-    nord.nord14_gui,
-    nord.nord15_gui,
-  }
-
-  local vimwiki_hcolor_ctermfg = {
-    nord.nord7_term,
-    nord.nord8_term,
-    nord.nord9_term,
-    nord.nord10_term,
-    nord.nord14_term,
-    nord.nord15_term,
-  }
-
-  for i = 1, 6 do
-    hi("VimwikiHeader" .. i, {
-      fg = vimwiki_hcolor_guifg[i],
-      ctermfg = vimwiki_hcolor_ctermfg[i],
-      bold = config.bold,
-      cterm = { bold = config.bold },
-    })
-  end
-end
-
-hi("VimwikiLink", {
-  fg = nord.nord8_gui,
-  ctermfg = nord.nord8_term,
-  underline = config.underline,
-  cterm = { underline = config.underline },
-})
-
-hi("VimwikiHeaderChar", { link = "markdownHeadingDelimiter" })
-hi("VimwikiHR", { link = "Keyword" })
-hi("VimwikiList", { link = "markdownListMarker" })
-
---[[
-  YAML
-  stephpy/vim-yaml
-]]
-hi("yamlKey", { fg = nord.nord7_gui, ctermfg = nord.nord7_term, })
