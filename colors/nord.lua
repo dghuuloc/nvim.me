@@ -20,33 +20,95 @@ vim.g.colors_name = "nord"
 -- ---------------------------------------------------------------------------
 -- Palette
 -- ---------------------------------------------------------------------------
+---@class BasePalette
 local nord = {
+  -- -------------------------------------------------------------------------
   -- Polar Night
+  -- -------------------------------------------------------------------------
   nord0_gui  = "#2E3440",
   nord1_gui  = "#3B4252",
   nord2_gui  = "#434C5E",
   nord3_gui  = "#4C566A",
+
   nord3_gui_ = "#616E88",
 
-  --snow_storm
+  -- Extended dark backgrounds
+  black0 = "#191D24",
+  black1 = "#1E222A",
+  black2 = "#222630",
+  gray0  = "#242933",
+
+  -- Extended light blue/gray
+  gray5 = "#60728A",
+
+  -- -------------------------------------------------------------------------
+  -- Snow Storm
+  -- -------------------------------------------------------------------------
   nord4_gui  = "#D8DEE9",
   nord5_gui  = "#E5E9F0",
   nord6_gui  = "#ECEFF4",
 
-  -- frost
+  -- Extended foreground
+  white0_normal      = "#BBC3D4",
+  white0_reduce_blue = "#C0C8D8",
+
+  -- -------------------------------------------------------------------------
+  -- Frost
+  -- -------------------------------------------------------------------------
   nord7_gui  = "#8FBCBB",
   nord8_gui  = "#88C0D0",
   nord9_gui  = "#81A1C1",
   nord10_gui = "#5E81AC",
 
-  --aurora
+  -- -------------------------------------------------------------------------
+  -- Aurora
+  -- -------------------------------------------------------------------------
   nord11_gui = "#BF616A",
   nord12_gui = "#D08770",
   nord13_gui = "#EBCB8B",
   nord14_gui = "#A3BE8C",
   nord15_gui = "#B48EAD",
 
+  -- Aurora extended variants
+  cyan = {
+    base   = "#8FBCBB",
+    bright = "#9FC6C5",
+    dim    = "#80B3B2",
+  },
+
+  red = {
+    base   = "#BF616A",
+    bright = "#C5727A",
+    dim    = "#B74E58",
+  },
+
+  orange = {
+    base   = "#D08770",
+    bright = "#D79784",
+    dim    = "#CB775D",
+  },
+
+  yellow = {
+    base   = "#EBCB8B",
+    bright = "#EFD49F",
+    dim    = "#E7C173",
+  },
+
+  green = {
+    base   = "#A3BE8C",
+    bright = "#B1C89D",
+    dim    = "#97B67C",
+  },
+
+  magenta = {
+    base   = "#B48EAD",
+    bright = "#BE9DB8",
+    dim    = "#A97EA1",
+  },
+
+  -- -------------------------------------------------------------------------
   -- Terminal
+  -- -------------------------------------------------------------------------
   nord1_term  = 0,
   nord3_term  = 8,
   nord5_term  = 7,
@@ -60,6 +122,8 @@ local nord = {
   nord13_term = 3,
   nord14_term = 2,
   nord15_term = 5,
+
+  none = "NONE",
 }
 
 -- Configuration
