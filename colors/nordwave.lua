@@ -1,9 +1,6 @@
 -- Name:         nordwave
 -- Website:      https://github.com/nordtheme/vim
 
--- ---------------------------------------------------------------------------
--- Initialization
--- ---------------------------------------------------------------------------
 -- Set the theme environment
 vim.cmd("highlight clear")
 
@@ -13,9 +10,45 @@ end
 
 vim.g.colors_name = "nordwave"
 
--- ---------------------------------------------------------------------------
+-- ColorScheme Engine
+--- @param name string
+--- @param val vim.api.keyset.highlight
+local function hi(name, val)
+  -- Force links
+  val.force = true
+
+  -- Reset all attributes
+  if val.attr == "NONE" then
+    val.bold = false
+    val.italic = false
+    val.underline = false
+    val.undercurl = false
+    val.reverse = false
+    val.standout = false
+    val.strikethrough = false
+
+    val.cterm = {
+      bold = false,
+      italic = false,
+      underline = false,
+      reverse = false,
+      standout = false,
+      strikethrough = false,
+    }
+
+  end
+
+  -- Delete custom attribute
+  val.attr = nil
+
+  -- Make sure that `cterm` attribute is not populated from `gui`
+  val.cterm = val.cterm or {} ---@type vim.api.keyset.highlight
+
+  -- Define global highlight
+  vim.api.nvim_set_hl(0, name, val)
+end
+
 -- Palette
--- ---------------------------------------------------------------------------
 ---@class BasePalette
 local nord = {
   -- Nord Core: Polar Night
@@ -93,158 +126,250 @@ vim.g.terminal_color_13 = nord.nord15_gui
 vim.g.terminal_color_14 = nord.nord7_gui
 vim.g.terminal_color_15 = nord.nord6_gui
 
---- @param name string
---- @param val vim.api.keyset.highlight
-local function hi(name, val)
-  -- Force links
-  val.force = true
-
-  -- Reset all attributes
-  if val.attr == "NONE" then
-    val.bold = false
-    val.italic = false
-    val.underline = false
-    val.undercurl = false
-    val.reverse = false
-    val.standout = false
-    val.strikethrough = false
-
-    val.cterm = {
-      bold = false,
-      italic = false,
-      underline = false,
-      reverse = false,
-      standout = false,
-      strikethrough = false,
-    }
-
-  end
-
-  -- Delete custom attribute
-  val.attr = nil
-
-  -- Make sure that `cterm` attribute is not populated from `gui`
-  val.cterm = val.cterm or {} ---@type vim.api.keyset.highlight
-
-  -- Define global highlight
-  vim.api.nvim_set_hl(0, name, val)
-end
-
--- ---------------------------------------------------------------------------
--- Theme
--- ---------------------------------------------------------------------------
--- Attributes
-hi("Bold", { bold = true, cterm = { bold = true }, })
-hi("Italic", { italic = true, cterm = { italic = true }, })
-hi("Underline", { underline = true, cterm = { underline = true }, })
-
+-- Highlight Groups
 --- Editor
 hi("Normal", { fg = nord.nord4_gui, bg = nord.nord0_gui, ctermfg = "NONE", ctermbg = "NONE", })
+
+hi("Conceal", { bg = "NONE", ctermbg = "NONE", })
+hi("Cursor", { fg = nord.nord0_gui, bg = nord.nord4_gui, ctermbg = "NONE" })
+hi("lCursor", { })
+hi("DiffText", { })
+hi("ErrorMsg", { fg = nord.nord4_gui, bg = nord.nord11_gui, ctermfg = "NONE", ctermbg = nord.nord11_term, })
+hi("IncSearch", { fg = nord.nord6_gui, bg = nord.nord10_gui, ctermfg = nord.nord6_term, ctermbg = nord.nord10_term, underline = true, cterm = { underline = true }, })
+hi("ModeMsg", { fg = nord.nord4_gui, })
+hi("NonText", { })
+hi("PmenuSbar", { fg = nord.nord4_gui, bg = nord.nord2_gui, ctermfg = "NONE", ctermbg = nord.nord1_term, })
+hi("StatusLine", { fg = nord.nord8_gui, bg = nord.nord3_gui, ctermfg = nord.nord8_term, ctermbg = nord.nord3_term, })
+hi("StatusLineNC", { fg = nord.nord4_gui, bg = nord.nord3_gui, ctermfg = "NONE", ctermbg = nord.nord3_term, })
+hi("TabLineFill", { fg = nord.nord4_gui, bg = nord.nord1_gui, ctermfg = "NONE", ctermbg = nord.nord1_term, attr = "NONE", })
+hi("TabLineSel", { fg = nord.nord8_gui, bg = nord.nord3_gui, ctermfg = nord.nord8_term, ctermbg = nord.nord3_term, attr = "NONE", })
+hi("TermCursor", { })
+hi("WinBar", { })
+hi("WildMenu", { fg = nord.nord8_gui, bg = nord.nord1_gui, ctermfg = nord.nord8_term, ctermbg = nord.nord1_term, })
+
+hi("VertSplit", { fg = nord.nord2_gui, bg = nord.nord0_gui, ctermfg = nord.nord3_term, ctermbg = "NONE", })
+hi("WinSeparator", { link = "VertSplit" })
+hi("WinBarNC", { link = "WinBar" })
+hi("DiffTextAdd", { link = "DiffText" })
+hi("EndOfBuffer", { fg = nord.nord1_gui, ctermfg = nord.nord1_term, ctermbg = "NONE", })
+hi("LineNrAbove", { link = "LineNr" })
+hi("LineNrBelow", { link = "LineNr" })
+hi("QuickFixLine", { link = "Search" })
+hi("CursorLineSign", { link = "SignColumn" })
+hi("CursorLineFold", { link = "FoldColumn" })
+hi("CurSearch", { link = "Search" })
+hi("PmenuKind",      { link = "Pmenu" })
+hi("PmenuKindSel",   { link = "PmenuSel" })
+hi("PmenuMatch",     { link = "Pmenu" })
+hi("PmenuMatchSel",  { link = "PmenuSel" })
+hi("PmenuExtra",     { link = "Pmenu" })
+hi("PmenuExtraSel",  { link = "PmenuSel" })
+hi("PreInsert",      { link = "Added" })
+hi("ComplMatchIns",  {})
+hi("ComplHint",      { link = "NonText" })
+hi("ComplHintMore",  { link = "MoreMsg" })
+hi("Substitute",     { link = "Search" })
+hi("Whitespace",     { link = "NonText" })
+hi("MsgSeparator",   { link = "StatusLine" })
 hi("NormalFloat", {  fg = nord.nord4_gui, bg = nord.nord0_gui, })
 hi("FloatBorder", { fg = nord.nord4_gui, bg = nord.nord0_gui, })
-hi("ColorColumn", { fg = "NONE", bg = nord.nord1_gui, ctermfg = "NONE", ctermbg = nord.nord1_term })
-hi("Cursor", { fg = nord.nord0_gui, bg = nord.nord4_gui, ctermbg = "NONE" })
-hi("Title", { fg = nord.nord4_gui, ctermfg = "NONE", attr = "NONE", })
-hi("CursorLine", { bg = nord.nord1_gui, ctermfg = "NONE", ctermbg = nord.nord1_term, attr = "NONE", })
+hi("FloatTitle",     { link = "Title" })
+hi("FloatFooter",    { link = "Title" })
+
+hi("FloatShadow",          { })
+hi("FloatShadowThrough",   { })
+hi("RedrawDebugNormal",    { })
+hi("RedrawDebugClear",     { })
+hi("RedrawDebugComposed",  { })
+hi("RedrawDebugRecompose", { })
 hi("Error", {fg = nord.nord4_gui, bg = nord.nord11_gui, ctermbg = nord.nord11_term, })
+hi("Todo", { fg = nord.nord13_gui, bg = "NONE", ctermfg = nord.nord13_term, ctermbg = "NONE", })
+
+hi("String", { fg = nord.nord14_gui, ctermfg = nord.nord14_term, })
+hi("Character", { fg = nord.nord14_gui, ctermfg = nord.nord14_term, })
+hi("Number", { fg = nord.nord15_gui, ctermfg = nord.nord15_term, })
+hi("Boolean", { fg = nord.nord9_gui, ctermfg = nord.nord9_term, })
+hi("Float", { fg = nord.nord15_gui, ctermfg = nord.nord15_term, })
+hi("Function", { fg = nord.nord8_gui, ctermfg = nord.nord8_term, })
+hi("Conditional", { fg = nord.nord9_gui, ctermfg = nord.nord9_term, })
+hi("Repeat", { fg = nord.nord9_gui, ctermfg = nord.nord9_term, })
+hi("Label", { fg = nord.nord9_gui, ctermfg = nord.nord9_term, })
+hi("Operator", { fg = nord.nord9_gui, ctermfg = nord.nord9_term, attr = "NONE", })
+hi("Keyword", { fg = nord.nord9_gui, ctermfg = nord.nord9_term, })
+hi("Exception", { fg = nord.nord9_gui, ctermfg = nord.nord9_term, })
+hi("Include", { fg = nord.nord9_gui, ctermfg = nord.nord9_term, })
+hi("Define", { fg = nord.nord9_gui, ctermfg = nord.nord9_term, })
+hi("Macro", { link = "Define" })
+hi("PreCondit", { link = "PreProc" })
+hi("StorageClass", { fg = nord.nord9_gui, ctermfg = nord.nord9_term, })
+hi("Structure", { fg = nord.nord9_gui, ctermfg = nord.nord9_term, })
+hi("Typedef", { fg = nord.nord9_gui, ctermfg = nord.nord9_term, })
+hi("Tag", { fg = nord.nord4_gui, })
+hi("SpecialChar", { fg = nord.nord13_gui, ctermfg = nord.nord13_term, })
+hi("Delimiter", { fg = nord.nord6_gui, ctermfg = nord.nord6_term, })
+hi("SpecialComment", { fg = nord.nord8_gui, ctermfg = nord.nord8_term, italic = true, cterm = { italic = true }, })
+hi("Debug", { })
+
+hi("DiagnosticError", { fg = nord.nord11_gui, ctermfg = nord.nord11_term, })
+hi("DiagnosticWarn", { fg = nord.nord13_gui, ctermfg = nord.nord13_term, })
+hi("DiagnosticInfo", { fg = nord.nord8_gui, ctermfg = nord.nord8_term, })
+hi("DiagnosticHint", { fg = nord.nord10_gui, ctermfg = nord.nord10_term, })
+hi("DiagnosticOk", { })
+hi("DiagnosticUnderlineError", { fg = nord.nord11_gui, ctermfg = nord.nord11_term, undercurl = true, cterm = { underline = true, }, })
+hi("DiagnosticUnderlineWarn", { fg = nord.nord13_gui, ctermfg = nord.nord13_term, undercurl = true, cterm = { underline = true, }, })
+hi("DiagnosticUnderlineInfo", { fg = nord.nord8_gui, ctermfg = nord.nord8_term, undercurl = true, cterm = { underline = true, }, })
+hi("DiagnosticUnderlineHint", { fg = nord.nord10_gui, ctermfg = nord.nord10_term, undercurl = true, cterm = { underline = true, }, })
+hi("DiagnosticUnderlineOk", { })
+hi("DiagnosticVirtualTextError", { link = "DiagnosticError" })
+hi("DiagnosticVirtualTextWarn",  { link = "DiagnosticWarn" })
+hi("DiagnosticVirtualTextInfo",  { link = "DiagnosticInfo" })
+hi("DiagnosticVirtualTextHint",  { link = "DiagnosticHint" })
+hi("DiagnosticVirtualTextOk",    { link = "DiagnosticOk" })
+hi("DiagnosticFloatingError",    { link = "DiagnosticError" })
+hi("DiagnosticFloatingWarn",     { link = "DiagnosticWarn" })
+hi("DiagnosticFloatingInfo",     { link = "DiagnosticInfo" })
+hi("DiagnosticFloatingHint",     { link = "DiagnosticHint" })
+hi("DiagnosticFloatingOk",       { link = "DiagnosticOk" })
+hi("DiagnosticSignError",        { link = "DiagnosticError" })
+hi("DiagnosticSignWarn",         { link = "DiagnosticWarn" })
+hi("DiagnosticSignInfo",         { link = "DiagnosticInfo" })
+hi("DiagnosticSignHint",         { link = "DiagnosticHint" })
+hi("DiagnosticSignOk",           { link = "DiagnosticOk" })
+hi("DiagnosticDeprecated",       { })
+
+hi("DiagnosticUnnecessary", { link = "Comment" })
+hi("LspInlayHint",          { link = "NonText" })
+hi("SnippetTabstop",        { link = "Visual" })
+hi("SnippetTabstopActive",  { link = "SnippetTabstop" })
+
+hi("@markup.raw",       { link = "Comment" })
+hi("@markup.link",      { link = "Identifier" })
+hi("@markup.heading",   { link = "Title" })
+hi("@markup.link.url",  { link = "Underlined" })
+hi("@markup.underline", { link = "Underlined" })
+hi("@comment.todo",     { link = "Todo" })
+
+hi("@comment",     { link = "Comment" })
+hi("@punctuation", { link = "Delimiter" })
+
+hi("@constant",          { link = "Constant" })
+hi("@constant.builtin",  { link = "Special" })
+hi("@constant.macro",    { link = "Define" })
+hi("@string",            { link = "String" })
+hi("@string.escape",     { link = "SpecialChar" })
+hi("@string.special",    { link = "SpecialChar" })
+hi("@character",         { link = "Character" })
+hi("@character.special", { link = "SpecialChar" })
+hi("@number",            { link = "Number" })
+hi("@boolean",           { link = "Boolean" })
+hi("@number.float",      { link = "Float" })
+
+hi("@function",                   { link = "Function" })
+hi("@function.builtin",           { link = "Special" })
+hi("@function.macro",             { link = "Macro" })
+hi("@function.method",            { link = "Function" })
+hi("@variable.parameter",         { link = "Identifier" })
+hi("@variable.parameter.builtin", { link = "Special" })
+hi("@variable.member",            { link = "Identifier" })
+hi("@property",                   { link = "Identifier" })
+hi("@attribute",                  { link = "Macro" })
+hi("@attribute.builtin",          { link = "Special" })
+hi("@constructor",                { link = "Special" })
+
+hi("@keyword.conditional", { link = "Conditional" })
+hi("@keyword.repeat",      { link = "Repeat" })
+hi("@keyword.type",        { link = "Structure" })
+hi("@label",               { link = "Label" })
+hi("@operator",            { link = "Operator" })
+hi("@keyword",             { link = "Keyword" })
+hi("@keyword.exception",   { link = "Exception" })
+
+hi("@variable",          { link = "Identifier" })
+hi("@type",              { link = "Type" })
+hi("@type.definition",   { link = "Typedef" })
+hi("@module",            { link = "Identifier" })
+hi("@keyword.import",    { link = "Include" })
+hi("@keyword.directive", { link = "PreProc" })
+hi("@keyword.debug",     { link = "Debug" })
+hi("@tag",               { link = "Tag" })
+hi("@tag.builtin",       { link = "Special" })
+
+hi("@lsp.type.class",         { link = "Structure" })
+hi("@lsp.type.comment",       { link = "Comment" })
+hi("@lsp.type.decorator",     { link = "Function" })
+hi("@lsp.type.enum",          { link = "Structure" })
+hi("@lsp.type.enumMember",    { link = "Constant" })
+hi("@lsp.type.function",      { link = "Function" })
+hi("@lsp.type.interface",     { link = "Structure" })
+hi("@lsp.type.macro",         { link = "Macro" })
+hi("@lsp.type.method",        { link = "Function" })
+hi("@lsp.type.namespace",     { link = "Structure" })
+hi("@lsp.type.parameter",     { link = "Identifier" })
+hi("@lsp.type.property",      { link = "Identifier" })
+hi("@lsp.type.struct",        { link = "Structure" })
+hi("@lsp.type.type",          { link = "Type" })
+hi("@lsp.type.typeParameter", { link = "TypeDef" })
+hi("@lsp.type.variable",      { link = "Identifier" })
+
+hi("ColorColumn", { fg = "NONE", bg = nord.nord1_gui, ctermfg = "NONE", ctermbg = nord.nord1_term })
+hi("CursorColumn", { bg = nord.nord1_gui, ctermfg = "NONE", ctermbg = nord.nord1_term, })
+hi("CursorLine", { bg = nord.nord1_gui, ctermfg = "NONE", ctermbg = nord.nord1_term, attr = "NONE", })
+hi("CursorLineNr", { fg = nord.nord4_gui, bg = nord.nord1_gui, ctermfg = "NONE", ctermbg = nord.nord1_term, })
+hi("DiffAdd", { })
+hi("DiffChange", { })
+hi("DiffDelete", { })
+hi("Directory", { fg = nord.nord8_gui, ctermfg = nord.nord8_term, ctermbg = "NONE", })
+hi("FoldColumn", { fg = nord.nord3_gui, bg = nord.nord0_gui, ctermfg = nord.nord3_term, ctermbg = "NONE", })
+hi("Folded", { fg = nord.nord3_gui, bg = nord.nord1_gui, ctermfg = nord.nord3_term, ctermbg = nord.nord1_term, bold = true, cterm = { bold = true }, })
 hi("LineNr", { fg = nord.nord3_gui, bg = "NONE", ctermfg = nord.nord3_term, ctermbg = "NONE", })
 hi("MatchParen", { fg = nord.nord8_gui, bg = nord.nord3_gui, ctermfg = nord.nord8_term, ctermbg = nord.nord3_term, })
-hi("NonText", { fg = nord.nord2_gui, ctermfg = nord.nord3_term, })
+hi("MoreMsg", { fg = nord.nord8_gui, ctermfg = nord.nord8_term, })
 hi("Pmenu", { fg = nord.nord4_gui, bg = nord.nord2_gui, ctermfg = "NONE", ctermbg = nord.nord1_term, attr = "NONE" })
-hi("PmenuSbar", { fg = nord.nord4_gui, bg = nord.nord2_gui, ctermfg = "NONE", ctermbg = nord.nord1_term, })
 hi("PmenuSel", { fg = nord.nord8_gui, bg = nord.nord3_gui, ctermfg = nord.nord8_term, ctermbg = nord.nord3_term, })
 hi("PmenuThumb", { fg = nord.nord8_gui, bg = nord.nord3_gui, ctermfg = "NONE", ctermbg = nord.nord3_term, })
+hi("Question", { fg = nord.nord4_gui, ctermfg = "NONE", })
+hi("Search", { fg = nord.nord1_gui, bg = nord.nord8_gui, ctermfg = nord.nord1_term, ctermbg = nord.nord8_term, attr = "NONE", })
+hi("SignColumn", { fg = nord.nord1_gui, bg = nord.nord0_gui, ctermfg = nord.nord1_term, ctermbg = "NONE", })
 hi("SpecialKey", { fg = nord.nord3_gui, ctermfg = nord.nord3_term, })
--- Spell
 hi("SpellBad", { fg = nord.nord11_gui, bg = nord.nord0_gui, sp = nord.nord11_gui, undercurl = true, ctermfg = nord.nord11_term, ctermbg = "NONE", cterm = { underline = true, }, })
 hi("SpellCap", { fg = nord.nord13_gui, bg = nord.nord0_gui, sp = nord.nord13_gui, undercurl = true, ctermfg = nord.nord13_term, ctermbg = "NONE", cterm = { underline = true, }, })
 hi("SpellLocal", { fg = nord.nord5_gui, bg = nord.nord0_gui, sp = nord.nord5_gui, undercurl = true, ctermfg = nord.nord5_term, ctermbg = "NONE", cterm = { underline = true, }, })
 hi("SpellRare", { fg = nord.nord6_gui, bg = nord.nord0_gui, sp = nord.nord6_gui, undercurl = true, ctermfg = nord.nord6_term, ctermbg = "NONE", cterm = { underline = true, }, })
--- Visual
+hi("StatusLineTerm", { link = "StatusLine" })
+hi("StatusLineTermNC", { link = "StatusLineNC" })
+hi("TabLine", { fg = nord.nord4_gui, bg = nord.nord1_gui, ctermfg = "NONE", ctermbg = nord.nord1_term, attr = "NONE", })
+hi("Title", { fg = nord.nord4_gui, ctermfg = "NONE", attr = "NONE", })
 hi("Visual", { bg = nord.nord2_gui, ctermbg = nord.nord1_term })
+hi("WarningMsg", { fg = nord.nord0_gui, bg = nord.nord13_gui, ctermfg = nord.nord1_term, ctermbg = nord.nord13_term, })
+hi("Comment", { fg = nord.nord3_gui_, ctermfg = nord.nord3_term, italic = true, cterm = { italic = true }, })
+hi("Constant", { fg = nord.nord4_gui, ctermfg = "NONE", })
+hi("Special", { fg = nord.nord4_gui, ctermfg = "NONE", })
+hi("Identifier", { fg = nord.nord4_gui, ctermfg = "NONE", attr = "NONE", })
+hi("Statement", { fg = nord.nord9_gui, ctermfg = nord.nord9_term, })
+hi("PreProc", { fg = nord.nord9_gui, ctermfg = nord.nord9_term, attr = "NONE", })
+hi("Type", { fg = nord.nord9_gui, ctermfg = nord.nord9_term, attr = "NONE", })
+hi("Underline", { underline = true, cterm = { underline = true }, })
+hi("Ignore", { })
+hi("Added", { })
+hi("Changed", { })
+hi("Removed", { })
+
+
+hi("Bold", { bold = true, cterm = { bold = true }, })
+hi("Italic", { italic = true, cterm = { italic = true }, })
+hi("Decorator", { fg = nord.nord12_gui, ctermfg = nord.nord12_term, })
+hi("Annotation", { link = "Decorator" })
+hi("Variable", { link = "Identifier" })
+hi("NonText", { fg = nord.nord2_gui, ctermfg = nord.nord3_term, })
 hi("VisualNOS", { bg = nord.nord2_gui, ctermbg = nord.nord1_term })
--- Neovim Support
 hi("healthError", { fg = nord.nord11_gui, bg = nord.nord1_gui, ctermfg = nord.nord11_term, ctermbg = nord.nord1_term, })
 hi("healthSuccess", { fg = nord.nord14_gui, bg = nord.nord1_gui, ctermfg = nord.nord14_term, ctermbg = nord.nord1_term, })
 hi("healthWarning", { fg = nord.nord13_gui, bg = nord.nord1_gui, ctermfg = nord.nord13_term, ctermbg = nord.nord1_term, })
 hi("TermCursorNC", { bg = nord.nord1_gui, ctermbg = nord.nord1_term, })
--- Neovim Diagnostics API
-hi("DiagnosticWarn", { fg = nord.nord13_gui, ctermfg = nord.nord13_term, })
-hi("DiagnosticError", { fg = nord.nord11_gui, ctermfg = nord.nord11_term, })
-hi("DiagnosticInfo", { fg = nord.nord8_gui, ctermfg = nord.nord8_term, })
-hi("DiagnosticHint", { fg = nord.nord10_gui, ctermfg = nord.nord10_term, })
-hi("DiagnosticUnderlineWarn", { fg = nord.nord13_gui, ctermfg = nord.nord13_term, undercurl = true, cterm = { underline = true, }, })
-hi("DiagnosticUnderlineError", { fg = nord.nord11_gui, ctermfg = nord.nord11_term, undercurl = true, cterm = { underline = true, }, })
-hi("DiagnosticUnderlineInfo", { fg = nord.nord8_gui, ctermfg = nord.nord8_term, undercurl = true, cterm = { underline = true, }, })
-hi("DiagnosticUnderlineHint", { fg = nord.nord10_gui, ctermfg = nord.nord10_term, undercurl = true, cterm = { underline = true, }, })
--- Neovim DocumentHighlight
 hi("LspCodeLens", { fg = nord.nord3_gui_, ctermfg = nord.nord3_term, })
 hi("LspReferenceText", { bg = nord.nord3_gui, ctermbg = nord.nord3_term, })
 hi("LspReferenceRead", { bg = nord.nord3_gui, ctermbg = nord.nord3_term, })
 hi("LspReferenceWrite", { bg = nord.nord3_gui, ctermbg = nord.nord3_term, })
 hi("LspSignatureActiveParameter", { fg = nord.nord8_gui, ctermfg = nord.nord8_term, underline = true, cterm = { underline = true, }, })
--- Gutter
-hi("CursorColumn", { bg = nord.nord1_gui, ctermfg = "NONE", ctermbg = nord.nord1_term, })
-hi("CursorLineNr", { fg = nord.nord4_gui, bg = nord.nord1_gui, ctermfg = "NONE", ctermbg = nord.nord1_term, })
-hi("Folded", { fg = nord.nord3_gui, bg = nord.nord1_gui, ctermfg = nord.nord3_term, ctermbg = nord.nord1_term, bold = true, cterm = { bold = true }, })
-hi("FoldColumn", { fg = nord.nord3_gui, bg = nord.nord0_gui, ctermfg = nord.nord3_term, ctermbg = "NONE", })
-hi("SignColumn", { fg = nord.nord1_gui, bg = nord.nord0_gui, ctermfg = nord.nord1_term, ctermbg = "NONE", })
--- Navigation
-hi("Directory", { fg = nord.nord8_gui, ctermfg = nord.nord8_term, ctermbg = "NONE", })
--- Prompt / Status
-hi("EndOfBuffer", { fg = nord.nord1_gui, ctermfg = nord.nord1_term, ctermbg = "NONE", })
-hi("ErrorMsg", { fg = nord.nord4_gui, bg = nord.nord11_gui, ctermfg = "NONE", ctermbg = nord.nord11_term, })
-hi("ModeMsg", { fg = nord.nord4_gui, })
-hi("MoreMsg", { fg = nord.nord8_gui, ctermfg = nord.nord8_term, })
-hi("Question", { fg = nord.nord4_gui, ctermfg = "NONE", })
-hi("StatusLine", { fg = nord.nord8_gui, bg = nord.nord3_gui, ctermfg = nord.nord8_term, ctermbg = nord.nord3_term, })
-hi("StatusLineNC", { fg = nord.nord4_gui, bg = nord.nord3_gui, ctermfg = "NONE", ctermbg = nord.nord3_term, })
-hi("StatusLineTerm", { link = "StatusLine" })
-hi("StatusLineTermNC", { link = "StatusLineNC" })
-hi("WarningMsg", { fg = nord.nord0_gui, bg = nord.nord13_gui, ctermfg = nord.nord1_term, ctermbg = nord.nord13_term, })
-hi("WildMenu", { fg = nord.nord8_gui, bg = nord.nord1_gui, ctermfg = nord.nord8_term, ctermbg = nord.nord1_term, })
--- Search
-hi("IncSearch", { fg = nord.nord6_gui, bg = nord.nord10_gui, ctermfg = nord.nord6_term, ctermbg = nord.nord10_term, underline = true, cterm = { underline = true }, })
-hi("Search", { fg = nord.nord1_gui, bg = nord.nord8_gui, ctermfg = nord.nord1_term, ctermbg = nord.nord8_term, attr = "NONE", })
--- Tabs
-hi("TabLine", { fg = nord.nord4_gui, bg = nord.nord1_gui, ctermfg = "NONE", ctermbg = nord.nord1_term, attr = "NONE", })
-hi("TabLineFill", { fg = nord.nord4_gui, bg = nord.nord1_gui, ctermfg = "NONE", ctermbg = nord.nord1_term, attr = "NONE", })
-hi("TabLineSel", { fg = nord.nord8_gui, bg = nord.nord3_gui, ctermfg = nord.nord8_term, ctermbg = nord.nord3_term, attr = "NONE", })
-hi("VertSplit", { fg = nord.nord2_gui, bg = nord.nord0_gui, ctermfg = nord.nord3_term, ctermbg = "NONE", })
--- Syntax
-hi("Boolean", { fg = nord.nord9_gui, ctermfg = nord.nord9_term, })
-hi("Character", { fg = nord.nord14_gui, ctermfg = nord.nord14_term, })
-hi("Comment", { fg = nord.nord3_gui_, ctermfg = nord.nord3_term, italic = true, cterm = { italic = true }, })
-hi("Conceal", { bg = "NONE", ctermbg = "NONE", })
-hi("Conditional", { fg = nord.nord9_gui, ctermfg = nord.nord9_term, })
-hi("Constant", { fg = nord.nord4_gui, ctermfg = "NONE", })
-hi("Decorator", { fg = nord.nord12_gui, ctermfg = nord.nord12_term, })
-hi("Define", { fg = nord.nord9_gui, ctermfg = nord.nord9_term, })
-hi("Delimiter", { fg = nord.nord6_gui, ctermfg = nord.nord6_term, })
-hi("Exception", { fg = nord.nord9_gui, ctermfg = nord.nord9_term, })
-hi("Float", { fg = nord.nord15_gui, ctermfg = nord.nord15_term, })
-hi("Function", { fg = nord.nord8_gui, ctermfg = nord.nord8_term, })
-hi("Identifier", { fg = nord.nord4_gui, ctermfg = "NONE", attr = "NONE", })
-hi("Include", { fg = nord.nord9_gui, ctermfg = nord.nord9_term, })
-hi("Keyword", { fg = nord.nord9_gui, ctermfg = nord.nord9_term, })
-hi("Label", { fg = nord.nord9_gui, ctermfg = nord.nord9_term, })
-hi("Number", { fg = nord.nord15_gui, ctermfg = nord.nord15_term, })
-hi("Operator", { fg = nord.nord9_gui, ctermfg = nord.nord9_term, attr = "NONE", })
-hi("PreProc", { fg = nord.nord9_gui, ctermfg = nord.nord9_term, attr = "NONE", })
-hi("Repeat", { fg = nord.nord9_gui, ctermfg = nord.nord9_term, })
-hi("Special", { fg = nord.nord4_gui, ctermfg = "NONE", })
-hi("SpecialChar", { fg = nord.nord13_gui, ctermfg = nord.nord13_term, })
-hi("SpecialComment", { fg = nord.nord8_gui, ctermfg = nord.nord8_term, italic = true, cterm = { italic = true }, })
-hi("Statement", { fg = nord.nord9_gui, ctermfg = nord.nord9_term, })
-hi("StorageClass", { fg = nord.nord9_gui, ctermfg = nord.nord9_term, })
-hi("String", { fg = nord.nord14_gui, ctermfg = nord.nord14_term, })
-hi("Structure", { fg = nord.nord9_gui, ctermfg = nord.nord9_term, })
-hi("Tag", { fg = nord.nord4_gui, })
-hi("Todo", { fg = nord.nord13_gui, bg = "NONE", ctermfg = nord.nord13_term, ctermbg = "NONE", })
-hi("Type", { fg = nord.nord9_gui, ctermfg = nord.nord9_term, attr = "NONE", })
-hi("Typedef", { fg = nord.nord9_gui, ctermfg = nord.nord9_term, })
-hi("Annotation", { link = "Decorator" })
-hi("Macro", { link = "Define" })
-hi("PreCondit", { link = "PreProc" })
-hi("Variable", { link = "Identifier" })
+
 
