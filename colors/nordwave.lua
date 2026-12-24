@@ -15,7 +15,47 @@ if vim.fn.exists("syntax_on") == 1 then
   vim.cmd("syntax reset")
 end
 
-vim.g.colors_name = "nord"
+vim.g.colors_name = "nordwave"
+
+
+------------------------------------------------------------------------------
+
+--[[
+-- 1. Palette
+local palette = {}
+
+-- 2. Configuration
+local config = {}
+
+-- 3. Derived colors
+local colors = {}
+
+-- 4. Highlight helpers
+local function hi(name, opts)
+    vim.api.nvim_set_hl(0, name, opts)
+end
+
+-- 5. Editor highlights
+
+-- 6. Native syntax highlights
+
+-- 7. Tree-sitter highlights
+
+-- 8. LSP semantic tokens
+
+-- 9. Language-specific highlights
+-- Python
+-- Lua
+-- TypeScript
+-- Java
+-- C / C++
+
+-- 10. Plugin integrations
+
+-- 11. Terminal colors
+
+-- 12. User custom highlights
+]]
 
 -- ---------------------------------------------------------------------------
 -- Palette

@@ -198,6 +198,7 @@ vim.pack.add({
   --- #Misc
   -- { src = "https://github.com/nvim-lua/plenary.nvim" },
   -- { src = "https://github.com/folke/todo-comments.nvim" },
+
 })
 
 -- ── Plugin's config dependecies ─────────────────────────────
@@ -225,7 +226,7 @@ vim.g.nord_underline = true
 -- Syntax
 vim.g.nord_italicize_comments = true
 
-vim.cmd.colorscheme("nord")
+vim.cmd.colorscheme("nordwave")
 
 -- ── fexptr file explorer ──────────────────────────────────────────────────────
 local ok_fex, fex = pcall(require, "fexptr")
