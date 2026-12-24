@@ -445,79 +445,6 @@ hi("Macro", { link = "Define" })
 hi("PreCondit", { link = "PreProc" })
 hi("Variable", { link = "Identifier" })
 
--- AsciiDoc
-hi("asciidocAttributeEntry", { fg = nord.nord10_gui, ctermfg = nord.nord10_term })
-hi("asciidocAttributeList", { fg = nord.nord10_gui, ctermfg = nord.nord10_term })
-hi("asciidocAttributeRef", { fg = nord.nord10_gui, ctermfg = nord.nord10_term })
-hi("asciidocHLabel", { fg = nord.nord9_gui, ctermfg = nord.nord9_term })
-hi("asciidocListingBlock", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
-hi("asciidocMacroAttributes", { fg = nord.nord8_gui, ctermfg = nord.nord8_term })
-hi("asciidocOneLineTitle", { fg = nord.nord8_gui, ctermfg = nord.nord8_term })
-hi("asciidocPassthroughBlock", { fg = nord.nord9_gui, ctermfg = nord.nord9_term })
-hi("asciidocQuotedMonospaced", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
-hi("asciidocTriplePlusPassthrough", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
-
--- AsciiDoc Links
-hi("asciidocAdmonition", { link = "Keyword" })
-hi("asciidocBackslash", { link = "Keyword" })
-hi("asciidocMacro", { link = "Keyword" })
-hi("asciidocQuotedBold", { link = "Bold" })
-hi("asciidocQuotedEmphasized", { link = "Italic" })
-hi("asciidocQuotedMonospaced2", { link = "asciidocQuotedMonospaced" })
-hi("asciidocQuotedUnconstrainedBold", { link = "asciidocQuotedBold" })
-hi("asciidocQuotedUnconstrainedEmphasized", { link = "asciidocQuotedEmphasized" })
-hi("asciidocURL", { link = "markdownLinkText" })
-
--- C
-hi("cIncluded", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
-
--- C Links
-hi("cOperator", { link = "Operator" })
-hi("cPreCondit", { link = "PreCondit" })
-hi("cConstant", { link = "Type" })
-
--- CMake
-hi("cmakeGeneratorExpression", { fg = nord.nord10_gui, ctermfg = nord.nord10_term, })
-
--- C# Links
-hi("csPreCondit", { link = "PreCondit" })
-hi("csType", { link = "Type" })
-hi("csXmlTag", { link = "SpecialComment" })
-
--- CSS
-hi("cssAttributeSelector", { fg = nord.nord7_gui, ctermfg = nord.nord7_term, })
-hi("cssDefinition", { fg = nord.nord7_gui, ctermfg = nord.nord7_term, attr = "NONE", })
-hi("cssIdentifier", { fg = nord.nord7_gui, ctermfg = nord.nord7_term, underline = config.underline, cterm = { underline = config.underline }, })
-hi("cssStringQ", { fg = nord.nord7_gui, ctermfg = nord.nord7_term, })
-
--- CSS Links
-hi("cssAttr", { link = "Keyword" })
-hi("cssBraces", { link = "Delimiter" })
-hi("cssClassName", { link = "cssDefinition" })
-hi("cssColor", { link = "Number" })
-hi("cssProp", { link = "cssDefinition" })
-hi("cssPseudoClass", { link = "cssDefinition" })
-hi("cssPseudoClassId", { link = "cssPseudoClass" })
-hi("cssVendor", { link = "Keyword" })
-
--- DOSINI
-hi("dosiniHeader", { fg = nord.nord8_gui, ctermfg = nord.nord8_term, })
-
--- DOSINI Links
-hi("dosiniLabel", { link = "Type" })
-
--- Desktop
-hi("dtExecKey", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
-hi("dtBooleanKey", { link = "dtExecKey" })
-hi("dtLocaleKey", { link = "dtExecKey" })
-hi("dtNumericKey", { link = "dtExecKey" })
-hi("dtTypeKey", { link = "dtExecKey" })
-
--- Desktop Links
-hi("dtDelim", { link = "Delimiter" })
-hi("dtLocaleValue", { link = "Keyword" })
-hi("dtTypeValue", { link = "Keyword" })
-
 -- Diff
 if config.uniform_diff_background == false then
   hi("DiffAdd", { fg = nord.nord14_gui, bg = nord.nord0_gui, ctermfg = nord.nord14_term, ctermbg = "NONE", reverse = true, cterm = { reverse = true }, })
@@ -537,92 +464,6 @@ hi("diffAdded", { link = "DiffAdd" })
 hi("diffChanged", { link = "DiffChange" })
 hi("diffRemoved", { link = "DiffDelete" })
 
--- Elixir
-hi("elixirModuleDeclaration", { fg = nord.nord7_gui, ctermfg = nord.nord7_term, })
-hi("elixirAlias", { fg = nord.nord7_gui, ctermfg = nord.nord7_term, })
-hi("elixirAtom", { fg = nord.nord6_gui, ctermfg = nord.nord6_term, bold = config.bold, cterm = { bold = config.bold }, })
-
--- Git
-hi("gitconfigVariable", { fg = nord.nord7_gui, ctermfg = nord.nord7_term, })
-
--- Help
-hi("helpBar", { fg = nord.nord3_gui, ctermfg = nord.nord3_term })
-hi("helpHyperTextJump", { fg = nord.nord8_gui, ctermfg = nord.nord8_term, underline = config.underline, cterm = { underline = config.underline }, })
-
--- HTML
-hi("htmlArg", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
-hi("htmlLink", { fg = nord.nord4_gui, attr = "NONE", sp = "NONE", })
-
--- HTML Links
-hi("htmlBold", { link = "Bold" })
-hi("htmlEndTag", { link = "htmlTag" })
-hi("htmlItalic", { link = "Italic" })
-hi("htmlH1", { link = "markdownH1" })
-hi("htmlH2", { link = "markdownH1" })
-hi("htmlH3", { link = "markdownH1" })
-hi("htmlH4", { link = "markdownH1" })
-hi("htmlH5", { link = "markdownH1" })
-hi("htmlH6", { link = "markdownH1" })
-hi("htmlSpecialChar", { link = "SpecialChar" })
-hi("htmlTag", { link = "Keyword" })
-hi("htmlTagN", { link = "htmlTag" })
-
--- Java
-hi("javaDocTags", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
-
--- Java Links
-hi("javaCommentTitle", { link = "Comment" })
-hi("javaScriptBraces", { link = "Delimiter" })
-hi("javaScriptIdentifier", { link = "Keyword" })
-hi("javaScriptNumber", { link = "Number" })
-
--- JSON
-hi("jsonKeyword", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
-
--- LESS
-hi("lessClass", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
-
--- LESS Links
-hi("lessAmpersand", { link = "Keyword" })
-hi("lessCssAttribute", { link = "Delimiter" })
-hi("lessFunction", { link = "Function" })
-hi("cssSelectorOp", { link = "Keyword" })
-
--- Lisp Links
-hi("lispAtomBarSymbol", { link = "SpecialChar" })
-hi("lispAtomList", { link = "SpecialChar" })
-hi("lispAtomMark", { link = "Keyword" })
-hi("lispBarSymbol", { link = "SpecialChar" })
-hi("lispFunc", { link = "Function" })
-
--- Markdown
-hi("markdownBlockquote", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
-hi("markdownCode", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
-hi("markdownCodeDelimiter", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
-hi("markdownFootnote", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
-hi("markdownId", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
-hi("markdownIdDeclaration", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
-hi("markdownH1", { fg = nord.nord8_gui, ctermfg = nord.nord8_term })
-hi("markdownLinkText", { fg = nord.nord8_gui, ctermfg = nord.nord8_term })
-hi("markdownUrl", { fg = nord.nord4_gui, ctermfg = "NONE", attr = "NONE", })
-
-hi("markdownBold", { link = "Bold" })
-hi("markdownBoldDelimiter", { link = "Keyword" })
-hi("markdownFootnoteDefinition", { link = "markdownFootnote" })
-hi("markdownH2", { link = "markdownH1" })
-hi("markdownH3", { link = "markdownH1" })
-hi("markdownH4", { link = "markdownH1" })
-hi("markdownH5", { link = "markdownH1" })
-hi("markdownH6", { link = "markdownH1" })
-hi("markdownIdDelimiter", { link = "Keyword" })
-hi("markdownItalic", { link = "Italic" })
-hi("markdownItalicDelimiter", { link = "Keyword" })
-hi("markdownLinkDelimiter", { link = "Keyword" })
-hi("markdownLinkTextDelimiter", { link = "Keyword" })
-hi("markdownListMarker", { link = "Keyword" })
-hi("markdownRule", { link = "Keyword" })
-hi("markdownHeadingDelimiter", { link = "Keyword" })
-
 -- Rust
 hi("rustAttribute", { fg = nord.nord10_gui, ctermfg = nord.nord10_term })
 hi("rustEnum", { fg = nord.nord7_gui, ctermfg = nord.nord7_term, bold = config.bold, cterm = { bold = config.bold }, })
@@ -637,60 +478,11 @@ hi("rustEnumVariant", { link = "rustEnum" })
 hi("rustEscape", { link = "SpecialChar" })
 hi("rustQuestionMark", { link = "Keyword" })
 
--- Sass
-hi("sassClass", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
-hi("sassId", { fg = nord.nord7_gui, ctermfg = nord.nord7_term, underline = config.underline, cterm = { underline = config.underline }, })
-
-hi("sassAmpersand", { link = "Keyword" })
-hi("sassClassChar", { link = "Delimiter" })
-hi("sassControl", { link = "Keyword" })
-hi("sassControlLine", { link = "Keyword" })
-hi("sassExtend", { link = "Keyword" })
-hi("sassFor", { link = "Keyword" })
-hi("sassFunctionDecl", { link = "Keyword" })
-hi("sassFunctionName", { link = "Function" })
-hi("sassidChar", { link = "sassId" })
-hi("sassInclude", { link = "SpecialChar" })
-hi("sassMixinName", { link = "Function" })
-hi("sassMixing", { link = "SpecialChar" })
-hi("sassReturn", { link = "Keyword" })
-
 -- Shell Links
 hi("shCmdParenRegion", { link = "Delimiter" })
 hi("shCmdSubRegion", { link = "Delimiter" })
 hi("shDerefSimple", { link = "Identifier" })
 hi("shDerefVar", { link = "Identifier" })
-
--- Vim
-hi("vimAugroup", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
-hi("vimMapRhs", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
-hi("vimNotation", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
-
-hi("vimFunc", { link = "Function" })
-hi("vimFunction", { link = "Function" })
-hi("vimUserFunc", { link = "Function" })
-
--- XML
-hi("xmlAttrib", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
-hi("xmlCdataStart", { fg = nord.nord3_gui_, ctermfg = nord.nord3_term, bold = config.bold, cterm = { bold = config.bold }, })
-hi("xmlNamespace", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
-
-hi("xmlAttribPunct", { link = "Delimiter" })
-hi("xmlCdata", { link = "Comment" })
-hi("xmlCdataCdata", { link = "xmlCdataStart" })
-hi("xmlCdataEnd", { link = "xmlCdataStart" })
-hi("xmlEndTag", { link = "xmlTagName" })
-hi("xmlProcessingDelim", { link = "Keyword" })
-hi("xmlTagName", { link = "Keyword" })
-
--- YAML
-hi("yamlBlockMappingKey", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
-
-hi("yamlBool", { link = "Keyword" })
-hi("yamlDocumentStart", { link = "Keyword" })
-
--- Gitsigns
-hi("GitSignsCurrentLineBlame", { link = "Comment" })
 
 -- Tree-sitter
 hi("@attribute", { link = "Annotation" })
@@ -706,30 +498,6 @@ hi("@tag.delimiter", { link = "Delimiter" })
 hi("@markup.underline", { link = "Underline" })
 hi("@variable", { link = "Variable" })
 hi("@variable.builtin", { link = "Keyword" })
-
---Markdown plasticboy/vim-markdown
-hi("mkdCode", { fg = nord.nord7_gui, ctermfg = nord.nord7_term, })
-hi("mkdFootnote", { fg = nord.nord8_gui, ctermfg = nord.nord8_term, })
-hi("mkdRule", { fg = nord.nord10_gui, ctermfg = nord.nord10_term, })
-hi("mkdLineBreak", { fg = nord.nord9_gui, ctermfg = nord.nord9_term, })
-
-hi("mkdBold", { link = "Bold" })
-hi("mkdItalic", { link = "Italic" })
-hi("mkdString", { link = "Keyword" })
-hi("mkdCodeStart", { link = "mkdCode" })
-hi("mkdCodeEnd", { link = "mkdCode" })
-hi("mkdBlockquote", { link = "Comment" })
-hi("mkdListItem", { link = "Keyword" })
-hi("mkdListItemLine", { link = "Normal" })
-hi("mkdFootnotes", { link = "mkdFootnote" })
-hi("mkdLink", { link = "markdownLinkText" })
-hi("mkdURL", { link = "markdownUrl" })
-hi("mkdInlineURL", { link = "mkdURL" })
-hi("mkdID", { link = "Identifier" })
-hi("mkdLinkDef", { link = "mkdLink" })
-hi("mkdLinkDefTarget", { link = "mkdURL" })
-hi("mkdLinkTitle", { link = "mkdInlineURL" })
-hi("mkdDelimiter", { link = "Keyword" })
 
 -- ---------------------------------------------------------------------------
 -- Neovim
@@ -777,40 +545,6 @@ hi("@lsp.typemod.variable.injected", { link = "@variable", })
 
 -- Docker
 hi("@property.dockerfile", { fg = nord.nord8_gui, })
-
--- ---------------------------------------------------------------------------
--- HTTP
--- ---------------------------------------------------------------------------
--- Tree-sitter
-hi("@constant.http", { fg = nord.nord13_gui, bold = true, })
-hi("@field.http", { fg = nord.nord14_gui, bold = true, })
-hi("@keyword.http", { fg = nord.nord14_gui, bold = true, })
-hi("@operator.http", { fg = nord.nord14_gui, underline = true, })
-hi("@parameter.http", { fg = nord.nord14_gui, bold = true, })
-hi("@variable.parameter.http", { fg = nord.nord14_gui, bold = true, })
-hi("@punctuation.delimiter.http", { fg = nord.nord14_gui, bold = true, })
-hi("@string.special.url.http", { fg = nord.nord14_gui, underline = true, })
-hi("@variable.member.http", { fg = nord.nord14_gui, underline = true, })
-hi("@type.http", { fg = nord.nord14_gui, underline = true, })
-hi("@string.http", { fg = nord.nord14_gui, underline = true, })
-hi("@text.uri.http", { fg = nord.nord14_gui, underline = true, })
-hi("@markup.link.url.http", { fg = nord.nord14_gui, underline = true, })
-hi("@variable.http", { fg = nord.nord14_gui, underline = true, })
-
--- HTTP response
-hi("httpResult200", { fg = nord.nord14_gui, })
-hi("httpResult300", { fg = nord.nord15_gui, })
-hi("httpResult400", { fg = nord.nord12_gui, })
-hi("httpResult500", { fg = nord.nord11_gui, })
-hi("httpResultComment", { fg = nord.nord3_gui_, })
-hi("httpResultDate", { fg = nord.nord3_gui_, italic = true, })
-hi("httpResultDateField", { fg = nord.nord9_gui, })
-hi("httpResultField", { fg = nord.nord9_gui, bold = true, })
-hi("httpResultHeader", { fg = nord.nord8_gui, bold = true, })
-hi("httpResultNumber", { fg = nord.nord15_gui, })
-hi("httpResultPath", { fg = nord.nord14_gui, })
-hi("httpResultString", { fg = nord.nord14_gui, })
-hi("httpResultTitle", { fg = nord.nord13_gui, bold = true, })
 
 -- ---------------------------------------------------------------------------
 -- SQL
@@ -1175,7 +909,6 @@ hi("@keyword.gosum", { fg = nord.nord13_gui, bold = true })
 -- ---------------------------------------------------------------------------
 -- Go
 -- ---------------------------------------------------------------------------
-
 -- Tree-sitter
 hi("@comment.documentation.go", { fg = special.sea })
 hi("@constant.builtin.go", { fg = nord.nord8_gui })
@@ -1208,7 +941,6 @@ hi("@type.go", { fg = special.light_blue })
 hi("@variable.go", { fg = nord.nord4_gui })
 hi("@variable.parameter.go", { fg = nord.nord4_gui })
 
-
 -- LSP semantic tokens
 hi("@lsp.keyword.go", { fg = nord.nord9_gui })
 
@@ -1237,7 +969,6 @@ hi("@lsp.typemod.typeParameter.definition.go", { fg = nord.nord13_gui })
 hi("@lsp.typemod.variable.defaultLibrary.go", { fg = nord.nord9_gui })
 hi("@lsp.typemod.variable.definition.go", { fg = nord.nord4_gui })
 hi("@lsp.typemod.variable.readonly.go", { fg = nord.nord8_gui })
-
 
 -- Vim syntax fallback
 hi("goBlock", { fg = nord.nord8_gui })
@@ -1269,7 +1000,6 @@ hi("@punctuation.bracket.lua", { fg = nord.nord8_gui })
 hi("@function.call.lua", { fg = nord.nord8_gui })
 hi("@constructor.lua", { fg = nord.nord8_gui })
 
-
 -- LSP semantic tokens
 hi("@lsp.type.variable.lua", { fg = nord.nord8_gui })
 hi("@lsp.type.property.lua", { fg = nord.nord4_gui })
@@ -1287,18 +1017,25 @@ hi("@lsp.typemod.function.declaration.lua", { fg = nord.nord8_gui })
 hi("@lsp.typemod.function.global.lua", { fg = special.sea })
 
 -- ---------------------------------------------------------------------------
--- Requirements
--- ---------------------------------------------------------------------------
-hi("@comment.requirements", { link = "Comment" })
-hi("@string.special.path.requirements", { fg = nord.nord8_gui })
-hi("@operator.requirements", { fg = nord.nord13_gui })
-hi("@punctuation.delimiter.requirements", { fg = nord.nord9_gui })
-hi("@number.requirements", { fg = nord.nord15_gui })
-hi("@keyword.requirements", { fg = nord.nord9_gui })
-
--- ---------------------------------------------------------------------------
 -- HTML
 -- ---------------------------------------------------------------------------
+-- HTML
+hi("htmlArg", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
+hi("htmlLink", { fg = nord.nord4_gui, attr = "NONE", sp = "NONE", })
+
+hi("htmlBold", { link = "Bold" })
+hi("htmlEndTag", { link = "htmlTag" })
+hi("htmlItalic", { link = "Italic" })
+hi("htmlH1", { link = "markdownH1" })
+hi("htmlH2", { link = "markdownH1" })
+hi("htmlH3", { link = "markdownH1" })
+hi("htmlH4", { link = "markdownH1" })
+hi("htmlH5", { link = "markdownH1" })
+hi("htmlH6", { link = "markdownH1" })
+hi("htmlSpecialChar", { link = "SpecialChar" })
+hi("htmlTag", { link = "Keyword" })
+hi("htmlTagN", { link = "htmlTag" })
+
 -- Vim syntax
 hi("htmlScriptTag", { fg = nord.nord9_gui })
 hi("htmlHead", { fg = nord.nord9_gui })
@@ -1322,6 +1059,19 @@ hi("@markup.link.url.html", { fg = nord.nord14_gui })
 -- ---------------------------------------------------------------------------
 -- CSS
 -- ---------------------------------------------------------------------------
+-- CSS
+hi("cssAttributeSelector", { fg = nord.nord7_gui, ctermfg = nord.nord7_term, })
+hi("cssDefinition", { fg = nord.nord7_gui, ctermfg = nord.nord7_term, attr = "NONE", })
+hi("cssIdentifier", { fg = nord.nord7_gui, ctermfg = nord.nord7_term, underline = config.underline, cterm = { underline = config.underline }, })
+hi("cssStringQ", { fg = nord.nord7_gui, ctermfg = nord.nord7_term, })
+hi("cssAttr", { link = "Keyword" })
+hi("cssBraces", { link = "Delimiter" })
+hi("cssClassName", { link = "cssDefinition" })
+hi("cssProp", { link = "cssDefinition" })
+hi("cssPseudoClass", { link = "cssDefinition" })
+hi("cssPseudoClassId", { link = "cssPseudoClass" })
+hi("cssVendor", { link = "Keyword" })
+
 -- Vim syntax
 hi("cssColor", { fg = nord.nord9_gui })
 hi("cssCommonAttr", { fg = nord.nord9_gui })
@@ -1356,6 +1106,15 @@ hi("@tag.attribute.css", { fg = nord.nord13_gui })
 -- ---------------------------------------------------------------------------
 -- Vimdoc
 -- ---------------------------------------------------------------------------
+-- Vim
+hi("vimAugroup", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
+hi("vimMapRhs", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
+hi("vimNotation", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
+
+hi("vimFunc", { link = "Function" })
+hi("vimFunction", { link = "Function" })
+hi("vimUserFunc", { link = "Function" })
+
 hi("@text.literal.vimdoc", { fg = nord.nord8_gui })
 hi("@markup.raw.vimdoc", { fg = nord.nord8_gui })
 
@@ -1479,6 +1238,34 @@ hi("@markup.list.checked.markdown", { fg = nord.nord14_gui })
 hi("@text.todo.unchecked.markdown", { fg = nord.nord13_gui })
 hi("@markup.list.unchecked.markdown", { fg = nord.nord13_gui })
 
+-- Markdown
+hi("markdownBlockquote", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
+hi("markdownCode", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
+hi("markdownCodeDelimiter", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
+hi("markdownFootnote", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
+hi("markdownId", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
+hi("markdownIdDeclaration", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
+hi("markdownH1", { fg = nord.nord8_gui, ctermfg = nord.nord8_term })
+hi("markdownLinkText", { fg = nord.nord8_gui, ctermfg = nord.nord8_term })
+hi("markdownUrl", { fg = nord.nord4_gui, ctermfg = "NONE", attr = "NONE", })
+
+hi("markdownBold", { link = "Bold" })
+hi("markdownBoldDelimiter", { link = "Keyword" })
+hi("markdownFootnoteDefinition", { link = "markdownFootnote" })
+hi("markdownH2", { link = "markdownH1" })
+hi("markdownH3", { link = "markdownH1" })
+hi("markdownH4", { link = "markdownH1" })
+hi("markdownH5", { link = "markdownH1" })
+hi("markdownH6", { link = "markdownH1" })
+hi("markdownIdDelimiter", { link = "Keyword" })
+hi("markdownItalic", { link = "Italic" })
+hi("markdownItalicDelimiter", { link = "Keyword" })
+hi("markdownLinkDelimiter", { link = "Keyword" })
+hi("markdownLinkTextDelimiter", { link = "Keyword" })
+hi("markdownListMarker", { link = "Keyword" })
+hi("markdownRule", { link = "Keyword" })
+hi("markdownHeadingDelimiter", { link = "Keyword" })
+
 -- ---------------------------------------------------------------------------
 -- XML
 -- ---------------------------------------------------------------------------
@@ -1487,6 +1274,18 @@ hi("@string.xml", { fg = nord.nord14_gui })
 hi("@tag.attribute.xml", { fg = nord.nord13_gui })
 hi("@tag.delimiter.xml", { fg = special.sea })
 hi("@punctuation.delimiter.xml", { fg = nord.nord14_gui })
+
+hi("xmlAttrib", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
+hi("xmlCdataStart", { fg = nord.nord3_gui_, ctermfg = nord.nord3_term, bold = config.bold, cterm = { bold = config.bold }, })
+hi("xmlNamespace", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
+
+hi("xmlAttribPunct", { link = "Delimiter" })
+hi("xmlCdata", { link = "Comment" })
+hi("xmlCdataCdata", { link = "xmlCdataStart" })
+hi("xmlCdataEnd", { link = "xmlCdataStart" })
+hi("xmlEndTag", { link = "xmlTagName" })
+hi("xmlProcessingDelim", { link = "Keyword" })
+hi("xmlTagName", { link = "Keyword" })
 
 -- ---------------------------------------------------------------------------
 -- YAML
@@ -1506,6 +1305,10 @@ hi("@punctuation.delimiter.yaml", { fg = nord.nord13_gui })
 hi("@punctuation.special.yaml", { fg = nord.nord8_gui, bold = true })
 hi("@constant.builtin.yaml", { fg = nord.nord9_gui })
 
+hi("yamlBlockMappingKey", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
+hi("yamlBool", { link = "Keyword" })
+hi("yamlDocumentStart", { link = "Keyword" })
+
 -- Vim syntax / Tree-sitter compatibility
 hi("yamlBool", { fg = nord.nord9_gui })
 hi("yamlDocumentStart", { fg = nord.nord9_gui })
@@ -1519,6 +1322,8 @@ hi("yamlBlockMappingKey", { fg = special.sea })
 -- ---------------------------------------------------------------------------
 -- JSON
 -- ---------------------------------------------------------------------------
+-- hi("jsonKeyword", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
+
 -- Tree-sitter
 hi("@label.json", { fg = nord.nord14_gui })
 hi("@property.json", { fg = special.sea })
