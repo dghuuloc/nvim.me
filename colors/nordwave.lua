@@ -380,7 +380,6 @@ hi("Question", { fg = nord.nord4_gui, ctermfg = "NONE", })
 
 local statusline_nc_bg = config.uniform_status_lines and nord.nord3_gui or nord.nord1_gui
 local statusline_nc_ctermbg = config.uniform_status_lines and nord.nord3_term or nord.nord1_term
-
 hi("StatusLine", { fg = nord.nord8_gui, bg = nord.nord3_gui, ctermfg = nord.nord8_term, ctermbg = nord.nord3_term, })
 hi("StatusLineNC", { fg = nord.nord4_gui, bg = statusline_nc_bg, ctermfg = "NONE", ctermbg = statusline_nc_ctermbg, })
 hi("StatusLineTerm", { link = "StatusLine" })
@@ -405,7 +404,6 @@ hi("VertSplit", {
   ctermbg = config.bold_vertical_split_line and nord.nord1_term or "NONE",
 })
 
--- Language Base Groups
 -- Syntax
 hi("Boolean", { fg = nord.nord9_gui, ctermfg = nord.nord9_term, })
 hi("Character", { fg = nord.nord14_gui, ctermfg = nord.nord14_term, })
@@ -458,58 +456,10 @@ else
   hi("DiffText", { fg = nord.nord9_gui, bg = nord.nord1_gui, ctermfg = nord.nord9_term, ctermbg = nord.nord1_term, })
 end
 
--- Diff Links
--- Legacy groups for official git.vim and diff.vim syntax
-hi("diffAdded", { link = "DiffAdd" })
-hi("diffChanged", { link = "DiffChange" })
-hi("diffRemoved", { link = "DiffDelete" })
-
--- Rust
-hi("rustAttribute", { fg = nord.nord10_gui, ctermfg = nord.nord10_term })
-hi("rustEnum", { fg = nord.nord7_gui, ctermfg = nord.nord7_term, bold = config.bold, cterm = { bold = config.bold }, })
-hi("rustMacro", { fg = nord.nord8_gui, ctermfg = nord.nord8_term, bold = config.bold, cterm = { bold = config.bold }, })
-hi("rustModPath", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
-hi("rustPanic", { fg = nord.nord9_gui, ctermfg = nord.nord9_term, bold = config.bold, cterm = { bold = config.bold }, })
-hi("rustTrait", { fg = nord.nord7_gui, ctermfg = nord.nord7_term, italic = config.italic, cterm = { italic = config.italic }, })
-
-hi("rustCommentLineDoc", { link = "Comment" })
-hi("rustDerive", { link = "rustAttribute" })
-hi("rustEnumVariant", { link = "rustEnum" })
-hi("rustEscape", { link = "SpecialChar" })
-hi("rustQuestionMark", { link = "Keyword" })
-
--- Shell Links
-hi("shCmdParenRegion", { link = "Delimiter" })
-hi("shCmdSubRegion", { link = "Delimiter" })
-hi("shDerefSimple", { link = "Identifier" })
-hi("shDerefVar", { link = "Identifier" })
-
--- Tree-sitter
-hi("@attribute", { link = "Annotation" })
-hi("@constant.builtin", { link = "Constant" })
-hi("@constructor", { link = "Function" })
-hi("@markup.italic", { link = "Italic" })
-hi("@function.builtin", { link = "Function" })
-hi("@function.macro", { link = "Function" })
-hi("@string.regexp", { link = "SpecialChar" })
-hi("@markup.strong", { link = "Bold" })
-hi("@module", { link = "Structure" })
-hi("@tag.delimiter", { link = "Delimiter" })
-hi("@markup.underline", { link = "Underline" })
-hi("@variable", { link = "Variable" })
-hi("@variable.builtin", { link = "Keyword" })
-
 -- ---------------------------------------------------------------------------
 -- Neovim
 -- ---------------------------------------------------------------------------
--- Neovim diagnostics
-hi("DiagnosticOk", { fg = nord.nord14_gui, bg = blend.green, bold = true, })
-hi("DiagnosticWarn", { fg = nord.nord13_gui, bg = blend.yellow, bold = true, })
-hi("DiagnosticError", { fg = nord.nord11_gui, bg = blend.red, bold = true, })
-
--- ---------------------------------------------------------------------------
 -- LSP Semantic Tokens
--- ---------------------------------------------------------------------------
 hi("@lsp.type.class", { link = "@type", })
 hi("@lsp.type.comment", { link = "@comment", })
 hi("@lsp.type.decorator", { link = "@attribute", })
@@ -542,9 +492,6 @@ hi("@lsp.typemod.operator.injected", { link = "@operator", })
 hi("@lsp.typemod.string.injected", { link = "@string", })
 hi("@lsp.typemod.variable.defaultLibrary", { link = "@variable.builtin", })
 hi("@lsp.typemod.variable.injected", { link = "@variable", })
-
--- Docker
-hi("@property.dockerfile", { fg = nord.nord8_gui, })
 
 -- ---------------------------------------------------------------------------
 -- SQL
@@ -886,105 +833,6 @@ hi("pythonStrInterpRegion", { fg = nord.nord13_gui })
 hi("pythonTodo", { fg = nord.nord12_gui, bold = true })
 
 -- ---------------------------------------------------------------------------
--- Go Modules
--- ---------------------------------------------------------------------------
--- go.mod
-hi("@text.uri.gomod", { fg = nord.nord14_gui })
-hi("@markup.link.url.gomod", { fg = nord.nord14_gui })
-hi("@comment.gomod", { link = "Comment" })
-hi("@keyword.gomod", { fg = nord.nord9_gui, bold = true })
-hi("@string.gomod", { fg = nord.nord13_gui, bold = true })
-hi("@string.special.url.gomod", { fg = nord.nord14_gui, bold = true })
-
--- go.sum
-hi("@string.special.gosum", { fg = nord.nord13_gui, bold = true })
-hi("@string.special.url.gosum", { fg = nord.nord14_gui, bold = true })
-hi("@string.special.symbol.gosum", { fg = nord.nord14_gui, bold = true })
-hi("@symbol.gosum", { fg = special.sea })
-hi("@attribute.gosum", { fg = nord.nord15_gui })
-hi("@punctuation.delimiter.gosum", { fg = nord.nord4_gui })
-hi("@number.gosum", { fg = nord.nord13_gui, bold = true })
-hi("@keyword.gosum", { fg = nord.nord13_gui, bold = true })
-
--- ---------------------------------------------------------------------------
--- Go
--- ---------------------------------------------------------------------------
--- Tree-sitter
-hi("@comment.documentation.go", { fg = special.sea })
-hi("@constant.builtin.go", { fg = nord.nord8_gui })
-hi("@constant.go", { link = "Constant" })
-
-hi("@field.go", { fg = nord.nord4_gui })
-hi("@variable.member.go", { fg = nord.nord4_gui })
-
-hi("@function.call.go", { fg = nord.nord8_gui })
-hi("@function.method.call.go", { fg = nord.nord8_gui })
-hi("@function.method.go", { fg = nord.nord8_gui })
-hi("@method.call.go", { fg = nord.nord9_gui })
-hi("@method.go", { fg = nord.nord8_gui })
-
-hi("@keyword.function.go", { fg = nord.nord9_gui })
-
-hi("@module.go", { fg = nord.nord4_gui })
-hi("@namespace.go", {})
-hi("@property.go", { fg = nord.nord8_gui })
-
-hi("@punctuation.bracket.go", { fg = nord.nord8_gui })
-
-hi("@string.escape.go", { fg = nord.nord13_gui })
-hi("@string.go", { fg = nord.nord14_gui })
-
-hi("@type.builtin.go", { fg = special.light_blue })
-hi("@type.definition.go", { fg = nord.nord4_gui })
-hi("@type.go", { fg = special.light_blue })
-
-hi("@variable.go", { fg = nord.nord4_gui })
-hi("@variable.parameter.go", { fg = nord.nord4_gui })
-
--- LSP semantic tokens
-hi("@lsp.keyword.go", { fg = nord.nord9_gui })
-
-hi("@lsp.mod.defaultLibrary.go", { fg = nord.nord8_gui })
-hi("@lsp.mod.definition.go", { fg = nord.nord4_gui })
-hi("@lsp.mod.readonly.go", { fg = nord.nord8_gui })
-hi("@lsp.mod.signature.go", { fg = nord.nord8_gui })
-
-hi("@lsp.type.function.go", { fg = nord.nord8_gui })
-hi("@lsp.type.keyword.go", { fg = nord.nord9_gui })
-hi("@lsp.type.method.go", { fg = nord.nord8_gui })
-hi("@lsp.type.namespace.go", {})
-hi("@lsp.type.operator.go", { fg = nord.nord13_gui })
-hi("@lsp.type.string.go", { fg = nord.nord14_gui })
-hi("@lsp.type.type.go", { fg = nord.nord4_gui })
-hi("@lsp.type.typeParameter.go", { fg = nord.nord13_gui })
-hi("@lsp.type.variable.go", { fg = nord.nord4_gui })
-
-hi("@lsp.typemod.function.definition.go", { fg = nord.nord8_gui })
-hi("@lsp.typemod.method.definition.go", { fg = nord.nord8_gui })
-hi("@lsp.typemod.method.signature.go", { fg = nord.nord8_gui })
-hi("@lsp.typemod.parameter.definition.go", { fg = nord.nord4_gui })
-hi("@lsp.typemod.type.defaultLibrary.go", { fg = nord.nord8_gui })
-hi("@lsp.typemod.type.definition.go", { fg = nord.nord4_gui })
-hi("@lsp.typemod.typeParameter.definition.go", { fg = nord.nord13_gui })
-hi("@lsp.typemod.variable.defaultLibrary.go", { fg = nord.nord9_gui })
-hi("@lsp.typemod.variable.definition.go", { fg = nord.nord4_gui })
-hi("@lsp.typemod.variable.readonly.go", { fg = nord.nord8_gui })
-
--- Vim syntax fallback
-hi("goBlock", { fg = nord.nord8_gui })
-hi("goConditional", { fg = nord.nord9_gui })
-hi("goConst", { fg = nord.nord13_gui })
-hi("goImport", { fg = special.sea })
-hi("goImportString", { fg = nord.nord14_gui })
-hi("goParen", { fg = nord.nord4_gui })
-
--- ---------------------------------------------------------------------------
--- Zsh
--- ---------------------------------------------------------------------------
-hi("zshDeref", { fg = special.sea })
-hi("zshTypes", { fg = nord.nord4_gui })
-
--- ---------------------------------------------------------------------------
 -- Lua
 -- ---------------------------------------------------------------------------
 -- Tree-sitter
@@ -1059,7 +907,6 @@ hi("@markup.link.url.html", { fg = nord.nord14_gui })
 -- ---------------------------------------------------------------------------
 -- CSS
 -- ---------------------------------------------------------------------------
--- CSS
 hi("cssAttributeSelector", { fg = nord.nord7_gui, ctermfg = nord.nord7_term, })
 hi("cssDefinition", { fg = nord.nord7_gui, ctermfg = nord.nord7_term, attr = "NONE", })
 hi("cssIdentifier", { fg = nord.nord7_gui, ctermfg = nord.nord7_term, underline = config.underline, cterm = { underline = config.underline }, })
@@ -1102,76 +949,6 @@ hi("@variable.css", { fg = special.sea })
 hi("@function.css", { fg = nord.nord8_gui })
 hi("@string.css", { fg = nord.nord14_gui })
 hi("@tag.attribute.css", { fg = nord.nord13_gui })
-
--- ---------------------------------------------------------------------------
--- Vimdoc
--- ---------------------------------------------------------------------------
--- Vim
-hi("vimAugroup", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
-hi("vimMapRhs", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
-hi("vimNotation", { fg = nord.nord7_gui, ctermfg = nord.nord7_term })
-
-hi("vimFunc", { link = "Function" })
-hi("vimFunction", { link = "Function" })
-hi("vimUserFunc", { link = "Function" })
-
-hi("@text.literal.vimdoc", { fg = nord.nord8_gui })
-hi("@markup.raw.vimdoc", { fg = nord.nord8_gui })
-
-hi("@text.literal.block.vimdoc", { fg = nord.nord8_gui, bold = true })
-hi("@markup.raw.block.vimdoc", { fg = nord.nord8_gui, bold = true })
-
-hi("@text.title.1.vimdoc", { fg = nord.nord9_gui })
-hi("@text.title.2.vimdoc", { fg = nord.nord9_gui })
-hi("@text.title.3.vimdoc", { fg = nord.nord9_gui })
-hi("@text.title.4.vimdoc", { fg = nord.nord8_gui })
-
-hi("@markup.heading.1.vimdoc", { fg = nord.nord9_gui })
-hi("@markup.heading.2.vimdoc", { fg = nord.nord9_gui })
-hi("@markup.heading.3.vimdoc", { fg = nord.nord9_gui })
-hi("@markup.heading.4.vimdoc", { fg = nord.nord8_gui })
-
-hi("@text.reference.vimdoc", { fg = nord.nord8_gui })
-hi("@markup.link.vimdoc", { fg = nord.nord8_gui })
-
-hi("@text.uri.vimdoc", { fg = nord.nord14_gui, underline = true, sp = nord.nord14_gui, })
-hi("@markup.link.url.vimdoc", { fg = nord.nord14_gui, underline = true, sp = nord.nord14_gui, })
-hi("@label.vimdoc", { fg = nord.nord13_gui })
-hi("@parameter.vimdoc", { fg = nord.nord8_gui })
-hi("@variable.parameter.vimdoc", { fg = nord.nord8_gui })
-hi("@conceal.vimdoc", { fg = nord.nord0_gui })
-
--- ---------------------------------------------------------------------------
--- Git Config
--- ---------------------------------------------------------------------------
-hi("@property.git_config", { fg = nord.nord8_gui })
-hi("@type.git_config", { fg = nord.nord9_gui })
-hi("@string.git_config", { fg = nord.nord14_gui })
-hi("@operator.git_config", { fg = nord.nord13_gui })
-
--- ---------------------------------------------------------------------------
--- Git Ignore
--- ---------------------------------------------------------------------------
-hi("@string.special.path.gitignore", { link = "Comment" })
-hi("@punctuation.delimiter.gitignore", { link = "Comment" })
-
--- ---------------------------------------------------------------------------
--- Bash
--- ---------------------------------------------------------------------------
-hi("@variable.bash", { fg = nord.nord4_gui })
-hi("@variable.parameter.bash", { fg = nord.nord8_gui, bold = true })
-hi("@parameter.bash", { fg = nord.nord8_gui })
-hi("@operator.bash", { fg = special.sea })
-hi("@constant.bash", { fg = nord.nord4_gui })
-
-hi("@string.regex.bash", { fg = nord.nord13_gui })
-hi("@string.regexp.bash", { fg = special.sea })
-
-hi("@function.call.bash", { fg = special.sea })
-hi("@function.builtin.bash", { fg = special.sea })
-
-hi("@punctuation.special.bash", { fg = nord.nord8_gui })
-hi("@punctuation.delimiter.bash", { fg = nord.nord8_gui })
 
 -- ---------------------------------------------------------------------------
 -- Markdown
