@@ -10,7 +10,8 @@ end
 
 vim.g.colors_name = "nordwave"
 
--- ColorScheme Engine
+-----------------------------------------------------------------------------------------------
+-- ColorScheme Util
 --- @param name string
 --- @param val vim.api.keyset.highlight
 local function hi(name, val)
@@ -48,6 +49,34 @@ local function hi(name, val)
   vim.api.nvim_set_hl(0, name, val)
 end
 
+---@param c  string
+function to_rgb(c)
+    c = string.lower(c)
+    return { tonumber(c:sub(2, 3), 16), tonumber(c:sub(4, 5), 16), tonumber(c:sub(6, 7), 16) }
+end
+
+---@param foreground string foreground color
+---@param background string background color
+---@param alpha number|string number between 0 and 1. 0 results in bg, 1 results in fg
+function blend(foreground, alpha, background)
+    alpha = type(alpha) == "string" and (tonumber(alpha, 16) / 0xff) or alpha
+    local bg = to_rgb(background)
+    local fg = to_rgb(foreground)
+
+    local blendChannel = function(i)
+        local ret = (alpha * fg[i] + ((1 - alpha) * bg[i]))
+        return math.floor(math.min(math.max(0, ret), 255) + 0.5)
+    end
+
+    return string.format("#%02x%02x%02x", blendChannel(1), blendChannel(2), blendChannel(3))
+end
+
+function get_color_hex(name)
+    local rgb = vim.api.nvim_get_color_by_name(name)
+    return string.format("#%06x", rgb)
+end
+
+-----------------------------------------------------------------------------------------------
 -- Palette
 ---@class BasePalette
 local nord = {
@@ -129,10 +158,10 @@ vim.g.terminal_color_15 = nord.nord6_gui
 
 -- Highlight Groups
 hi("Normal", {
-  fg = nord.white0_normal,  -- nord.nord4_gui
-  bg = nord.black1,          -- nord.nord0_gui
-  ctermfg = "NONE",         -- "NONE"
-  ctermbg = "NONE",         -- "NONE"
+  -- fg = nord.white0_normal,  -- nord.nord4_gui
+  bg = nord.gray0,             -- nord.nord0_gui
+  -- ctermfg = "NONE",         -- "NONE"
+  -- ctermbg = "NONE",         -- "NONE"
 })
 
 hi("Conceal", { bg = "NONE", ctermbg = "NONE", })
