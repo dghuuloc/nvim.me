@@ -158,8 +158,8 @@ vim.g.terminal_color_15 = nord.nord6_gui
 
 -- Highlight Groups
 hi("Normal", {
-  -- fg = nord.white0_normal,  -- nord.nord4_gui
-  bg = nord.gray0,             -- nord.nord0_gui
+  fg = nord.white0_normal,  -- nord.nord4_gui
+  bg = nord.gray0,          -- nord.nord0_gui
   -- ctermfg = "NONE",         -- "NONE"
   -- ctermbg = "NONE",         -- "NONE"
 })
