@@ -16,7 +16,7 @@ vim.g.colors_name = "nordwave"
 --- @param val vim.api.keyset.highlight
 local function hi(name, val)
   -- Force links
-  val.force = true
+  -- val.force = true
 
   -- Reset all attributes
   if val.attr == "NONE" then
@@ -36,44 +36,52 @@ local function hi(name, val)
       standout = false,
       strikethrough = false,
     }
-
   end
-
   -- Delete custom attribute
   val.attr = nil
-
   -- Make sure that `cterm` attribute is not populated from `gui`
   val.cterm = val.cterm or {} ---@type vim.api.keyset.highlight
-
   -- Define global highlight
   vim.api.nvim_set_hl(0, name, val)
 end
 
----@param c  string
-function to_rgb(c)
-    c = string.lower(c)
-    return { tonumber(c:sub(2, 3), 16), tonumber(c:sub(4, 5), 16), tonumber(c:sub(6, 7), 16) }
+local function is_none(string)
+  return string == "NONE" or string == "none"
+end
+
+local function hex_to_rgb(str)
+    str = string.lower(str)
+    return tonumber(str:sub(2, 3), 16), tonumber(str:sub(4, 5), 16), tonumber(str:sub(6, 7), 16)
+end
+
+local function rgb_to_hex(r, g, b)
+    return '#' .. string.format('%02X', r) .. string.format('%02X', g) .. string.format('%02X', b)
 end
 
 ---@param foreground string foreground color
 ---@param background string background color
----@param alpha number|string number between 0 and 1. 0 results in bg, 1 results in fg
-function blend(foreground, alpha, background)
-    alpha = type(alpha) == "string" and (tonumber(alpha, 16) / 0xff) or alpha
-    local bg = to_rgb(background)
-    local fg = to_rgb(foreground)
+---@param alpha number Number between 0 and 1. 0 results in bg, 1 results in fg.
+local function blend(foreground, background, alpha)
+  if is_none(foreground) or is_none(background) then
+    return "NONE"
+  end
 
-    local blendChannel = function(i)
-        local ret = (alpha * fg[i] + ((1 - alpha) * bg[i]))
-        return math.floor(math.min(math.max(0, ret), 255) + 0.5)
-    end
+  assert(type(alpha) == "number" and alpha >= 0 and alpha <= 1,
+    "alpha must be a number between 0 and 1")
 
-    return string.format("#%02x%02x%02x", blendChannel(1), blendChannel(2), blendChannel(3))
-end
+  local fg = { hex_to_rgb(foreground) }
+  local bg = { hex_to_rgb(background) }
 
-function get_color_hex(name)
-    local rgb = vim.api.nvim_get_color_by_name(name)
-    return string.format("#%06x", rgb)
+  local blend_channel = function(c_fg, c_bg)
+    local ret = (alpha * c_fg + ((1 - alpha) * c_bg))
+    return math.floor(math.min(math.max(0, ret), 255) + 0.5)
+  end
+
+  return rgb_to_hex(
+    blend_channel(fg[1], bg[1]),
+    blend_channel(fg[2], bg[2]),
+    blend_channel(fg[3], bg[3])
+  )
 end
 
 -----------------------------------------------------------------------------------------------
@@ -138,6 +146,105 @@ local nord = {
 
 }
 
+local defaults = {
+  bold_keywords = false,
+  italic_comments = true,
+  bright_border = false,
+  reduced_blue = true,
+  cursorline = {
+    bg = nord.black0,
+    bold = false,
+    bold_number = true,
+    theme = 'dark',
+    blend = 0.85,
+  },
+  visual = {
+    bg = nord.black0,
+    bold = false,
+    bold_number = true,
+    theme = 'dark',
+    blend = 0.85,
+  },
+  diff_blend = 0.2,
+}
+
+-- Semantic Palette
+-- Derived colors and semantic color aliases.
+local c = {}
+
+c.white0 = defaults.reduced_blue
+    and nord.white0_reduce_blue
+    or nord.white0_normal
+
+c.grey0 = nord.gray0
+c.grey1 = nord.nord0_gui
+c.grey2 = nord.nord1_gui
+c.grey3 = nord.nord2_gui
+c.grey4 = nord.nord3_gui
+c.grey5 = nord.gray5
+
+c.bg = nord.gray0
+c.bg_dark = nord.black0
+c.bg_sidebar = nord.gray0
+c.bg_statusline = nord.black0
+c.bg_fold = nord.nord1_gui
+
+c.bg_cursorline = blend(
+  defaults.cursorline.bg,
+  c.bg,
+  defaults.cursorline.blend
+)
+
+c.bg_visual = blend(
+  defaults.visual.bg,
+  c.bg,
+  defaults.visual.blend
+)
+
+c.border_fg = defaults.bright_border
+    and c.white0
+    or nord.black0
+c.border_bg = c.bg
+
+c.fg = c.white0
+c.fg_bright = nord.nord4_gui
+c.fg_dark = c.white0
+c.fg_sidebar = nord.nord1_gui
+c.fg_fold = c.fg
+c.fg_selected = c.fg_bright
+
+c.bg_float = nord.black1
+c.fg_float = c.fg
+c.bg_float_border = c.bg_float
+c.fg_float_border = c.border_fg
+
+c.bg_popup = c.bg_float
+c.bg_selected = nord.nord1_gui
+c.fg_popup = c.fg
+c.bg_popup_border = c.bg
+c.fg_popup_border = c.border_fg
+
+c.diff = {
+  change0 = blend(nord.nord9_gui, c.bg, 0.05),
+  change1 = blend(nord.nord8_gui, c.bg, defaults.diff_blend),
+  add = blend(nord.nord14_gui, c.bg, defaults.diff_blend),
+  delete = blend(nord.nord11_gui, c.bg, defaults.diff_blend),
+}
+
+c.git = {
+  add = nord.nord14_gui,
+  delete = nord.nord11_gui,
+  change = nord.nord9_gui,
+}
+
+c.error = nord.red_bright
+c.warn = nord.nord13_gui
+c.warning = c.warn
+c.hint = nord.green_bright
+c.info = nord.nord8_gui
+
+c.comment = nord.nord3_gui
+
 -- Apply terminal
 vim.g.terminal_color_0  = nord.nord1_gui
 vim.g.terminal_color_1  = nord.nord11_gui
@@ -160,8 +267,8 @@ vim.g.terminal_color_15 = nord.nord6_gui
 hi("Normal", {
   fg = nord.white0_normal,  -- nord.nord4_gui
   bg = nord.gray0,          -- nord.nord0_gui
-  -- ctermfg = "NONE",         -- "NONE"
-  -- ctermbg = "NONE",         -- "NONE"
+  -- ctermfg = "NONE",      -- "NONE"
+  -- ctermbg = "NONE",      -- "NONE"
 })
 
 hi("Conceal", { bg = "NONE", ctermbg = "NONE", })
@@ -205,7 +312,7 @@ hi("ComplHintMore",  { link = "MoreMsg" })
 hi("Substitute",     { link = "Search" })
 hi("Whitespace",     { link = "NonText" })
 hi("MsgSeparator",   { link = "StatusLine" })
-hi("NormalFloat", {  fg = nord.white0_normal, bg = nord.gray0, })
+hi("NormalFloat", {  fg = nord.white0_normal, bg = nord.black1, })
 hi("FloatBorder", { fg = nord.white0_normal, bg = nord.gray0, })
 hi("FloatTitle",     { link = "Title" })
 hi("FloatFooter",    { link = "Title" })
