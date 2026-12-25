@@ -128,7 +128,12 @@ vim.g.terminal_color_14 = nord.nord7_gui
 vim.g.terminal_color_15 = nord.nord6_gui
 
 -- Highlight Groups
-hi("Normal", { fg = nord.nord4_gui, bg = nord.nord0_gui, ctermfg = "NONE", ctermbg = "NONE", })
+hi("Normal", {
+  fg = nord.white0_normal,  -- nord.nord4_gui
+  bg = nord.black1,          -- nord.nord0_gui
+  ctermfg = "NONE",         -- "NONE"
+  ctermbg = "NONE",         -- "NONE"
+})
 
 hi("Conceal", { bg = "NONE", ctermbg = "NONE", })
 hi("Cursor", { fg = nord.nord0_gui, bg = nord.nord4_gui, ctermbg = "NONE" })
