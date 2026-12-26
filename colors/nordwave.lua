@@ -262,10 +262,10 @@ vim.g.terminal_color_15 = nord.nord6_gui
 
 -- Highlight Groups
 hi("Normal", {
-  fg = nord.white0_normal,  -- nord.nord4_gui
-  bg = nord.gray0,          -- nord.nord0_gui
-  -- ctermfg = "NONE",      -- "NONE"
-  -- ctermbg = "NONE",      -- "NONE"
+  fg = nord.fg,          -- nord.nord4_gui
+  bg = nord.bg,          -- nord.nord0_gui
+  -- ctermfg = "NONE",   -- "NONE"
+  -- ctermbg = "NONE",   -- "NONE"
 })
 
 hi("Conceal", { bg = "NONE", ctermbg = "NONE", })
@@ -309,8 +309,8 @@ hi("ComplHintMore",  { link = "MoreMsg" })
 hi("Substitute",     { link = "Search" })
 hi("Whitespace",     { link = "NonText" })
 hi("MsgSeparator",   { link = "StatusLine" })
-hi("NormalFloat", {  fg = nord.white0_normal, bg = nord.black1, })
-hi("FloatBorder", { fg = nord.white0_normal, bg = nord.gray0, })
+hi("NormalFloat",    { fg = nord.fg_float, bg = nord.black1, })
+hi("FloatBorder",    { fg = nord.fg_float_border, bg = nord.bg_float_border, })
 hi("FloatTitle",     { link = "Title" })
 hi("FloatFooter",    { link = "Title" })
 
@@ -333,7 +333,9 @@ hi("Conditional", { fg = nord.nord9_gui, ctermfg = nord.nord9_term, })
 hi("Repeat", { fg = nord.nord9_gui, ctermfg = nord.nord9_term, })
 hi("Label", { fg = nord.nord9_gui, ctermfg = nord.nord9_term, })
 hi("Operator", { fg = nord.nord9_gui, ctermfg = nord.nord9_term, attr = "NONE", })
-hi("Keyword", { fg = nord.nord9_gui, ctermfg = nord.nord9_term, })
+hi("Keyword", { fg = nord.nord9_gui, ctermfg = nord.nord9_term,
+  bold = defaults.bold_keywords, cterm = { bold = defaults.bold_keywords },
+})
 hi("Exception", { fg = nord.nord9_gui, ctermfg = nord.nord9_term, })
 hi("Include", { fg = nord.nord9_gui, ctermfg = nord.nord9_term, })
 hi("Define", { fg = nord.nord9_gui, ctermfg = nord.nord9_term, })
@@ -479,7 +481,7 @@ hi("TabLine", { fg = nord.nord4_gui, bg = nord.nord1_gui, ctermfg = "NONE", cter
 hi("Title", { fg = nord.nord4_gui, ctermfg = "NONE", attr = "NONE", })
 hi("Visual", { bg = nord.nord2_gui, ctermbg = nord.nord1_term })
 hi("WarningMsg", { fg = nord.nord0_gui, bg = nord.nord13_gui, ctermfg = nord.nord1_term, ctermbg = nord.nord13_term, })
-hi("Comment", { fg = nord.nord3_gui_, ctermfg = nord.nord3_term, italic = true, cterm = { italic = true }, })
+hi("Comment", { fg = nord.comment, ctermfg = nord.nord3_term, italic = defaults.italic_comments, cterm = { italic = defaults.italic_comments }, })
 hi("Constant", { fg = nord.nord4_gui, ctermfg = "NONE", })
 hi("Special", { fg = nord.nord4_gui, ctermfg = "NONE", })
 hi("Identifier", { fg = nord.nord4_gui, ctermfg = "NONE", attr = "NONE", })
