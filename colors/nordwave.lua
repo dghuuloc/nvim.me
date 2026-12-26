@@ -168,82 +168,79 @@ local defaults = {
   diff_blend = 0.2,
 }
 
--- Semantic Palette
 -- Derived colors and semantic color aliases.
-local c = {}
-
-c.white0 = defaults.reduced_blue
+nord.white0 = defaults.reduced_blue
     and nord.white0_reduce_blue
     or nord.white0_normal
 
-c.grey0 = nord.gray0
-c.grey1 = nord.nord0_gui
-c.grey2 = nord.nord1_gui
-c.grey3 = nord.nord2_gui
-c.grey4 = nord.nord3_gui
-c.grey5 = nord.gray5
+nord.grey0 = nord.gray0
+nord.grey1 = nord.nord0_gui
+nord.grey2 = nord.nord1_gui
+nord.grey3 = nord.nord2_gui
+nord.grey4 = nord.nord3_gui
+nord.grey5 = nord.gray5
 
-c.bg = nord.gray0
-c.bg_dark = nord.black0
-c.bg_sidebar = nord.gray0
-c.bg_statusline = nord.black0
-c.bg_fold = nord.nord1_gui
+nord.bg = nord.gray0
+nord.bg_dark = nord.black0
+nord.bg_sidebar = nord.gray0
+nord.bg_statusline = nord.black0
+nord.bg_fold = nord.nord1_gui
 
-c.bg_cursorline = blend(
+nord.bg_cursorline = blend(
   defaults.cursorline.bg,
-  c.bg,
+  nord.bg,
   defaults.cursorline.blend
 )
 
-c.bg_visual = blend(
+nord.bg_visual = blend(
   defaults.visual.bg,
-  c.bg,
+  nord.bg,
   defaults.visual.blend
 )
 
-c.border_fg = defaults.bright_border
-    and c.white0
+nord.border_fg = defaults.bright_border
+    and nord.white0
     or nord.black0
-c.border_bg = c.bg
+nord.border_bg = nord.bg
 
-c.fg = c.white0
-c.fg_bright = nord.nord4_gui
-c.fg_dark = c.white0
-c.fg_sidebar = nord.nord1_gui
-c.fg_fold = c.fg
-c.fg_selected = c.fg_bright
+nord.fg = nord.white0
+nord.fg_bright = nord.nord4_gui
+nord.fg_dark = nord.white0
+nord.fg_sidebar = nord.nord1_gui
+nord.fg_fold = nord.fg
+nord.fg_selected = nord.fg_bright
 
-c.bg_float = nord.black1
-c.fg_float = c.fg
-c.bg_float_border = c.bg_float
-c.fg_float_border = c.border_fg
+nord.bg_float = nord.black1
+nord.fg_float = nord.fg
+nord.bg_float_border = nord.bg_float
+nord.fg_float_border = nord.border_fg
 
-c.bg_popup = c.bg_float
-c.bg_selected = nord.nord1_gui
-c.fg_popup = c.fg
-c.bg_popup_border = c.bg
-c.fg_popup_border = c.border_fg
+nord.bg_popup = nord.bg_float
+nord.bg_selected = nord.nord1_gui
+nord.fg_popup = nord.fg
+nord.bg_popup_border = nord.bg
+nord.fg_popup_border = nord.border_fg
 
-c.diff = {
-  change0 = blend(nord.nord9_gui, c.bg, 0.05),
-  change1 = blend(nord.nord8_gui, c.bg, defaults.diff_blend),
-  add = blend(nord.nord14_gui, c.bg, defaults.diff_blend),
-  delete = blend(nord.nord11_gui, c.bg, defaults.diff_blend),
+nord.diff = {
+  change0 = blend(nord.nord9_gui, nord.bg, 0.05),
+  change1 = blend(nord.nord8_gui, nord.bg, defaults.diff_blend),
+  add = blend(nord.nord14_gui, nord.bg, defaults.diff_blend),
+  delete = blend(nord.nord11_gui, nord.bg, defaults.diff_blend),
 }
 
-c.git = {
+nord.git = {
   add = nord.nord14_gui,
   delete = nord.nord11_gui,
   change = nord.nord9_gui,
 }
 
-c.error = nord.red_bright
-c.warn = nord.nord13_gui
-c.warning = c.warn
-c.hint = nord.green_bright
-c.info = nord.nord8_gui
+nord.error = nord.red_bright
+nord.warn = nord.nord13_gui
+nord.warning = nord.warn
+nord.hint = nord.green_bright
+nord.info = nord.nord8_gui
 
-c.comment = nord.nord3_gui
+nord.comment = nord.nord3_gui
 
 -- Apply terminal
 vim.g.terminal_color_0  = nord.nord1_gui
