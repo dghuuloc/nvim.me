@@ -21,14 +21,17 @@
 
 -- dofile(vim.fs.joinpath(config, "commands.lua"))
 
-if vim.fn.has('nvim-0.12') == 0 then
-  error('This configuration requires Neovim 0.12 or newer')
-end
+-- if vim.fn.has('nvim-0.12') == 0 then
+--   error('This configuration requires Neovim 0.12 or newer')
+-- end
 
 -- ================================================================================================
 -- #key mappings
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
+
+vim.opt.background = "dark"
+vim.opt.termguicolors = true
 
 vim.opt.hidden = true                       -- allow hidden buffers
 vim.opt.errorbells = false                  -- no error sounds
@@ -209,11 +212,9 @@ require("me.nts")
 -- require("me.gitsigns")
 require("me.dap")
 
--- ── nordwave Colorscheme ─────────────────────────────
-vim.opt.background = "dark"
-vim.opt.termguicolors = true
-
-vim.cmd.colorscheme("nordwave")
+-- ── Colorscheme ─────────────────────────────
+require("me.highlights")
+-- vim.cmd.colorscheme("nordwave")
 
 -- ── fexptr file explorer ──────────────────────────────────────────────────────
 local ok_fex, fex = pcall(require, "fexptr")
