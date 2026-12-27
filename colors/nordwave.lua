@@ -576,14 +576,16 @@ hi("@lsp.type.regexp", { link = "SpecialChar" })
 
 -- Python
 -- treesitter
-hi("@keyword.type.python", { fg = nord.nord15_gui, ctermfg = nord.nord9_term,
+hi("@keyword.type.python", { fg = nord.nord15_gui, ctermfg = nord.nord15_term,
   bold = defaults.bold_keywords, cterm = { bold = defaults.bold_keywords },
 })
 hi("@keyword.function.python", { link = "@keyword.type.python" })
 hi("@keyword.conditional.python", { link = "@keyword.type.python" })
-hi("@keyword.return.python", { link = "Decorator" })
-hi("@keyword.exception.python", { fg = nord.nord11_gui, ctermfg = nord.nord9_term, })
-hi("@variable.python", {})
+hi("@keyword.return.python", { link = "@keyword.type.python" })
+hi("@keyword.exception.python", { fg = nord.nord11_gui, ctermfg = nord.nord11_term, })
+hi("@number.python", { fg = nord.nord12_gui, ctermfg = nord.nord12_term, })
+hi("@variable.python", { })
+
 hi("@variable.parameter.python", {})
 hi("@variable.builtin.python", {})
 
