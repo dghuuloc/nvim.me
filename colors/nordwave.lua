@@ -240,7 +240,7 @@ nord.warning = nord.warn
 nord.hint = nord.green_bright
 nord.info = nord.nord8_gui
 
-nord.comment = nord.nord3_gui
+nord.comment = nord.nord3_gui_
 
 -- Apply terminal
 vim.g.terminal_color_0  = nord.nord1_gui
@@ -262,8 +262,8 @@ vim.g.terminal_color_15 = nord.nord6_gui
 
 -- Highlight Groups
 hi("Normal", {
-  fg = nord.fg,          -- nord.nord4_gui
-  bg = nord.bg,          -- nord.nord0_gui
+  fg = nord.fg_dark,     -- nord.nord4_gui
+  bg = nord.bg_dark,     -- nord.nord0_gui
   -- ctermfg = "NONE",   -- "NONE"
   -- ctermbg = "NONE",   -- "NONE"
 })
@@ -573,3 +573,41 @@ hi("@lsp.type.string", { link = "String" })
 hi("@lsp.type.modifier", { link = "StorageClass" })
 hi("@lsp.type.event", { link = "Special" })
 hi("@lsp.type.regexp", { link = "SpecialChar" })
+
+-- Python
+-- treesitter
+hi("@keyword.type.python", { fg = nord.nord15_gui, ctermfg = nord.nord9_term,
+  bold = defaults.bold_keywords, cterm = { bold = defaults.bold_keywords },
+})
+hi("@keyword.function.python", { link = "@keyword.type.python" })
+hi("@keyword.conditional.python", { link = "@keyword.type.python" })
+hi("@keyword.return.python", { link = "Decorator" })
+hi("@keyword.exception.python", { fg = nord.nord11_gui, ctermfg = nord.nord9_term, })
+hi("@variable.python", {})
+hi("@variable.parameter.python", {})
+hi("@variable.builtin.python", {})
+
+-- pyright / basedpyright / pylsp
+hi("@lsp.type.decorator.python", { link = "Decorator" })
+
+-- vim syntax fallback (no treesitter / no lsp)
+-- ['pythonBuiltin']
+-- ['pythonClass']
+-- ['pythonConditional']
+-- ['pythonDecorator']
+-- ['pythonDecoratorName']
+-- ['pythonEscape']
+-- ['pythonException']
+-- ['pythonExceptions'
+-- ['pythonFunction']
+-- ['pythonImport']
+-- ['pythonInclude']
+-- ['pythonNumber']
+-- ['pythonOperator']
+-- ['pythonRepeat']
+-- ['pythonStatement']
+-- ['pythonString']
+-- ['pythonStrFormat']
+-- ['pythonStrFormatting']
+-- ['pythonStrInterpRegion']
+-- ['pythonTodo']
