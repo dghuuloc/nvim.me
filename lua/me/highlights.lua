@@ -106,7 +106,7 @@ local derived = {
   cursor_column = blend( palette.fg, 0.035, palette.bg),
   selection = blend( palette.blue, 0.22, palette.bg),
   visual = blend( palette.blue_dark, 0.30, palette.bg),
-  search = blend( palette.yellow, 0.22, palette.bg),
+  search = blend(palette.yellow, 0.24, palette.bg),
   inc_search = blend( palette.orange, 0.28, palette.bg),
   match = blend( palette.teal, 0.18, palette.bg),
   -- Foreground
@@ -172,14 +172,14 @@ hi("EndOfBuffer" , { fg = palette.bg_highlight, })
 hi("Cursor" , { fg = palette.bg, bg = palette.fg_bright, })
 hi("CursorLine" , { bg = derived.cursor_line, })
 hi("CursorColumn" , { bg = derived.cursor_column, })
-hi("CursorLineNr" , { fg = palette.fg_bright, bold = true, })
-hi("LineNr" , { fg = palette.fg_subtle, })
+hi("CursorLineNr", { fg = derived.fg_line_nr_active, bold = true, })
+hi("LineNr", { fg = derived.fg_line_nr, })
 hi("SignColumn" , { fg = palette.fg_subtle, bg = palette.bg, })
 -- Selection
 hi("Visual" , { bg = derived.visual, })
-hi("Search" , { fg = palette.bg_dark, bg = derived.search, })
-hi("IncSearch" , { fg = palette.bg_dark, bg = derived.inc_search, bold = true, })
-hi("CurSearch" , { fg = palette.bg_dark, bg = palette.yellow, bold = true, })
+hi("Search", { fg = palette.fg_bright, bg = derived.search, })
+hi("IncSearch", { fg = palette.bg, bg = palette.orange, bold = true, })
+hi("CurSearch", { fg = palette.bg, bg = palette.yellow, bold = true, })
 hi("MatchParen" , { fg = palette.cyan, bold = true, underline = true, })
 -- Window
 hi("WinSeparator" , { fg = palette.border, })
@@ -200,8 +200,8 @@ hi("TabLine" , { fg = palette.fg_muted, bg = palette.bg_sidebar, })
 hi("TabLineSel" , { fg = palette.fg_bright, bg = palette.bg_surface, bold = true, })
 hi("TabLineFill" , { bg = palette.bg_dark, })
 -- Misc
-hi("NonText" , { fg = palette.fg_subtle, })
-hi("SpecialKey" , { fg = palette.fg_subtle, })
+hi("NonText", { fg = derived.fg_nontext, })
+hi("SpecialKey", { fg = derived.fg_nontext, })
 hi("Title" , { fg = palette.cyan, bold = true, })
 hi("Directory" , { fg = palette.blue, })
 hi("Question" , { fg = palette.green, })
