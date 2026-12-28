@@ -65,129 +65,10 @@ local function get_color_hex(name)
   return string.format("#%06x", rgb)
 end
 
--- Find the closest alpha for a target color.
----@param foreground string
----@param background string
----@param target string
----@return number
-local function find_blend_alpha(foreground, background, target)
-  local target_rgb = hex_to_rgb(target)
-
-  local best_alpha = 0
-  local best_error = math.huge
-
-  for i = 0, 100000 do
-    local alpha = i / 100000
-    local result = hex_to_rgb(blend(foreground, alpha, background))
-
-    local error = 0
-
-    for channel = 1, 3 do
-      error = error + (result[channel] - target_rgb[channel]) ^ 2
-    end
-
-    if error < best_error then
-      best_error = error
-      best_alpha = alpha
-    end
-
-    if error == 0 then
-      break
-    end
-  end
-
-  return best_alpha, best_error
-end
-
-
 -- Define global highlight engine
 local function hi(name, val)
   vim.api.nvim_set_hl(0, name, val)
 end
-
-local c = {
-
-  -- colors
-  red = get_color_hex("LightCoral"),	           -- #F08080
-  green = get_color_hex("NvimLightGreen"),       -- #B3F6C0
-  yellow = get_color_hex("NvimLightYellow"),     -- #FCE094
-  magenta = get_color_hex("NvimLightMagenta"),   -- #FFCAFF
-  orange = get_color_hex("LightSalmon"),         -- #FFA07A
-  blue = get_color_hex("LightSkyBlue"),          -- #87CEFA
-  cyan = get_color_hex("NvimLightCyan"),         -- #8CF8F7
-
-  red1 = "#F08080",
-  green1 = "#B3F6C0",
-  yellow1 = "#FCE094",
-  magenta1 = "#FFCAFF",
-  orange1 = "#FFA07A",
-  blue1 = "#87CEFA",
-  cyan1 = "#8CF8F7",
-
-
-  -- Blacks/grays
-  black = get_color_hex("NvimDarkGray1"),
-  gray0 = get_color_hex("NvimDarkGray2"),
-  gray1 = get_color_hex("NvimDarkGray3"),
-  gray2 = get_color_hex("NvimDarkGray4"),
-  -- gray3 = blend("#FFFFFF", 0.03294, M.gray2),
-
-  -- Whites.
-  white0 = get_color_hex("NvimLightGray1"),
-  white1 = get_color_hex("NvimLightGray2"),
-  white2 = get_color_hex("NvimLightGray3"),
-  white3 = get_color_hex("NvimLightGray4"),
-}
-
-c.fg = c.white0
-c.bg = c.gray0
-c.bg_dark = c.black
-c.bg_float = blend(c.bg, 0.55, c.bg_dark)
-c.fg_dim = blend(c.white2, 0.65, c.bg_dark)
-c.bg_highlight = c.gray1
-
-c.diff = {
-  add = blend(c.green, 0.2, c.bg_dark),
-  delete = blend(c.red, 0.2, c.bg_dark),
-  change = blend(c.blue, 0.2, c.bg_dark),
-  text = blue,
-}
-
--- local M = {
---     -- Backgrounds.
---     bg = "#171C24",
---     bg_dark = "#12171E",
---     bg_float = "#202733",
---     bg_highlight = "#293442",
---     bg_selection = "#354456",
---
---     -- Foregrounds.
---     fg = "#DCE3EA",
---     fg_secondary = "#AAB7C4",
---     fg_muted = "#788797",
---
---     -- Accents.
---     red = "#E78383",
---     orange = "#E8A477",
---     yellow = "#D9C184",
---     green = "#91BFA5",
---     cyan = "#80C3C5",
---     blue = "#88AEDD",
---     purple = "#B5A0D5",
---     pink = "#D69CB8",
--- }
-
--- local palette = {
---     bg         = "#1B2029",
---     bg_dark    = "#171C24",
---     bg_surface = "#242933",
---     bg_float   = "#2E3440",
---     bg_overlay = "#3B4252",
---
---     fg_muted   = "#AAB3C5",
---
--- }
-
 
 local palette = {
   -- Polar Night: Background
@@ -219,42 +100,161 @@ local palette = {
   purple       = "#B48EAD",
 }
 
+local derived = {
+  -- Editor
+  cursor_line = blend( palette.fg, 0.035, palette.bg),
+  cursor_column = blend( palette.fg, 0.035, palette.bg),
+  selection = blend( palette.blue, 0.22, palette.bg),
+  visual = blend( palette.blue_dark, 0.30, palette.bg),
+  search = blend( palette.yellow, 0.22, palette.bg),
+  inc_search = blend( palette.orange, 0.28, palette.bg),
+  match = blend( palette.teal, 0.18, palette.bg),
+  -- Foreground
+  fg_disabled = blend( palette.fg, 0.35, palette.bg),
+  fg_nontext = blend( palette.fg, 0.20, palette.bg),
+  fg_line_nr = blend( palette.fg, 0.30, palette.bg),
+  fg_line_nr_active = blend( palette.fg, 0.65, palette.bg),
+  -- Semantic backgrounds
+  error_bg = blend( palette.red, 0.14, palette.bg),
+  warning_bg = blend( palette.yellow, 0.14, palette.bg),
+  info_bg = blend( palette.teal, 0.14, palette.bg),
+  success_bg = blend( palette.green, 0.14, palette.bg),
+  -- Diff
+  diff_add = blend( palette.green, 0.13, palette.bg),
+  diff_change = blend( palette.blue, 0.13, palette.bg),
+  diff_delete = blend( palette.red, 0.13, palette.bg),
+}
 
+-- Traditional syntax groups
+hi("Statement", { fg = palette.purple })
+hi("Comment", { fg = palette.fg_subtle, italic = true })
+hi("Conditional", { fg = palette.purple })
+hi("Repeat", { fg = palette.purple })
+hi("Keyword", { fg = palette.purple })
+
+hi("Function", { fg = palette.blue })
+
+hi("Type", { fg = palette.yellow })
+hi("StorageClass", { fg = palette.purple })
+hi("Structure", { fg = palette.yellow })
+
+hi("Identifier", { fg = palette.fg })
+hi("Constant", { fg = palette.teal })
+hi("String", { fg = palette.green })
+hi("Character", { fg = palette.green })
+hi("Number", { fg = palette.orange })
+hi("Boolean", { fg = palette.purple })
+
+hi("Operator", { fg = palette.fg_muted })
+hi("Delimiter", { fg = palette.fg_muted })
+
+hi("Special", { fg = palette.cyan })
+hi("PreProc", { fg = palette.purple })
+hi("Include", { fg = palette.purple })
+hi("Macro", { fg = palette.orange })
+hi("Todo", { fg = palette.yellow, bold = true, })
+hi("Define", { fg = palette.purple })
+hi("SpecialChar", { fg = palette.cyan })
+hi("SpecialComment", { fg = palette.fg_muted, italic = true, })
+hi("Underlined", { underline = true })
+hi("Ignore", { fg = palette.fg_subtle })
+hi("Error", { fg = palette.red, bold = true, })
+
+-- Editor highlight groups
 -- hi("Normal", { bg = "#242933", })
 -- hi("Normal", { bg ="#191D24", })
-hi("Normal", { bg ="#1B2029", })
--- hi("Normal", { bg = M.bg, })
+hi("Normal", { bg = palette.bg, fg = palette.fg })
+hi("NormalNC" , { fg = palette.fg, bg = palette.bg_sidebar, })
+hi("NormalFloat" , { fg = palette.fg, bg = palette.bg_float, })
+hi("FloatBorder" , { fg = palette.border, bg = palette.bg_float, })
+hi("EndOfBuffer" , { fg = palette.bg_highlight, })
+-- Cursor
+hi("Cursor" , { fg = palette.bg, bg = palette.fg_bright, })
+hi("CursorLine" , { bg = derived.cursor_line, })
+hi("CursorColumn" , { bg = derived.cursor_column, })
+hi("CursorLineNr" , { fg = palette.fg_bright, bold = true, })
+hi("LineNr" , { fg = palette.fg_subtle, })
+hi("SignColumn" , { fg = palette.fg_subtle, bg = palette.bg, })
+-- Selection
+hi("Visual" , { bg = derived.visual, })
+hi("Search" , { fg = palette.bg_dark, bg = derived.search, })
+hi("IncSearch" , { fg = palette.bg_dark, bg = derived.inc_search, bold = true, })
+hi("CurSearch" , { fg = palette.bg_dark, bg = palette.yellow, bold = true, })
+hi("MatchParen" , { fg = palette.cyan, bold = true, underline = true, })
+-- Window
+hi("WinSeparator" , { fg = palette.border, })
+hi("VertSplit" , { fg = palette.border, })
+-- Popup menu
+hi("Pmenu" , { fg = palette.fg, bg = palette.bg_float, })
+hi("PmenuSel" , { fg = palette.fg_bright, bg = palette.bg_highlight, bold = true, })
+hi("PmenuSbar" , { bg = palette.bg_surface, })
+hi("PmenuThumb" , { bg = palette.fg_subtle, })
+-- Status line
+hi("StatusLine" , { fg = palette.fg, bg = palette.bg_surface, })
+hi("StatusLineNC" , { fg = palette.fg_subtle, bg = palette.bg_sidebar, })
+-- Folds
+hi("Folded" , { fg = palette.fg_muted, bg = palette.bg_surface, })
+hi("FoldColumn" , { fg = palette.fg_subtle, bg = palette.bg, })
+-- Tabline
+hi("TabLine" , { fg = palette.fg_muted, bg = palette.bg_sidebar, })
+hi("TabLineSel" , { fg = palette.fg_bright, bg = palette.bg_surface, bold = true, })
+hi("TabLineFill" , { bg = palette.bg_dark, })
+-- Misc
+hi("NonText" , { fg = palette.fg_subtle, })
+hi("SpecialKey" , { fg = palette.fg_subtle, })
+hi("Title" , { fg = palette.cyan, bold = true, })
+hi("Directory" , { fg = palette.blue, })
+hi("Question" , { fg = palette.green, })
+hi("MoreMsg" , { fg = palette.teal, })
+hi("WarningMsg" , { fg = palette.yellow, })
+hi("ErrorMsg" , { fg = palette.red, bold = true, })
 
-hi("NormalFloat", { fg = c.fg, bg = c.bg })
-hi("FloatBorder", { fg = c.fg, bg = c.bg })
-hi("Visual", { bg = c.bg_highlight, })
--- hi("Statement", { fg = palette.red1, bold = false })
-
--- Syntax tweaks.
--- hi("MatchParen", { bg = palette.bg, underline = true })
--- hi("Statement", { fg = palette.orange, bold = false })
--- hi("Comment", { italic = true })
--- hi("Title", { fg = palette.yellow, bold = true })
--- hi("Constant", { bold = true })
--- hi("Number", { fg = palette.magenta })
--- hi("Boolean", { link = "Constant" })
--- hi("Type", { fg = palette.yellow })
--- hi("PreProc", { link = "Function" })
---
--- ["@module"] = { italic = true, fg = P.fg })
--- ["@keyword.directive"] = { fg = P.red })
--- ["@keyword.import"] = { link = "@keyword.directive" })
--- ["@boolean"] = { link = "Number" })
--- ["@string.special.url.gdscript"] = { underline = false })
-
-
-
--- local alpha, error = find_blend_alpha(
---   "#FFFFFF",
---   "#4F5258",
---   "#55585E"
--- )
-
--- print(alpha, error)
--- print(blend("#FFFFFF", alpha, "#4F5258"))
-
+-- Keywords
+hi("@keyword",  { fg = palette.purple })
+hi("@keyword.function",  { fg = palette.purple })
+hi("@keyword.return",  { fg = palette.purple })
+hi("@conditional",  { fg = palette.purple })
+hi("@repeat",  { fg = palette.purple })
+hi("@exception",  { fg = palette.red })
+-- Functions
+hi("@function",  { fg = palette.blue })
+hi("@function.call",  { fg = palette.blue })
+hi("@function.method",  { fg = palette.blue })
+hi("@function.method.call",  { fg = palette.blue })
+hi("@constructor",  { fg = palette.blue })
+-- Types
+hi("@type",  { fg = palette.yellow })
+hi("@type.builtin",  { fg = palette.teal })
+hi("@type.definition",  { fg = palette.yellow })
+hi("@attribute",  { fg = palette.orange })
+hi("@namespace",  { fg = palette.blue_dark })
+-- Variables
+hi("@variable",  { fg = palette.fg })
+hi("@variable.builtin",  { fg = palette.teal })
+hi("@variable.parameter",  { fg = palette.fg_muted })
+hi("@property",  { fg = palette.cyan })
+hi("@field",  { fg = palette.cyan })
+-- Constants
+hi("@constant",  { fg = palette.teal })
+hi("@constant.builtin",  { fg = palette.purple })
+hi("@boolean",  { fg = palette.purple })
+-- Literals
+hi("@string",  { fg = palette.green })
+hi("@string.documentation",  { fg = palette.fg_muted })
+hi("@string.escape",  { fg = palette.cyan })
+hi("@character",  { fg = palette.green })
+hi("@number",  { fg = palette.orange })
+hi("@number.float",  { fg = palette.orange })
+-- Operators and punctuation
+hi("@operator",  { fg = palette.fg_muted })
+hi("@punctuation.delimiter",  { fg = palette.fg_muted })
+hi("@punctuation.bracket",  { fg = palette.fg_muted })
+hi("@punctuation.special",  { fg = palette.cyan })
+-- Tags / markup
+hi("@tag",  { fg = palette.blue })
+hi("@tag.attribute",  { fg = palette.teal })
+hi("@tag.delimiter",  { fg = palette.fg_muted })
+-- Other
+hi("@label",  { fg = palette.orange })
+hi("@include",  { fg = palette.purple })
+hi("@text.reference",  { fg = palette.cyan })
