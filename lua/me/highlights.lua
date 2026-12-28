@@ -209,6 +209,8 @@ hi("Question" , { fg = palette.green, })
 hi("MoreMsg" , { fg = palette.teal, })
 hi("WarningMsg" , { fg = palette.yellow, })
 hi("ErrorMsg" , { fg = palette.red, bold = true, })
+hi("MsgArea", { fg = palette.fg, bg = palette.bg_dark, })
+hi("ModeMsg", { fg = palette.cyan, bold = true, })
 
 -- Keywords
 hi("@keyword",  { fg = palette.purple })
