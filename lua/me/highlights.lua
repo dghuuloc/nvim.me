@@ -109,7 +109,7 @@ local derived = {
   search = blend(palette.yellow, 0.24, palette.bg),
   inc_search = blend( palette.orange, 0.28, palette.bg),
   match = blend( palette.teal, 0.18, palette.bg),
-  directory = blend(palette.blue, 0.65, palette.fg),
+  directory = blend(palette.blue, 0.75, palette.fg),
   -- Foreground
   fg_disabled = blend( palette.fg, 0.35, palette.bg),
   fg_nontext = blend( palette.fg, 0.20, palette.bg),
