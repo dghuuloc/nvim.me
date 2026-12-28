@@ -109,6 +109,7 @@ local derived = {
   search = blend(palette.yellow, 0.24, palette.bg),
   inc_search = blend( palette.orange, 0.28, palette.bg),
   match = blend( palette.teal, 0.18, palette.bg),
+  directory = blend(palette.blue, 0.65, palette.fg),
   -- Foreground
   fg_disabled = blend( palette.fg, 0.35, palette.bg),
   fg_nontext = blend( palette.fg, 0.20, palette.bg),
@@ -203,7 +204,7 @@ hi("TabLineFill" , { bg = palette.bg_dark, })
 hi("NonText", { fg = derived.fg_nontext, })
 hi("SpecialKey", { fg = derived.fg_nontext, })
 hi("Title" , { fg = palette.cyan, bold = true, })
-hi("Directory" , { fg = palette.blue, })
+hi("Directory" , { fg = derived.directory, bold = true, })
 hi("Question" , { fg = palette.green, })
 hi("MoreMsg" , { fg = palette.teal, })
 hi("WarningMsg" , { fg = palette.yellow, })
