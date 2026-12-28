@@ -79,28 +79,47 @@ local palette = {
   bg_float     = "#303A49",
   bg_highlight = "#394455",
   border       = "#465366",
-
   -- Snow Storm: Foreground
   fg_subtle    = "#7E899B",
   fg_muted     = "#AAB4C3",
   fg           = "#D8DEE9",
   fg_bright    = "#ECEFF4",
-
   -- Frost: Accent
   teal         = "#8FBCBB",
   cyan         = "#88C0D0",
   blue         = "#81A1C1",
   blue_dark    = "#5E81AC",
-
   -- Aurora: Semantic
   red          = "#BF616A",
   orange       = "#D08770",
   yellow       = "#EBCB8B",
   green        = "#A3BE8C",
   purple       = "#B48EAD",
+  -- pink         = "#D0879A",
 }
 
 local derived = {
+  -- Foreground variants
+  white0_normal = blend(palette.fg, 0.78, palette.bg),
+  white0_reduce_blue = blend(palette.fg, 0.78, palette.bg_float),
+  -- Cyan / Teal variants
+  cyan_bright = blend(palette.teal, 0.85, palette.fg_bright),
+  cyan_dim = blend(palette.teal, 0.85, palette.bg_float),
+  -- Red variants
+  red_bright = blend(palette.red, 0.85, palette.fg_bright),
+  red_dim = blend(palette.red, 0.85, palette.bg_float),
+  -- Orange variants
+  orange_bright = blend(palette.orange, 0.85, palette.fg_bright),
+  orange_dim = blend(palette.orange, 0.85, palette.bg_float),
+  -- Yellow variants
+  yellow_bright = blend(palette.yellow, 0.85, palette.fg_bright),
+  yellow_dim = blend(palette.yellow, 0.85, palette.bg_float),
+  -- Green variants
+  green_bright = blend(palette.green, 0.85, palette.fg_bright),
+  green_dim = blend(palette.green, 0.85, palette.bg_float),
+  -- Purple / Magenta variants
+  magenta_bright = blend(palette.purple, 0.85, palette.fg_bright),
+  magenta_dim = blend(palette.purple, 0.85, palette.bg_float),
   -- Editor
   cursor_line = blend( palette.fg, 0.035, palette.bg),
   cursor_column = blend( palette.fg, 0.035, palette.bg),
@@ -132,23 +151,18 @@ hi("Comment", { fg = palette.fg_subtle, italic = true })
 hi("Conditional", { fg = palette.purple })
 hi("Repeat", { fg = palette.purple })
 hi("Keyword", { fg = palette.purple })
-
 hi("Function", { fg = palette.blue })
-
 hi("Type", { fg = palette.yellow })
 hi("StorageClass", { fg = palette.purple })
 hi("Structure", { fg = palette.yellow })
-
 hi("Identifier", { fg = palette.fg })
 hi("Constant", { fg = palette.teal })
 hi("String", { fg = palette.green })
 hi("Character", { fg = palette.green })
 hi("Number", { fg = palette.orange })
 hi("Boolean", { fg = palette.purple })
-
 hi("Operator", { fg = palette.fg_muted })
 hi("Delimiter", { fg = palette.fg_muted })
-
 hi("Special", { fg = palette.cyan })
 hi("PreProc", { fg = palette.purple })
 hi("Include", { fg = palette.purple })
@@ -169,38 +183,30 @@ hi("NormalNC" , { fg = palette.fg, bg = palette.bg_sidebar, })
 hi("NormalFloat" , { fg = palette.fg, bg = palette.bg_float, })
 hi("FloatBorder" , { fg = palette.border, bg = palette.bg_float, })
 hi("EndOfBuffer" , { fg = palette.bg_highlight, })
--- Cursor
 hi("Cursor" , { fg = palette.bg, bg = palette.fg_bright, })
 hi("CursorLine" , { bg = derived.cursor_line, })
 hi("CursorColumn" , { bg = derived.cursor_column, })
 hi("CursorLineNr", { fg = derived.fg_line_nr_active, bold = true, })
 hi("LineNr", { fg = derived.fg_line_nr, })
 hi("SignColumn" , { fg = palette.fg_subtle, bg = palette.bg, })
--- Selection
 hi("Visual" , { bg = derived.visual, })
 hi("Search", { fg = palette.fg_bright, bg = derived.search, })
 hi("IncSearch", { fg = palette.bg, bg = palette.orange, bold = true, })
 hi("CurSearch", { fg = palette.bg, bg = palette.yellow, bold = true, })
 hi("MatchParen" , { fg = palette.cyan, bold = true, underline = true, })
--- Window
 hi("WinSeparator" , { fg = palette.border, })
 hi("VertSplit" , { fg = palette.border, })
--- Popup menu
 hi("Pmenu" , { fg = palette.fg, bg = palette.bg_float, })
 hi("PmenuSel" , { fg = palette.fg_bright, bg = palette.bg_highlight, bold = true, })
 hi("PmenuSbar" , { bg = palette.bg_surface, })
 hi("PmenuThumb" , { bg = palette.fg_subtle, })
--- Status line
 hi("StatusLine" , { fg = palette.fg, bg = palette.bg_surface, })
 hi("StatusLineNC" , { fg = palette.fg_subtle, bg = palette.bg_sidebar, })
--- Folds
 hi("Folded" , { fg = palette.fg_muted, bg = palette.bg_surface, })
 hi("FoldColumn" , { fg = palette.fg_subtle, bg = palette.bg, })
--- Tabline
 hi("TabLine" , { fg = palette.fg_muted, bg = palette.bg_sidebar, })
 hi("TabLineSel" , { fg = palette.fg_bright, bg = palette.bg_surface, bold = true, })
 hi("TabLineFill" , { bg = palette.bg_dark, })
--- Misc
 hi("NonText", { fg = derived.fg_nontext, })
 hi("SpecialKey", { fg = derived.fg_nontext, })
 hi("Title" , { fg = palette.cyan, bold = true, })
@@ -211,6 +217,20 @@ hi("WarningMsg" , { fg = palette.yellow, })
 hi("ErrorMsg" , { fg = palette.red, bold = true, })
 hi("MsgArea", { fg = palette.fg, bg = palette.bg_dark, })
 hi("ModeMsg", { fg = palette.cyan, bold = true, })
+hi("MsgSeparator", { fg = palette.border, })
+
+-- Diagnostics
+hi("DiagnosticError", { fg = palette.red, underline = true, })
+hi("DiagnosticWarn", { fg = palette.yellow, underline = true, })
+hi("DiagnosticInfo", { fg = palette.teal, underline = true, })
+hi("DiagnosticHint", { fg = palette.blue, underline = true, })
+-- Diff
+hi("DiffAdd", { bg = derived.diff_add, })
+hi("DiffChange", { bg = derived.diff_change, })
+hi("DiffDelete", { bg = derived.diff_delete, })
+-- Window bars
+hi("WinBar", { fg = palette.fg, bg = palette.bg_surface, })
+hi("WinBarNC", { fg = palette.fg_subtle, bg = palette.bg_sidebar, })
 
 -- Keywords
 hi("@keyword",  { fg = palette.purple })
