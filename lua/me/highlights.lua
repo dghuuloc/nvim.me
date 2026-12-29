@@ -1,3 +1,25 @@
+-- ============================================================================
+-- Eirvoss
+-- A refined, cool-toned colorscheme for Neovim.
+-- ============================================================================
+
+-- ============================================================================
+-- 1. Configuration
+-- 2. Color Utilities
+-- 3. Base Palette
+-- 4. Derived Palette
+-- 5. Highlight Utilities
+-- 6. Editor Highlights
+-- 7. Vim Syntax Highlights
+-- 8. Treesitter Highlights
+-- 9. LSP Semantic Tokens
+-- 10. Diagnostics
+-- 11. Git / Diff
+-- 12. Terminal Colors
+-- 13. Plugin Integrations
+-- 14. Apply Highlights
+-- ============================================================================
+
 -- highlight utils
 -- Check whether a color is NONE.
 local function is_none(str)
@@ -152,9 +174,11 @@ hi("Conditional", { fg = palette.purple })
 hi("Repeat", { fg = palette.purple })
 hi("Keyword", { fg = palette.purple })
 hi("Function", { fg = palette.blue })
-hi("Type", { fg = palette.yellow })
+-- hi("Type", { fg = palette.yellow })
+hi("Type", { fg = palette.blue })
 hi("StorageClass", { fg = palette.purple })
-hi("Structure", { fg = palette.yellow })
+-- hi("Structure", { fg = palette.yellow })
+hi("Structure", { fg = palette.blue })
 hi("Identifier", { fg = palette.fg })
 hi("Constant", { fg = palette.teal })
 hi("String", { fg = palette.green })
@@ -238,7 +262,8 @@ hi("@keyword.function",  { fg = palette.purple })
 hi("@keyword.return",  { fg = palette.purple })
 hi("@conditional",  { fg = palette.purple })
 hi("@repeat",  { fg = palette.purple })
-hi("@exception",  { fg = palette.red })
+hi("@exception",  { fg = palette.purple })
+hi("@comment", { fg = palette.fg_subtle, italic = true })
 -- Functions
 hi("@function",  { fg = palette.blue })
 hi("@function.call",  { fg = palette.blue })
@@ -246,9 +271,9 @@ hi("@function.method",  { fg = palette.blue })
 hi("@function.method.call",  { fg = palette.blue })
 hi("@constructor",  { fg = palette.blue })
 -- Types
-hi("@type",  { fg = palette.yellow })
-hi("@type.builtin",  { fg = palette.teal })
-hi("@type.definition",  { fg = palette.yellow })
+hi("@type", { fg = palette.blue })
+hi("@type.builtin", { fg = palette.teal })
+hi("@type.definition", { fg = palette.blue })
 hi("@attribute",  { fg = palette.orange })
 hi("@namespace",  { fg = palette.blue_dark })
 -- Variables
@@ -264,7 +289,7 @@ hi("@boolean",  { fg = palette.purple })
 -- Literals
 hi("@string",  { fg = palette.green })
 hi("@string.documentation",  { fg = palette.fg_muted })
-hi("@string.escape",  { fg = palette.cyan })
+hi("@string.escape",  { fg = palette.orange })
 hi("@character",  { fg = palette.green })
 hi("@number",  { fg = palette.orange })
 hi("@number.float",  { fg = palette.orange })
