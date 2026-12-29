@@ -281,3 +281,5 @@ hi("@tag.delimiter",  { fg = palette.fg_muted })
 hi("@label",  { fg = palette.orange })
 hi("@include",  { fg = palette.purple })
 hi("@text.reference",  { fg = palette.cyan })
+
+hi("@lsp.type.class", { fg = palette.blue })
