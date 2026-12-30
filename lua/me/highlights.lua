@@ -3,6 +3,8 @@
 -- A refined, cool-toned colorscheme for Neovim.
 -- ============================================================================
 
+local c = require("util.color")
+
 -- highlight utils
 -- Check whether a color is NONE.
 local function is_none(str)
@@ -81,49 +83,66 @@ local palette = {
   fg           = "#D8DEE9",
   fg_bright    = "#ECEFF4",
 
-  -- Signature: Mineral Veil
-  glacial      = "#789DB8",
-  patina       = "#78A99A",
-  lichen       = "#A2A27C",
-  heather      = "#9C91BA",
+  -- Chromatic Base
+  red     = "#D78D92",
+  orange  = "#CF976A",
+  yellow  = "#ADA864",
+  green   = "#7BB587",
+  cyan    = "#57B6B6",
+  blue    = "#6EACD7",
+  violet  = "#9E9DDB",
+  magenta = "#C590C0",
 
-  blue_bright  = "#88C0D0",
-  blue         = "#81A1C1",
-  blue_dim     = "#5E81AC",
-
-  cyan_bright  = "#9FC6C5",
-  cyan         = "#8FBCBB",
-  cyan_dim     = "#80B3B2",
-
-  red_bright   = "#C5727A",
-  red          = "#BF616A",
-  red_dim      = "#B74E58",
-
-  orange_bright = "#D79784",
-  orange        = "#D08770",
-  orange_dim    = "#CB775D",
-
-  yellow_bright = "#EFD49F",
-  yellow        = "#EBCB8B",
-  yellow_dim    = "#E7C173",
-
-  green_bright  = "#B1C89D",
-  green         = "#A3BE8C",
-  green_dim     = "#97B67C",
-
-  magenta_bright = "#BE9DB8",
-  magenta        = "#B48EAD",
-  magenta_dim    = "#A97EA1",
-
-  pink           = "#D0879A",
 }
+
+-- Signature colors: Mineral Veil
+palette.glacial = c.hex(c.from_oklch({ L = 0.6780, C = 0.0570, h = 241.0 }))   -- #789DB8
+palette.patina = c.hex(c.from_oklch({ L = 0.6960, C = 0.0570, h = 174.0 }))    -- #78A99A
+palette.lichen = c.hex(c.from_oklch({ L = 0.7020, C = 0.0530, h = 108.0 }))    -- #A2A27C
+palette.heather = c.hex(c.from_oklch({ L = 0.6797, C = 0.0610, h = 298.0 }))   -- #9C91BA
+
+palette.red_bright = c.hex(c.from_oklch({ L = 0.645478440, C = 0.104875322, h = 14.245856146 }))
+palette.red_dim = c.hex(c.from_oklch({ L = 0.562184279, C = 0.136251673, h = 16.792837499 }))
+palette.orange_bright = c.hex(c.from_oklch({ L = 0.734060538, C = 0.082365922, h = 37.222166518 }))
+palette.orange_dim = c.hex(c.from_oklch({ L = 0.655179711, C = 0.112424987, h = 37.970706080 }))
+palette.yellow_bright = c.hex(c.from_oklch({ L = 0.879879242, C = 0.074858073, h = 83.940125882 }))
+palette.yellow_dim = c.hex(c.from_oklch({ L = 0.827574172, C = 0.106167717, h = 84.169466116 }))
+palette.green_bright = c.hex(c.from_oklch({ L = 0.804147213, C = 0.063914729, h = 130.674088984 }))
+palette.green_dim = c.hex(c.from_oklch({ L = 0.738403524, C = 0.086945525, h = 131.113192577 }))
+palette.magenta_bright = c.hex(c.from_oklch({L = 0.734098740, C = 0.053603052, h = 332.346961160}))
+palette.magenta_dim = c.hex(c.from_oklch({ L = 0.646473376, C = 0.071727083, h = 333.004731000 }))
+palette.cyan_bright = c.hex(c.from_oklch({ L = 0.798126506, C = 0.041468921, h = 194.413920925 }))
+palette.cyan_dim = c.hex(c.from_oklch({ L = 0.730702625, C = 0.053743403, h = 194.506203136 }))
+
+
+-- local result = c.optimize_oklch("#9C91BA", {
+--   initial = {
+--     L = 0.680,
+--     C = 0.061,
+--     h = 299.6,
+--   },
+--
+--   max_iterations = 1000,
+-- })
+-- local result = c.optimize_oklch("#BE9DB8")
+-- print("HEX:", result.hex)
+-- print("Distance:", result.distance)
+-- print("Exact:", result.exact)
+-- print(string.format(
+--     "L = %.9f, C = %.9f, h = %.9f",
+--     result.L,
+--     result.C,
+--     result.h
+-- ))
+--
 
 local derived = {
   -- Editor
   cursor_line = blend( palette.fg, 0.035, palette.bg),
   cursor_column = blend( palette.fg, 0.035, palette.bg),
   selection = blend( palette.blue, 0.22, palette.bg),
-  visual = blend( palette.blue_dim, 0.30, palette.bg),
+  -- visual = blend( palette.blue_dim, 0.30, palette.bg),
+  visual = blend( palette.blue, 0.30, palette.bg),
   search = blend(palette.yellow, 0.24, palette.bg),
   inc_search = blend( palette.orange, 0.28, palette.bg),
   match = blend( palette.cyan, 0.18, palette.bg),
@@ -142,6 +161,7 @@ local derived = {
   diff_change = blend( palette.blue, 0.13, palette.bg),
   diff_delete = blend( palette.red, 0.13, palette.bg),
 }
+
 
 -- Vim Syntax Highlights
 hi("Statement", { fg = palette.heather })
@@ -278,12 +298,12 @@ hi("@field",                    { fg = palette.fg })
 hi("@parameter",                { fg = palette.fg })
 
 -- Constants / Numbers
-hi("@constant",                 { fg = palette.orange_dim })
-hi("@constant.builtin",         { fg = palette.orange_dim })
-hi("@constant.macro",           { fg = palette.orange_dim })
-hi("@boolean",                  { fg = palette.orange_dim })
-hi("@number",                   { fg = palette.orange_dim })
-hi("@number.float",             { fg = palette.orange_dim })
+hi("@constant",                 { fg = palette.orange })
+hi("@constant.builtin",         { fg = palette.orange })
+hi("@constant.macro",           { fg = palette.orange })
+hi("@boolean",                  { fg = palette.orange })
+hi("@number",                   { fg = palette.orange })
+hi("@number.float",             { fg = palette.orange })
 
 -- Strings
 hi("@string",                   { fg = palette.lichen })
