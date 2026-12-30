@@ -3,23 +3,6 @@
 -- A refined, cool-toned colorscheme for Neovim.
 -- ============================================================================
 
--- ============================================================================
--- 1. Configuration
--- 2. Color Utilities
--- 3. Base Palette
--- 4. Derived Palette
--- 5. Highlight Utilities
--- 6. Editor Highlights
--- 7. Vim Syntax Highlights
--- 8. Treesitter Highlights
--- 9. LSP Semantic Tokens
--- 10. Diagnostics
--- 11. Git / Diff
--- 12. Terminal Colors
--- 13. Plugin Integrations
--- 14. Apply Highlights
--- ============================================================================
-
 -- highlight utils
 -- Check whether a color is NONE.
 local function is_none(str)
@@ -78,22 +61,13 @@ local function blend(foreground, alpha, background)
   )
 end
 
--- Resolve Neovim color name to HEX.
----@param name string
-local function get_color_hex(name)
-  local rgb = vim.api.nvim_get_color_by_name(name)
-  assert(rgb >= 0, "Invalid color name: " .. name)
-
-  return string.format("#%06x", rgb)
-end
-
 -- Define global highlight engine
 local function hi(name, val)
   vim.api.nvim_set_hl(0, name, val)
 end
 
 local palette = {
-  -- Polar Night: Background
+  -- Background
   bg_dark      = "#151A22",
   bg           = "#1B2029",
   bg_sidebar   = "#202733",
@@ -101,56 +75,58 @@ local palette = {
   bg_float     = "#303A49",
   bg_highlight = "#394455",
   border       = "#465366",
-  -- Snow Storm: Foreground
+  -- Foreground
   fg_subtle    = "#7E899B",
   fg_muted     = "#AAB4C3",
   fg           = "#D8DEE9",
   fg_bright    = "#ECEFF4",
-  -- Frost: Accent
-  teal         = "#8FBCBB",
-  cyan         = "#88C0D0",
+
+  -- Signature: Mineral Veil
+  glacial      = "#789DB8",
+  patina       = "#78A99A",
+  lichen       = "#A2A27C",
+  heather      = "#9C91BA",
+
+  blue_bright  = "#88C0D0",
   blue         = "#81A1C1",
-  blue_dark    = "#5E81AC",
-  -- Aurora: Semantic
+  blue_dim     = "#5E81AC",
+
+  cyan_bright  = "#9FC6C5",
+  cyan         = "#8FBCBB",
+  cyan_dim     = "#80B3B2",
+
+  red_bright   = "#C5727A",
   red          = "#BF616A",
-  orange       = "#D08770",
-  yellow       = "#EBCB8B",
-  green        = "#A3BE8C",
-  purple       = "#B48EAD",
-  -- pink         = "#D0879A",
+  red_dim      = "#B74E58",
+
+  orange_bright = "#D79784",
+  orange        = "#D08770",
+  orange_dim    = "#CB775D",
+
+  yellow_bright = "#EFD49F",
+  yellow        = "#EBCB8B",
+  yellow_dim    = "#E7C173",
+
+  green_bright  = "#B1C89D",
+  green         = "#A3BE8C",
+  green_dim     = "#97B67C",
+
+  magenta_bright = "#BE9DB8",
+  magenta        = "#B48EAD",
+  magenta_dim    = "#A97EA1",
+
+  pink           = "#D0879A",
 }
 
 local derived = {
-  -- Foreground variants
-  white0_normal = blend(palette.fg, 0.78, palette.bg),
-  white0_reduce_blue = blend(palette.fg, 0.78, palette.bg_float),
-  -- Cyan / Teal variants
-  cyan_bright = blend(palette.teal, 0.85, palette.fg_bright),
-  cyan_dim = blend(palette.teal, 0.85, palette.bg_float),
-  -- Red variants
-  red_bright = blend(palette.red, 0.85, palette.fg_bright),
-  red_dim = blend(palette.red, 0.85, palette.bg_float),
-  -- Orange variants
-  orange_bright = blend(palette.orange, 0.85, palette.fg_bright),
-  orange_dim = blend(palette.orange, 0.85, palette.bg_float),
-  -- Yellow variants
-  yellow_bright = blend(palette.yellow, 0.85, palette.fg_bright),
-  yellow_dim = blend(palette.yellow, 0.85, palette.bg_float),
-  -- Green variants
-  green_bright = blend(palette.green, 0.85, palette.fg_bright),
-  green_dim = blend(palette.green, 0.85, palette.bg_float),
-  -- Purple / Magenta variants
-  magenta_bright = blend(palette.purple, 0.85, palette.fg_bright),
-  magenta_dim = blend(palette.purple, 0.85, palette.bg_float),
   -- Editor
   cursor_line = blend( palette.fg, 0.035, palette.bg),
   cursor_column = blend( palette.fg, 0.035, palette.bg),
   selection = blend( palette.blue, 0.22, palette.bg),
-  visual = blend( palette.blue_dark, 0.30, palette.bg),
+  visual = blend( palette.blue_dim, 0.30, palette.bg),
   search = blend(palette.yellow, 0.24, palette.bg),
   inc_search = blend( palette.orange, 0.28, palette.bg),
-  match = blend( palette.teal, 0.18, palette.bg),
-  directory = blend(palette.blue, 0.75, palette.fg),
+  match = blend( palette.cyan, 0.18, palette.bg),
   -- Foreground
   fg_disabled = blend( palette.fg, 0.35, palette.bg),
   fg_nontext = blend( palette.fg, 0.20, palette.bg),
@@ -159,7 +135,7 @@ local derived = {
   -- Semantic backgrounds
   error_bg = blend( palette.red, 0.14, palette.bg),
   warning_bg = blend( palette.yellow, 0.14, palette.bg),
-  info_bg = blend( palette.teal, 0.14, palette.bg),
+  info_bg = blend( palette.cyan, 0.14, palette.bg),
   success_bg = blend( palette.green, 0.14, palette.bg),
   -- Diff
   diff_add = blend( palette.green, 0.13, palette.bg),
@@ -167,41 +143,38 @@ local derived = {
   diff_delete = blend( palette.red, 0.13, palette.bg),
 }
 
--- Traditional syntax groups
-hi("Statement", { fg = palette.purple })
-hi("Comment", { fg = palette.fg_subtle, italic = true })
-hi("Conditional", { fg = palette.purple })
-hi("Repeat", { fg = palette.purple })
-hi("Keyword", { fg = palette.purple })
-hi("Function", { fg = palette.blue })
--- hi("Type", { fg = palette.yellow })
-hi("Type", { fg = palette.blue })
-hi("StorageClass", { fg = palette.purple })
--- hi("Structure", { fg = palette.yellow })
-hi("Structure", { fg = palette.blue })
+-- Vim Syntax Highlights
+hi("Statement", { fg = palette.heather })
+hi("Conditional", { fg = palette.heather })
+hi("Repeat", { fg = palette.heather })
+hi("Keyword", { fg = palette.heather })
+hi("StorageClass", { fg = palette.heather })
+hi("Function", { fg = palette.glacial })
+hi("Type", { fg = palette.glacial })
+hi("Structure", { fg = palette.glacial })
 hi("Identifier", { fg = palette.fg })
-hi("Constant", { fg = palette.teal })
-hi("String", { fg = palette.green })
-hi("Character", { fg = palette.green })
-hi("Number", { fg = palette.orange })
-hi("Boolean", { fg = palette.purple })
+hi("Constant", { fg = palette.orange_dim })
+hi("Number", { fg = palette.orange_dim })
+hi("Boolean", { fg = palette.orange_dim })
+hi("String", { fg = palette.lichen })
+hi("Character", { fg = palette.lichen })
 hi("Operator", { fg = palette.fg_muted })
 hi("Delimiter", { fg = palette.fg_muted })
 hi("Special", { fg = palette.cyan })
-hi("PreProc", { fg = palette.purple })
-hi("Include", { fg = palette.purple })
-hi("Macro", { fg = palette.orange })
-hi("Todo", { fg = palette.yellow, bold = true, })
-hi("Define", { fg = palette.purple })
-hi("SpecialChar", { fg = palette.cyan })
+hi("PreProc", { fg = palette.heather })
+hi("Include", { fg = palette.heather })
+hi("Define", { fg = palette.heather })
+hi("Macro", { fg = palette.orange_dim })
+hi("SpecialChar", { fg = palette.lichen })
 hi("SpecialComment", { fg = palette.fg_muted, italic = true, })
+
+hi("Comment", { fg = palette.fg_subtle, italic = true })
+hi("Todo", { fg = palette.yellow, bold = true, })
 hi("Underlined", { underline = true })
 hi("Ignore", { fg = palette.fg_subtle })
 hi("Error", { fg = palette.red, bold = true, })
 
 -- Editor highlight groups
--- hi("Normal", { bg = "#242933", })
--- hi("Normal", { bg ="#191D24", })
 hi("Normal", { bg = palette.bg, fg = palette.fg })
 hi("NormalNC" , { fg = palette.fg, bg = palette.bg_sidebar, })
 hi("NormalFloat" , { fg = palette.fg, bg = palette.bg_float, })
@@ -215,13 +188,16 @@ hi("LineNr", { fg = derived.fg_line_nr, })
 hi("SignColumn" , { fg = palette.fg_subtle, bg = palette.bg, })
 hi("Visual" , { bg = derived.visual, })
 hi("Search", { fg = palette.fg_bright, bg = derived.search, })
-hi("IncSearch", { fg = palette.bg, bg = palette.orange, bold = true, })
+hi("IncSearch", { bg = derived.inc_search, fg = palette.bg_dark, bold = true, })
 hi("CurSearch", { fg = palette.bg, bg = palette.yellow, bold = true, })
-hi("MatchParen" , { fg = palette.cyan, bold = true, underline = true, })
+hi("MatchParen", { bg = derived.match, fg = palette.cyan, bold = true, })
 hi("WinSeparator" , { fg = palette.border, })
 hi("VertSplit" , { fg = palette.border, })
 hi("Pmenu" , { fg = palette.fg, bg = palette.bg_float, })
-hi("PmenuSel" , { fg = palette.fg_bright, bg = palette.bg_highlight, bold = true, })
+hi("PmenuSel" , { fg = palette.fg_bright, bg = derived.selection, bold = true, })
+hi("PmenuExtra", { fg = derived.fg_disabled, })
+hi("PmenuKind", { fg = derived.fg_disabled, })
+hi("QuickFixLine", { bg = derived.selection, })
 hi("PmenuSbar" , { bg = palette.bg_surface, })
 hi("PmenuThumb" , { bg = palette.fg_subtle, })
 hi("StatusLine" , { fg = palette.fg, bg = palette.bg_surface, })
@@ -234,9 +210,9 @@ hi("TabLineFill" , { bg = palette.bg_dark, })
 hi("NonText", { fg = derived.fg_nontext, })
 hi("SpecialKey", { fg = derived.fg_nontext, })
 hi("Title" , { fg = palette.cyan, bold = true, })
-hi("Directory" , { fg = derived.directory, bold = true, })
+hi("Directory" , { fg = palette.glacial, bold = true, })
 hi("Question" , { fg = palette.green, })
-hi("MoreMsg" , { fg = palette.teal, })
+hi("MoreMsg" , { fg = palette.cyan, })
 hi("WarningMsg" , { fg = palette.yellow, })
 hi("ErrorMsg" , { fg = palette.red, bold = true, })
 hi("MsgArea", { fg = palette.fg, bg = palette.bg_dark, })
@@ -246,8 +222,14 @@ hi("MsgSeparator", { fg = palette.border, })
 -- Diagnostics
 hi("DiagnosticError", { fg = palette.red, underline = true, })
 hi("DiagnosticWarn", { fg = palette.yellow, underline = true, })
-hi("DiagnosticInfo", { fg = palette.teal, underline = true, })
+hi("DiagnosticInfo", { fg = palette.cyan, underline = true, })
 hi("DiagnosticHint", { fg = palette.blue, underline = true, })
+hi("DiagnosticVirtualTextError", { fg = palette.red_bright, bg = derived.error_bg, })
+hi("DiagnosticVirtualTextWarn", { fg = palette.yellow_bright, bg = derived.warning_bg, })
+hi("DiagnosticVirtualTextInfo", { fg = palette.cyan_bright, bg = derived.info_bg, })
+hi("DiagnosticVirtualTextHint", { fg = palette.blue_bright, })
+hi("DiagnosticVirtualTextOk", { fg = palette.green_bright, bg = derived.success_bg, })
+hi("DiagnosticUnnecessary", { fg = derived.fg_disabled, })
 -- Diff
 hi("DiffAdd", { bg = derived.diff_add, })
 hi("DiffChange", { bg = derived.diff_change, })
@@ -256,55 +238,86 @@ hi("DiffDelete", { bg = derived.diff_delete, })
 hi("WinBar", { fg = palette.fg, bg = palette.bg_surface, })
 hi("WinBarNC", { fg = palette.fg_subtle, bg = palette.bg_sidebar, })
 
--- Keywords
-hi("@keyword",  { fg = palette.purple })
-hi("@keyword.function",  { fg = palette.purple })
-hi("@keyword.return",  { fg = palette.purple })
-hi("@conditional",  { fg = palette.purple })
-hi("@repeat",  { fg = palette.purple })
-hi("@exception",  { fg = palette.purple })
-hi("@comment", { fg = palette.fg_subtle, italic = true })
--- Functions
-hi("@function",  { fg = palette.blue })
-hi("@function.call",  { fg = palette.blue })
-hi("@function.method",  { fg = palette.blue })
-hi("@function.method.call",  { fg = palette.blue })
-hi("@constructor",  { fg = palette.blue })
--- Types
-hi("@type", { fg = palette.blue })
-hi("@type.builtin", { fg = palette.teal })
-hi("@type.definition", { fg = palette.blue })
-hi("@attribute",  { fg = palette.orange })
-hi("@namespace",  { fg = palette.blue_dark })
--- Variables
-hi("@variable",  { fg = palette.fg })
-hi("@variable.builtin",  { fg = palette.teal })
-hi("@variable.parameter",  { fg = palette.fg_muted })
-hi("@property",  { fg = palette.cyan })
-hi("@field",  { fg = palette.cyan })
--- Constants
-hi("@constant",  { fg = palette.teal })
-hi("@constant.builtin",  { fg = palette.purple })
-hi("@boolean",  { fg = palette.purple })
--- Literals
-hi("@string",  { fg = palette.green })
-hi("@string.documentation",  { fg = palette.fg_muted })
-hi("@string.escape",  { fg = palette.orange })
-hi("@character",  { fg = palette.green })
-hi("@number",  { fg = palette.orange })
-hi("@number.float",  { fg = palette.orange })
--- Operators and punctuation
-hi("@operator",  { fg = palette.fg_muted })
-hi("@punctuation.delimiter",  { fg = palette.fg_muted })
-hi("@punctuation.bracket",  { fg = palette.fg_muted })
-hi("@punctuation.special",  { fg = palette.cyan })
--- Tags / markup
-hi("@tag",  { fg = palette.blue })
-hi("@tag.attribute",  { fg = palette.teal })
-hi("@tag.delimiter",  { fg = palette.fg_muted })
--- Other
-hi("@label",  { fg = palette.orange })
-hi("@include",  { fg = palette.purple })
-hi("@text.reference",  { fg = palette.cyan })
+-- Syntax Highlights
+-- Keywords / Control flow
+hi("@keyword",                  { fg = palette.heather })
+hi("@keyword.function",         { fg = palette.heather })
+hi("@keyword.return",           { fg = palette.heather })
+hi("@keyword.operator",         { fg = palette.heather })
+hi("@keyword.conditional",      { fg = palette.heather })
+hi("@keyword.repeat",           { fg = palette.heather })
+hi("@keyword.exception",        { fg = palette.heather })
+hi("@keyword.import",           { fg = palette.heather })
 
-hi("@lsp.type.class", { fg = palette.blue })
+-- Functions
+hi("@function",                 { fg = palette.glacial })
+hi("@function.call",            { fg = palette.glacial })
+hi("@function.method",          { fg = palette.glacial })
+hi("@function.method.call",     { fg = palette.glacial })
+hi("@function.builtin",         { fg = palette.glacial })
+hi("@function.macro",           { fg = palette.glacial })
+
+-- Types / Structures
+hi("@type",                     { fg = palette.glacial })
+hi("@type.builtin",             { fg = palette.glacial })
+hi("@type.definition",          { fg = palette.glacial })
+hi("@type.qualifier",           { fg = palette.glacial })
+hi("@constructor",              { fg = palette.glacial })
+hi("@attribute",                { fg = palette.patina })
+hi("@namespace",                { fg = palette.glacial })
+hi("@module",                   { fg = palette.glacial })
+
+-- Variables / Identifiers
+hi("@variable",                 { fg = palette.fg })
+hi("@variable.builtin",         { fg = palette.fg })
+hi("@variable.parameter",       { fg = palette.fg })
+hi("@variable.member",          { fg = palette.fg })
+hi("@variable.local",           { fg = palette.fg })
+hi("@property",                 { fg = palette.fg })
+hi("@field",                    { fg = palette.fg })
+hi("@parameter",                { fg = palette.fg })
+
+-- Constants / Numbers
+hi("@constant",                 { fg = palette.orange_dim })
+hi("@constant.builtin",         { fg = palette.orange_dim })
+hi("@constant.macro",           { fg = palette.orange_dim })
+hi("@boolean",                  { fg = palette.orange_dim })
+hi("@number",                   { fg = palette.orange_dim })
+hi("@number.float",             { fg = palette.orange_dim })
+
+-- Strings
+hi("@string",                   { fg = palette.lichen })
+hi("@string.documentation",     { fg = palette.lichen })
+hi("@string.escape",            { fg = palette.lichen })
+hi("@string.special",           { fg = palette.lichen })
+hi("@character",                { fg = palette.lichen })
+
+-- Operators / Punctuation
+hi("@operator",                 { fg = palette.fg_muted })
+hi("@punctuation.delimiter",    { fg = palette.fg_muted })
+hi("@punctuation.bracket",      { fg = palette.fg_muted })
+hi("@punctuation.special",      { fg = palette.patina })
+
+-- Comments
+hi("@comment",                  { fg = palette.fg_subtle, italic = true })
+hi("@comment.todo",             { fg = palette.yellow, bold = true })
+hi("@comment.documentation",    { fg = palette.fg_subtle, italic = true })
+
+-- Tags / Markup
+hi("@tag",                      { fg = palette.patina })
+hi("@tag.attribute",            { fg = palette.fg })
+hi("@tag.delimiter",            { fg = palette.fg_muted })
+
+-- Lsp Semantic Tokens
+-- Types / Structures
+hi("@lsp.type.class",           { fg = palette.glacial })
+hi("@lsp.type.enum",            { fg = palette.glacial })
+hi("@lsp.type.interface",       { fg = palette.glacial })
+hi("@lsp.type.struct",          { fg = palette.glacial })
+hi("@lsp.type.type",            { fg = palette.glacial })
+
+hi("@lsp.type.function",        { fg = palette.glacial })
+hi("@lsp.type.method",          { fg = palette.glacial })
+hi("@lsp.type.property",        { fg = palette.fg })
+hi("@lsp.type.parameter",       { fg = palette.fg })
+hi("@lsp.type.variable",        { fg = palette.fg })
