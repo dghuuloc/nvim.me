@@ -42,6 +42,7 @@ local abs = math.abs
 local sqrt = math.sqrt
 local cos = math.cos
 local sin = math.sin
+
 local pi = math.pi
 
 -- ============================================================================
@@ -49,10 +50,6 @@ local pi = math.pi
 -- ============================================================================
 
 local function clamp(value, low, high)
-  return max(low, min(high, value))
-end
-
-local function clamp_number(value, low, high)
   return max(low, min(high, value))
 end
 
@@ -841,7 +838,14 @@ end
 function M.to_target(color, target, constraints)
   assert(type(target) == "table", "target must be a table")
 
-  constraints = constraints or {}
+  if constraints == nil then
+    constraints = {}
+  end
+
+  assert(
+    type(constraints) == "table",
+    "constraints must be a table"
+  )
 
   local source = M.to_oklch(color)
 
@@ -1154,7 +1158,9 @@ local function optimize_from_start(target, initial, steps, max_evaluations, targ
 end
 
 function M.optimize_oklch(target, opts)
-  opts = opts or {}
+  if opts == nil then
+    opts = {}
+  end
 
   assert(type(opts) == "table", "opts must be a table")
 
@@ -1198,14 +1204,22 @@ function M.optimize_oklch(target, opts)
       "starts[" .. index .. "] must be a table"
     )
 
-    assert_number(offset.L, "starts[" .. index .. "].L")
-    assert_number(offset.C, "starts[" .. index .. "].C")
-    assert_number(offset.h, "starts[" .. index .. "].h")
+    local dL = offset.L
+    local dC = offset.C
+    local dh = offset.h
+
+    if dL == nil then dL = 0 end
+    if dC == nil then dC = 0 end
+    if dh == nil then dh = 0 end
+
+    assert_number(dL, "starts[" .. index .. "].L")
+    assert_number(dC, "starts[" .. index .. "].C")
+    assert_number(dh, "starts[" .. index .. "].h")
 
     local candidate = {
-      L = target_lch.L + (offset.L or 0),
-      C = target_lch.C + (offset.C or 0),
-      h = target_lch.h + (offset.h or 0),
+      L = target_lch.L + dL,
+      C = target_lch.C + dC,
+      h = target_lch.h + dh,
     }
 
     initial_starts[#initial_starts + 1] =
@@ -1279,13 +1293,24 @@ end
 --   gamut_mapped
 
 function M.generate_oklch(lch, opts)
+
   validate_oklch(lch)
 
-  opts = opts or {}
+  if opts == nil then
+    opts = {}
+  end
 
   assert(type(opts) == "table", "opts must be a table")
 
   local requested = copy_oklch(lch)
+
+  if opts.gamut_map ~= nil then
+    assert(
+      type(opts.gamut_map) == "boolean",
+      "opts.gamut_map must be a boolean"
+    )
+  end
+
   local mapped = opts.gamut_map ~= false
 
   local rgb
@@ -1332,7 +1357,9 @@ end
 -- ============================================================================
 
 function M.variants(base, opts)
-  opts = opts or {}
+  if opts == nil then
+    opts = {}
+  end
 
   assert(type(opts) == "table", "opts must be a table")
 
@@ -1459,7 +1486,9 @@ local HARMONY_ANGLES = {
 }
 
 function M.harmony(base, opts)
-  opts = opts or {}
+  if opts == nil then
+    opts = {}
+  end
 
   assert(type(opts) == "table", "opts must be a table")
 
@@ -1509,7 +1538,9 @@ end
 -- ============================================================================
 
 function M.generate_palette(base, opts)
-  opts = opts or {}
+  if opts == nil then
+    opts = {}
+  end
 
   assert(type(opts) == "table", "opts must be a table")
 
