@@ -74,30 +74,23 @@ local palette = {
 }
 
 -- Signature colors: Mineral Veil
--- palette.glacial = c.hex(c.from_oklch({ L = 0.6780, C = 0.0570, h = 241.0 }))   -- #789DB8
--- palette.patina = c.hex(c.from_oklch({ L = 0.6960, C = 0.0570, h = 174.0 }))    -- #78A99A
--- palette.lichen = c.hex(c.from_oklch({ L = 0.7020, C = 0.0530, h = 108.0 }))    -- #A2A27C
--- palette.heather = c.hex(c.from_oklch({ L = 0.6797, C = 0.0610, h = 298.0 }))   -- #9C91BA
-
--- Signature colors: Mineral Veil
 palette.glacial = oklch({ L = 0.6780, C = 0.0570, h = 241.0 })
 palette.patina = oklch({ L = 0.6960, C = 0.0570, h = 174.0, })
 palette.lichen = oklch({ L = 0.7020, C = 0.0530, h = 108.0, })
 palette.heather = oklch({ L = 0.6797, C = 0.0610, h = 298.0, })
 
-palette.red_bright = c.hex(c.from_oklch({ L = 0.645478440, C = 0.104875322, h = 14.245856146 }))
-palette.red_dim = c.hex(c.from_oklch({ L = 0.562184279, C = 0.136251673, h = 16.792837499 }))
-palette.orange_bright = c.hex(c.from_oklch({ L = 0.734060538, C = 0.082365922, h = 37.222166518 }))
-palette.orange_dim = c.hex(c.from_oklch({ L = 0.655179711, C = 0.112424987, h = 37.970706080 }))
-palette.yellow_bright = c.hex(c.from_oklch({ L = 0.879879242, C = 0.074858073, h = 83.940125882 }))
-palette.yellow_dim = c.hex(c.from_oklch({ L = 0.827574172, C = 0.106167717, h = 84.169466116 }))
-palette.green_bright = c.hex(c.from_oklch({ L = 0.804147213, C = 0.063914729, h = 130.674088984 }))
-palette.green_dim = c.hex(c.from_oklch({ L = 0.738403524, C = 0.086945525, h = 131.113192577 }))
-palette.magenta_bright = c.hex(c.from_oklch({L = 0.734098740, C = 0.053603052, h = 332.346961160}))
-palette.magenta_dim = c.hex(c.from_oklch({ L = 0.646473376, C = 0.071727083, h = 333.004731000 }))
-palette.cyan_bright = c.hex(c.from_oklch({ L = 0.798126506, C = 0.041468921, h = 194.413920925 }))
-palette.cyan_dim = c.hex(c.from_oklch({ L = 0.730702625, C = 0.053743403, h = 194.506203136 }))
-
+palette.red_bright = oklch({ L = 0.645478440, C = 0.104875322, h = 14.245856146, })
+palette.red_dim = oklch({ L = 0.562184279, C = 0.136251673, h = 16.792837499, })
+palette.orange_bright = oklch({ L = 0.734060538, C = 0.082365922, h = 37.222166518, })
+palette.orange_dim = oklch({ L = 0.655179711, C = 0.112424987, h = 37.970706080, })
+palette.yellow_bright = oklch({ L = 0.879879242, C = 0.074858073, h = 83.940125882, })
+palette.yellow_dim = oklch({ L = 0.827574172, C = 0.106167717, h = 84.169466116, })
+palette.green_bright = oklch({ L = 0.804147213, C = 0.063914729, h = 130.674088984, })
+palette.green_dim = oklch({ L = 0.738403524, C = 0.086945525, h = 131.113192577, })
+palette.magenta_bright = oklch({ L = 0.734098740, C = 0.053603052, h = 332.346961160, })
+palette.magenta_dim = oklch({ L = 0.646473376, C = 0.071727083, h = 333.004731000, })
+palette.cyan_bright = oklch({ L = 0.798126506, C = 0.041468921, h = 194.413920925, })
+palette.cyan_dim = oklch({ L = 0.730702625, C = 0.053743403, h = 194.506203136, })
 
 -- local result = c.optimize_oklch("#9C91BA", {
 --   initial = {
