@@ -33,6 +33,7 @@
 local M = {}
 
 local EPSILON = 1e-9
+local CHROMA_EPSILON = 1e-7
 local GAMUT_EPSILON = 1e-7
 
 local floor = math.floor
@@ -363,11 +364,12 @@ function M.to_oklch(color)
   local lab = M.to_oklab(color)
 
   local chroma = sqrt(lab.a * lab.a + lab.b * lab.b)
-
   local hue = 0
 
-  if chroma > EPSILON then
+  if chroma > CHROMA_EPSILON then
     hue = normalize_hue(degrees(atan2(lab.b, lab.a)))
+  else
+    chroma = 0
   end
 
   return {
@@ -377,6 +379,13 @@ function M.to_oklch(color)
   }
 end
 
+-- Converts OKLCH to sRGB.
+--
+-- By default, out-of-gamut linear RGB channels are clipped
+-- during conversion. This is not perceptual gamut mapping.
+--
+-- Set options.gamut_map = true to preserve lightness and hue
+-- while reducing chroma to fit the sRGB gamut.
 function M.from_oklch(lch, options)
 
   local normalized = normalize_oklch(lch)
@@ -438,7 +447,7 @@ local function raw_oklch_to_linear(lch)
 end
 
 local function linear_in_gamut(rgb, tolerance)
-  tolerance = tolerance or 0
+  tolerance = tolerance or GAMUT_EPSILON
 
   return rgb.r >= -tolerance and rgb.r <= 1 + tolerance
     and rgb.g >= -tolerance and rgb.g <= 1 + tolerance
@@ -462,18 +471,6 @@ function M.oklch_in_gamut(lch, tolerance)
   return linear_in_gamut(raw_oklch_to_linear(lch), tolerance)
 end
 
--- Checks whether an already encoded sRGB color is within sRGB gamut.
-function M.in_gamut(color, tolerance)
-  tolerance = tolerance or GAMUT_EPSILON
-
-  assert_number(tolerance, "tolerance")
-  assert(tolerance >= 0, "tolerance must be non-negative")
-
-  local linear = M.to_linear(color)
-
-  return linear_in_gamut(linear, tolerance)
-end
-
 -- Preserves L and h while reducing C until the color enters sRGB gamut.
 function M.gamut_map(lch, iterations)
   assert(type(lch) == "table", "OKLCH must be a table")
@@ -482,7 +479,7 @@ function M.gamut_map(lch, iterations)
   assert_number(lch.C, "OKLCH.C")
   assert_number(lch.h, "OKLCH.h")
 
-  iterations = iterations or 32
+  if iterations == nil then iterations = 32 end
 
   assert_number(iterations, "iterations")
   assert(
@@ -690,10 +687,10 @@ local function mix_oklch(a, b, amount)
   local delta = shortest_hue_delta(x.h, y.h)
 
   -- Hue is undefined for achromatic colors.
-  if x.C < EPSILON then
+  if x.C < CHROMA_EPSILON then
     x.h = y.h
     delta = 0
-  elseif y.C < EPSILON then
+  elseif y.C < CHROMA_EPSILON then
     y.h = x.h
     delta = 0
   end
@@ -711,18 +708,30 @@ function M.mix(a, b, amount, space)
 
   space = space or "oklab"
 
+  assert(
+    space == "linear"
+      or space == "linear_rgb"
+      or space == "oklab"
+      or space == "oklch",
+    "unsupported mixing space: " .. tostring(space)
+  )
+
   a = normalize_rgb(a)
   b = normalize_rgb(b)
+
+  if amount == 0 then
+    return copy_rgb(a)
+  elseif amount == 1 then
+    return copy_rgb(b)
+  end
 
   if space == "linear" or space == "linear_rgb" then
     return mix_linear(a, b, amount)
   elseif space == "oklab" then
     return mix_oklab(a, b, amount)
-  elseif space == "oklch" then
+  else
     return mix_oklch(a, b, amount)
   end
-
-  error("unsupported mixing space: " .. tostring(space))
 end
 
 -- Foreground over background, using linear-light compositing.
@@ -769,6 +778,14 @@ end
 function M.distance(a, b, space)
   space = space or "oklab"
 
+  assert(
+    space == "oklab"
+      or space == "rgb"
+      or space == "linear"
+      or space == "linear_rgb",
+    "unsupported distance space: " .. tostring(space)
+  )
+
   if space == "oklab" then
     local x = M.to_oklab(a)
     local y = M.to_oklab(b)
@@ -800,7 +817,6 @@ function M.distance(a, b, space)
     return sqrt(dr * dr + dg * dg + db * db)
   end
 
-  error("unsupported distance space: " .. tostring(space))
 end
 
 function M.delta_oklab(a, b)
@@ -823,7 +839,9 @@ function M.nearest(color, palette, space)
 
     if distance < best_distance then
       best_name = name
-      best_color = candidate
+      best_color = type(candidate) == "string"
+        and candidate
+        or M.copy(candidate)
       best_distance = distance
     end
   end
@@ -846,14 +864,42 @@ end
 function M.to_target(color, target, constraints)
   assert(type(target) == "table", "target must be a table")
 
-  if constraints == nil then
-    constraints = {}
-  end
+  constraints = constraints or {}
 
   assert(
     type(constraints) == "table",
     "constraints must be a table"
   )
+
+  local max_hue_shift = constraints.max_hue_shift
+  local max_oklab_distance = constraints.max_oklab_distance
+  local legacy_max_delta_e = constraints.max_delta_e
+
+  if max_oklab_distance ~= nil and legacy_max_delta_e ~= nil then
+    error(
+      "use either max_oklab_distance or max_delta_e, not both"
+    )
+  end
+
+  if max_oklab_distance == nil then
+    max_oklab_distance = legacy_max_delta_e
+  end
+
+  if max_hue_shift ~= nil then
+    assert_number(max_hue_shift, "max_hue_shift")
+    assert(
+      max_hue_shift >= 0 and max_hue_shift <= 180,
+      "max_hue_shift must be in [0, 180]"
+    )
+  end
+
+  if max_oklab_distance ~= nil then
+    assert_number(max_oklab_distance, "max_oklab_distance")
+    assert(
+      max_oklab_distance >= 0,
+      "max_oklab_distance must be non-negative"
+    )
+  end
 
   local source = M.to_oklch(color)
 
@@ -875,48 +921,55 @@ function M.to_target(color, target, constraints)
   desired.C = max(0, desired.C)
   desired.h = normalize_hue(desired.h)
 
-  local max_hue_shift = constraints.max_hue_shift
-  local max_delta_e = constraints.max_delta_e
+  -- Hue is undefined for achromatic colors.
+  local source_hue = source.h
 
-  if max_hue_shift ~= nil then
-    assert_number(max_hue_shift, "max_hue_shift")
-    assert(max_hue_shift >= 0, "max_hue_shift must be non-negative")
+  if source.C < CHROMA_EPSILON then
+    source_hue = desired.h
+  end
 
+  -- Apply hue constraint only when source hue is meaningful.
+  if max_hue_shift ~= nil
+    and source.C >= CHROMA_EPSILON
+  then
     local delta = shortest_hue_delta(source.h, desired.h)
 
     if abs(delta) > max_hue_shift then
       desired.h = normalize_hue(
-        source.h + (delta < 0 and -max_hue_shift or max_hue_shift)
+        source.h
+          + (delta < 0 and -max_hue_shift or max_hue_shift)
       )
     end
   end
 
   local result = M.gamut_map(desired)
 
-  if max_delta_e ~= nil then
-    assert_number(max_delta_e, "max_delta_e")
-    assert(max_delta_e >= 0, "max_delta_e must be non-negative")
-
+  if max_oklab_distance ~= nil then
     local delta = M.distance(color, result, "oklab")
 
-    if delta > max_delta_e then
-      -- Move from source toward target until the distance constraint is met.
+    if delta > max_oklab_distance then
       local low = 0
       local high = 1
       local best = normalize_rgb(color)
 
-      for _ = 1, 28 do
+      local hue_start = source_hue
+      local hue_delta = shortest_hue_delta(
+        hue_start,
+        desired.h
+      )
+
+      for _ = 1, 32 do
         local mid = (low + high) / 2
 
         local candidate = M.gamut_map({
           L = source.L + (desired.L - source.L) * mid,
           C = source.C + (desired.C - source.C) * mid,
-          h = normalize_hue(
-            source.h + shortest_hue_delta(source.h, desired.h) * mid
-          ),
+          h = normalize_hue(hue_start + hue_delta * mid),
         })
 
-        if M.distance(color, candidate, "oklab") <= max_delta_e then
+        if M.distance(color, candidate, "oklab")
+          <= max_oklab_distance
+        then
           low = mid
           best = candidate
         else
@@ -1202,9 +1255,7 @@ function M.optimize_oklch(target, opts)
 
   local starts = opts.starts
   if starts == nil then
-    starts = {
-      { L = 0, C = 0, h = 0 },
-    }
+    starts = {}
   end
 
   assert(type(starts) == "table", "starts must be a table")
@@ -1214,6 +1265,16 @@ function M.optimize_oklch(target, opts)
     initial = target_lch
   end
   validate_oklch(initial)
+
+  assert(
+    initial.L >= 0 and initial.L <= 1,
+    "initial.L must be in [0, 1]"
+  )
+
+  assert(
+    initial.C >= 0,
+    "initial.C must be non-negative"
+  )
 
   local initial_starts = {
     normalize_candidate(initial),
@@ -1307,23 +1368,21 @@ end
 --   gamut_map = true|false
 --
 -- Returns:
---   hex
---   rgb
---   oklch
---   requested_oklch
---   gamut_mapped
+--   hex                  Generated HEX color.
+--   rgb                  Generated normalized RGB.
+--   oklch                Actual coordinates after conversion.
+--   requested_oklch      Requested coordinates.
+--   gamut_mapped         True when gamut mapping was enabled
+--                        and the requested color was outside sRGB.
+--   coordinates_adjusted True when actual coordinates differ
+--                        from requested coordinates.
 
 function M.generate_oklch(lch, opts)
-
   validate_oklch(lch)
 
-  if opts == nil then
-    opts = {}
-  end
+  opts = opts or {}
 
   assert(type(opts) == "table", "opts must be a table")
-
-  local requested = copy_oklch(lch)
 
   if opts.gamut_map ~= nil then
     assert(
@@ -1332,7 +1391,27 @@ function M.generate_oklch(lch, opts)
     )
   end
 
+  -- Reject invalid OKLCH domain instead of silently normalizing it.
+  assert(
+    lch.L >= 0 and lch.L <= 1,
+    "OKLCH.L must be in [0, 1]"
+  )
+
+  assert(
+    lch.C >= 0,
+    "OKLCH.C must be non-negative"
+  )
+
+  local requested = {
+    L = lch.L,
+    C = lch.C,
+    h = normalize_hue(lch.h),
+  }
+
   local mapped = opts.gamut_map ~= false
+
+  local outside_gamut =
+    not M.oklch_in_gamut(requested, GAMUT_EPSILON)
 
   local rgb
 
@@ -1344,23 +1423,28 @@ function M.generate_oklch(lch, opts)
 
   local actual = M.to_oklch(rgb)
 
-  local gamut_mapped =
+  local coordinates_adjusted =
     abs(actual.L - requested.L) > EPSILON
     or abs(actual.C - requested.C) > EPSILON
-    or abs(shortest_hue_delta(requested.h, actual.h)) > 1e-5
+
+  if requested.C > CHROMA_EPSILON
+    and actual.C > CHROMA_EPSILON
+  then
+    coordinates_adjusted = coordinates_adjusted
+      or abs(
+        shortest_hue_delta(requested.h, actual.h)
+      ) > 1e-5
+  end
 
   return {
     hex = M.hex(rgb),
     rgb = M.copy(rgb),
 
-    oklch = {
-      L = actual.L,
-      C = actual.C,
-      h = actual.h,
-    },
-
+    oklch = actual,
     requested_oklch = requested,
-    gamut_mapped = gamut_mapped,
+
+    gamut_mapped = mapped and outside_gamut,
+    coordinates_adjusted = coordinates_adjusted,
   }
 end
 
@@ -1513,7 +1597,13 @@ function M.harmony(base, opts)
 
   assert(type(opts) == "table", "opts must be a table")
 
-  local harmony_type = opts.type or "complementary"
+  local harmony_type = opts.type
+  if harmony_type == nil then harmony_type = "complementary" end
+
+  assert(
+    type(harmony_type) == "string",
+    "harmony type must be a string"
+  )
 
   local angles = HARMONY_ANGLES[harmony_type]
 
