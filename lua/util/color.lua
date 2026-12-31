@@ -378,10 +378,18 @@ function M.to_oklch(color)
 end
 
 function M.from_oklch(lch, options)
+
   local normalized = normalize_oklch(lch)
 
   if options ~= nil then
     assert(type(options) == "table", "options must be a table")
+
+    if options.gamut_map ~= nil then
+      assert(
+        type(options.gamut_map) == "boolean",
+        "options.gamut_map must be a boolean"
+      )
+    end
   end
 
   if options and options.gamut_map then
@@ -850,10 +858,14 @@ function M.to_target(color, target, constraints)
   local source = M.to_oklch(color)
 
   local desired = {
-    L = target.L ~= nil and target.L or source.L,
-    C = target.C ~= nil and target.C or source.C,
-    h = target.h ~= nil and target.h or source.h,
+    L = source.L,
+    C = source.C,
+    h = source.h,
   }
+
+  if target.L ~= nil then desired.L = target.L end
+  if target.C ~= nil then desired.C = target.C end
+  if target.h ~= nil then desired.h = target.h end
 
   assert_number(desired.L, "target.L")
   assert_number(desired.C, "target.C")
@@ -1166,8 +1178,10 @@ function M.optimize_oklch(target, opts)
 
   target = normalize_target_hex(target)
 
-  local max_evaluations = opts.max_evaluations or 20000
-  local target_distance = opts.target_distance or 0
+  local max_evaluations = opts.max_evaluations
+  if max_evaluations == nil then max_evaluations = 20000 end
+  local target_distance = opts.target_distance
+  if target_distance == nil then target_distance = 0 end
 
   assert_number(max_evaluations, "max_evaluations")
   assert(
@@ -1179,19 +1193,26 @@ function M.optimize_oklch(target, opts)
   assert_number(target_distance, "target_distance")
   assert(target_distance >= 0, "target_distance must be non-negative")
 
-  local steps = opts.steps or DEFAULT_OPTIMIZATION_STEPS
+  local steps = opts.steps
+  if steps == nil then steps = DEFAULT_OPTIMIZATION_STEPS end
 
   validate_optimization_steps(steps)
 
   local target_lch = M.to_oklch(target)
 
-  local starts = opts.starts or {
-    { L = 0, C = 0, h = 0 },
-  }
+  local starts = opts.starts
+  if starts == nil then
+    starts = {
+      { L = 0, C = 0, h = 0 },
+    }
+  end
 
   assert(type(starts) == "table", "starts must be a table")
 
-  local initial = opts.initial or target_lch
+  local initial = opts.initial
+  if initial == nil then
+    initial = target_lch
+  end
   validate_oklch(initial)
 
   local initial_starts = {
