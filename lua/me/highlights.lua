@@ -11,7 +11,8 @@ local function is_none(color)
     and color:upper() == "NONE"
 end
 
--- Generate HEX from OKLCH using perceptual gamut mapping.
+-- Generate an sRGB HEX color from OKLCH.
+-- Applies gamut mapping when required.
 local function oklch(spec)
   return c.generate_oklch(spec).hex
 end
@@ -91,27 +92,25 @@ palette.magenta_bright = oklch({ L = 0.734098740, C = 0.053603052, h = 332.34696
 palette.magenta_dim = oklch({ L = 0.646473376, C = 0.071727083, h = 333.004731000, })
 palette.cyan_bright = oklch({ L = 0.798126506, C = 0.041468921, h = 194.413920925, })
 palette.cyan_dim = oklch({ L = 0.730702625, C = 0.053743403, h = 194.506203136, })
+palette.blue_bright = oklch({L = 0.774643222098, C = 0.062248631023, h = 217.469016666673, })
+palette.blue_dim = oklch({L = 0.594359321197, C = 0.077246154812, h = 254.027773660871, })
 
--- local result = c.optimize_oklch("#9C91BA", {
---   initial = {
---     L = 0.680,
---     C = 0.061,
---     h = 299.6,
---   },
+-- for name, hex in pairs(targets) do
+--   local result = c.optimize_oklch(hex)
 --
---   max_iterations = 1000,
--- })
--- local result = c.optimize_oklch("#BE9DB8")
--- print("HEX:", result.hex)
--- print("Distance:", result.distance)
--- print("Exact:", result.exact)
--- print(string.format(
---     "L = %.9f, C = %.9f, h = %.9f",
+--   print(("\n%s"):format(name))
+--   print("HEX:", result.hex)
+--   print("Distance:", result.distance)
+--   print("Exact:", result.exact)
+--
+--   print(string.format(
+--     "L = %.12f, C = %.12f, h = %.12f",
 --     result.L,
 --     result.C,
 --     result.h
--- ))
---
+--   ))
+-- end
+
 
 local derived = {
   -- Editor
@@ -138,7 +137,6 @@ local derived = {
   diff_change = blend( palette.blue, 0.13, palette.bg),
   diff_delete = blend( palette.red, 0.13, palette.bg),
 }
-
 
 -- Vim Syntax Highlights
 hi("Statement", { fg = palette.heather })
