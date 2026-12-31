@@ -5,33 +5,21 @@
 
 local c = require("util.color")
 
--- highlight utils
 -- Check whether a color is NONE.
-local function is_none(str)
-  return type(str) == "string"
-    and (str:upper() == "NONE")
+local function is_none(color)
+  return type(color) == "string"
+    and color:upper() == "NONE"
 end
 
--- Convert HEX color to RGB.
----@param c string #RRGGBB
-local function hex_to_rgb(c)
-  assert(
-    type(c) == "string"
-      and c:match("^#%x%x%x%x%x%x$"),
-    "color must be a valid HEX color (#RRGGBB)"
-  )
-  c = string.lower(c)
-  return {
-    tonumber(c:sub(2, 3), 16),
-    tonumber(c:sub(4, 5), 16),
-    tonumber(c:sub(6, 7), 16)
-  }
+-- Generate HEX from OKLCH using perceptual gamut mapping.
+local function oklch(spec)
+  return c.generate_oklch(spec).hex
 end
 
--- Blend foreground and background colors.
----@param foreground string Foreground HEX color
----@param alpha number|string Alpha between 0 and 1, or HEX alpha (00-FF)
----@param background string Background HEX color
+-- Blend foreground over background in linear sRGB.
+--
+-- Keeps the existing blend(foreground, alpha, background) interface
+-- so the derived palette does not need to be rewritten.
 local function blend(foreground, alpha, background)
   if is_none(foreground) or is_none(background) then
     return "NONE"
@@ -39,31 +27,21 @@ local function blend(foreground, alpha, background)
 
   if type(alpha) == "string" then
     assert(alpha:match("^%x%x$"), "alpha must be a HEX byte (00-FF)")
-    alpha = tonumber(alpha, 16) / 0xff
+    alpha = tonumber(alpha, 16) / 255
   end
 
   assert(
-    type(alpha) == "number" and alpha >= 0 and alpha <= 1,
+    type(alpha) == "number"
+      and alpha == alpha
+      and alpha >= 0
+      and alpha <= 1,
     "alpha must be a number between 0 and 1"
   )
 
-  local fg = hex_to_rgb(foreground)
-  local bg = hex_to_rgb(background)
-
-  local function blend_channel(i)
-    local ret = alpha * fg[i] + (1 - alpha) * bg[i]
-    return math.floor(math.min(math.max(0, ret), 255) + 0.5)
-  end
-
-  return string.format(
-    "#%02x%02x%02x",
-    blend_channel(1),
-    blend_channel(2),
-    blend_channel(3)
-  )
+  return c.hex(c.blend(foreground, background, alpha))
 end
 
--- Define global highlight engine
+-- Define global highlight engine.
 local function hi(name, val)
   vim.api.nvim_set_hl(0, name, val)
 end
@@ -96,10 +74,16 @@ local palette = {
 }
 
 -- Signature colors: Mineral Veil
-palette.glacial = c.hex(c.from_oklch({ L = 0.6780, C = 0.0570, h = 241.0 }))   -- #789DB8
-palette.patina = c.hex(c.from_oklch({ L = 0.6960, C = 0.0570, h = 174.0 }))    -- #78A99A
-palette.lichen = c.hex(c.from_oklch({ L = 0.7020, C = 0.0530, h = 108.0 }))    -- #A2A27C
-palette.heather = c.hex(c.from_oklch({ L = 0.6797, C = 0.0610, h = 298.0 }))   -- #9C91BA
+-- palette.glacial = c.hex(c.from_oklch({ L = 0.6780, C = 0.0570, h = 241.0 }))   -- #789DB8
+-- palette.patina = c.hex(c.from_oklch({ L = 0.6960, C = 0.0570, h = 174.0 }))    -- #78A99A
+-- palette.lichen = c.hex(c.from_oklch({ L = 0.7020, C = 0.0530, h = 108.0 }))    -- #A2A27C
+-- palette.heather = c.hex(c.from_oklch({ L = 0.6797, C = 0.0610, h = 298.0 }))   -- #9C91BA
+
+-- Signature colors: Mineral Veil
+palette.glacial = oklch({ L = 0.6780, C = 0.0570, h = 241.0 })
+palette.patina = oklch({ L = 0.6960, C = 0.0570, h = 174.0, })
+palette.lichen = oklch({ L = 0.7020, C = 0.0530, h = 108.0, })
+palette.heather = oklch({ L = 0.6797, C = 0.0610, h = 298.0, })
 
 palette.red_bright = c.hex(c.from_oklch({ L = 0.645478440, C = 0.104875322, h = 14.245856146 }))
 palette.red_dim = c.hex(c.from_oklch({ L = 0.562184279, C = 0.136251673, h = 16.792837499 }))
