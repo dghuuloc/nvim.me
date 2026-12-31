@@ -381,25 +381,22 @@ function M.to_oklch(color)
 end
 
 function M.from_oklch(lch, options)
-  assert(type(lch) == "table", "OKLCH must be a table")
+  local normalized = normalize_oklch(lch)
 
-  assert_number(lch.L, "OKLCH.L")
-  assert_number(lch.C, "OKLCH.C")
-  assert_number(lch.h, "OKLCH.h")
-
-  if options and options.gamut_map then
-    return M.gamut_map(lch)
+  if options ~= nil then
+    assert(type(options) == "table", "options must be a table")
   end
 
-  local L = lch.L
-  local C = max(0, lch.C)
-  local h = normalize_hue(lch.h)
-  local angle = radians(h)
+  if options and options.gamut_map then
+    return M.gamut_map(normalized)
+  end
+
+  local angle = radians(normalized.h)
 
   return M.from_oklab({
-    L = L,
-    a = C * cos(angle),
-    b = C * sin(angle),
+    L = normalized.L,
+    a = normalized.C * cos(angle),
+    b = normalized.C * sin(angle),
   })
 end
 
@@ -483,8 +480,10 @@ function M.gamut_map(lch, iterations)
   iterations = iterations or 32
 
   assert_number(iterations, "iterations")
-  assert(iterations >= 1, "iterations must be positive")
-  iterations = floor(iterations)
+  assert(
+    iterations >= 1 and iterations == floor(iterations),
+    "iterations must be a positive integer"
+  )
 
   local target = {
     L = clamp(lch.L, 0, 1),
@@ -964,12 +963,16 @@ end
 -- Clamps RGB channels.
 -- This function intentionally accepts a color object, not a scalar.
 function M.clamp(color)
-  local c = normalize_rgb(color)
+  assert(type(color) == "table", "color must be a table")
+
+  assert_number(color.r, "color.r")
+  assert_number(color.g, "color.g")
+  assert_number(color.b, "color.b")
 
   return {
-    r = clamp(c.r, 0, 1),
-    g = clamp(c.g, 0, 1),
-    b = clamp(c.b, 0, 1),
+    r = clamp(color.r, 0, 1),
+    g = clamp(color.g, 0, 1),
+    b = clamp(color.b, 0, 1),
   }
 end
 
@@ -1161,8 +1164,11 @@ function M.optimize_oklch(target, opts)
   local target_distance = opts.target_distance or 0
 
   assert_number(max_evaluations, "max_evaluations")
-  assert(max_evaluations >= 1, "max_evaluations must be positive")
-  max_evaluations = floor(max_evaluations)
+  assert(
+    max_evaluations >= 1
+      and max_evaluations == floor(max_evaluations),
+    "max_evaluations must be a positive integer"
+  )
 
   assert_number(target_distance, "target_distance")
   assert(target_distance >= 0, "target_distance must be non-negative")
@@ -1192,9 +1198,9 @@ function M.optimize_oklch(target, opts)
       "starts[" .. index .. "] must be a table"
     )
 
-    assert_number(dL, "starts[" .. index .. "].L")
-    assert_number(dC, "starts[" .. index .. "].C")
-    assert_number(dh, "starts[" .. index .. "].h")
+    assert_number(offset.L, "starts[" .. index .. "].L")
+    assert_number(offset.C, "starts[" .. index .. "].C")
+    assert_number(offset.h, "starts[" .. index .. "].h")
 
     local candidate = {
       L = target_lch.L + (offset.L or 0),
@@ -1333,13 +1339,28 @@ function M.variants(base, opts)
   local source = M.to_oklch(base)
 
   local defaults = {
-    bright = { lightness = 0.06, chroma = 1.00, },
-    dim = { lightness = -0.06, chroma = 0.90, },
-    muted = { lightness = 0.00, chroma = 0.65, },
+    bright = {
+      lightness = 0.06,
+      chroma = 1.00,
+    },
+
+    dim = {
+      lightness = -0.06,
+      chroma = 0.90,
+    },
+
+    muted = {
+      lightness = 0.00,
+      chroma = 0.65,
+    },
   }
 
   local function resolve_variant(name)
-    local config = opts[name] or {}
+    local config = opts[name]
+
+    if config == nil then
+      config = {}
+    end
 
     assert(
       type(config) == "table",
@@ -1347,11 +1368,12 @@ function M.variants(base, opts)
     )
 
     local lightness = config.lightness
+    local chroma = config.chroma
+
     if lightness == nil then
       lightness = defaults[name].lightness
     end
 
-    local chroma = config.chroma
     if chroma == nil then
       chroma = defaults[name].chroma
     end
@@ -1359,16 +1381,27 @@ function M.variants(base, opts)
     assert_number(lightness, name .. ".lightness")
     assert_number(chroma, name .. ".chroma")
 
-    local target = {
+    assert(
+      lightness >= -1 and lightness <= 1,
+      name .. ".lightness must be in [-1, 1]"
+    )
+
+    assert(
+      chroma >= 0,
+      name .. ".chroma must be non-negative"
+    )
+
+    local requested = {
       L = clamp(source.L + lightness, 0, 1),
       C = max(0, source.C * chroma),
       h = source.h,
     }
 
-    local generated = M.generate_oklch(target)
+    local generated = M.generate_oklch(requested)
 
     return {
       hex = generated.hex,
+      rgb = generated.rgb,
       oklch = generated.oklch,
       requested_oklch = generated.requested_oklch,
       gamut_mapped = generated.gamut_mapped,
@@ -1378,7 +1411,7 @@ function M.variants(base, opts)
   return {
     base = {
       hex = M.hex(base),
-      oklch = source,
+      oklch = copy_oklch(source),
     },
 
     bright = resolve_variant("bright"),
@@ -1484,10 +1517,17 @@ function M.generate_palette(base, opts)
     base = M.hex(base),
   }
 
-  if opts.variants then
+  if opts.variants ~= nil and opts.variants ~= false then
     local variant_options = {}
 
-    if type(opts.variants) == "table" then
+    if opts.variants == true then
+      variant_options = {}
+    else
+      assert(
+        type(opts.variants) == "table",
+        "variants must be a boolean or table"
+      )
+
       variant_options = opts.variants
     end
 
