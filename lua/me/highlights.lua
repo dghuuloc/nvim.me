@@ -220,7 +220,6 @@ hi("ErrorMsg" , { fg = palette.red, bold = true, })
 hi("MsgArea", { fg = palette.fg, bg = palette.bg_dark, })
 hi("ModeMsg", { fg = palette.cyan, bold = true, })
 hi("MsgSeparator", { fg = palette.border, })
--- Additional Editor UI
 hi("ColorColumn", { bg = palette.bg_surface })
 hi("Conceal", { fg = palette.fg_subtle })
 hi("Whitespace", { fg = derived.fg_nontext })
@@ -231,50 +230,54 @@ hi("SpellBad", { sp = palette.red, undercurl = true, })
 hi("SpellCap", { sp = palette.yellow, undercurl = true, })
 hi("SpellLocal", { sp = palette.cyan, undercurl = true, })
 hi("SpellRare", { sp = palette.violet, undercurl = true, })
+hi("DiffAdd", { bg = derived.diff_add, })
+hi("DiffChange", { bg = derived.diff_change, })
+hi("DiffDelete", { bg = derived.diff_delete, })
+hi("WinBar", { fg = palette.fg, bg = palette.bg_surface, })
+hi("WinBarNC", { fg = palette.fg_subtle, bg = palette.bg_sidebar, })
 
 -- Diagnostics
+-- Severity
 hi("DiagnosticError", { fg = palette.red, underline = true, })
 hi("DiagnosticWarn", { fg = palette.yellow, underline = true, })
 hi("DiagnosticInfo", { fg = palette.cyan, underline = true, })
 hi("DiagnosticHint", { fg = palette.blue, underline = true, })
 hi("DiagnosticOk", { fg = palette.green, })
 
+-- Signs
 hi("DiagnosticSignError", { fg = palette.red })
 hi("DiagnosticSignWarn", { fg = palette.yellow })
 hi("DiagnosticSignInfo", { fg = palette.cyan })
 hi("DiagnosticSignHint", { fg = palette.blue })
 hi("DiagnosticSignOk", { fg = palette.green })
 
+-- Virtual Text
 hi("DiagnosticVirtualTextError", { fg = palette.red_bright, bg = derived.error_bg, })
 hi("DiagnosticVirtualTextWarn", { fg = palette.yellow_bright, bg = derived.warning_bg, })
 hi("DiagnosticVirtualTextInfo", { fg = palette.cyan_bright, bg = derived.info_bg, })
 hi("DiagnosticVirtualTextHint", { fg = palette.blue_bright, bg = derived.hint_bg, })
 hi("DiagnosticVirtualTextOk", { fg = palette.green_bright, bg = derived.success_bg, })
 
+-- Floating Diagnostics
 hi("DiagnosticFloatingError", { fg = palette.red })
 hi("DiagnosticFloatingWarn", { fg = palette.yellow })
 hi("DiagnosticFloatingInfo", { fg = palette.cyan })
 hi("DiagnosticFloatingHint", { fg = palette.blue })
 hi("DiagnosticFloatingOk", { fg = palette.green })
 
+-- Underlines
 hi("DiagnosticUnderlineError", { sp = palette.red, undercurl = true, })
 hi("DiagnosticUnderlineWarn", { sp = palette.yellow, undercurl = true, })
 hi("DiagnosticUnderlineInfo", { sp = palette.cyan, undercurl = true, })
 hi("DiagnosticUnderlineHint", { sp = palette.blue, undercurl = true, })
 hi("DiagnosticUnderlineOk", { sp = palette.green, undercurl = true, })
 
+-- Other
 hi("DiagnosticUnnecessary", { fg = derived.fg_disabled, })
 hi("DiagnosticDeprecated", { strikethrough = true, })
 
--- Diff
-hi("DiffAdd", { bg = derived.diff_add, })
-hi("DiffChange", { bg = derived.diff_change, })
-hi("DiffDelete", { bg = derived.diff_delete, })
--- Window bars
-hi("WinBar", { fg = palette.fg, bg = palette.bg_surface, })
-hi("WinBarNC", { fg = palette.fg_subtle, bg = palette.bg_sidebar, })
 
--- Syntax Highlights
+-- Treesitter
 -- Keywords / Control flow
 hi("@keyword",                  { fg = palette.heather })
 hi("@keyword.function",         { fg = palette.heather })
@@ -293,7 +296,7 @@ hi("@function.method.call",     { fg = palette.glacial })
 hi("@function.builtin",         { fg = palette.glacial })
 hi("@function.macro",           { fg = palette.glacial })
 
--- Types / Structures
+-- Types and Structures
 hi("@type",                     { fg = palette.glacial })
 hi("@type.builtin",             { fg = palette.glacial })
 hi("@type.definition",          { fg = palette.glacial })
@@ -303,7 +306,7 @@ hi("@attribute",                { fg = palette.patina })
 hi("@namespace",                { fg = palette.glacial })
 hi("@module",                   { fg = palette.glacial })
 
--- Variables / Identifiers
+-- Variables and Properties
 hi("@variable",                 { fg = palette.fg })
 hi("@variable.builtin",         { fg = palette.fg })
 hi("@variable.parameter",         { fg = palette.fg_muted })
@@ -314,7 +317,7 @@ hi("@property",                 { fg = palette.fg })
 hi("@field",                    { fg = palette.fg })
 hi("@parameter",                { fg = palette.fg })
 
--- Constants / Numbers
+-- Constants and Numbers
 hi("@constant",                 { fg = palette.orange })
 hi("@constant.builtin",         { fg = palette.orange })
 hi("@constant.macro",           { fg = palette.orange })
@@ -333,7 +336,7 @@ hi("@string.special.url",         { fg = palette.glacial, underline = true, })
 hi("@character",                { fg = palette.lichen })
 hi("@character.special",          { fg = palette.patina })
 
--- Operators / Punctuation
+-- Operators and Punctuation
 hi("@operator",                   { fg = palette.fg_muted })
 hi("@punctuation.delimiter",      { fg = palette.fg_subtle })
 hi("@punctuation.bracket",        { fg = palette.fg_muted })
@@ -344,7 +347,7 @@ hi("@comment",                    { fg = palette.fg_subtle, italic = true, })
 hi("@comment.documentation",      { fg = palette.fg_subtle, italic = true, })
 hi("@comment.todo",               { fg = palette.yellow, bold = true, })
 
--- Tags / Markup
+-- Attributes and Tags
 hi("@attribute",                  { fg = palette.patina })
 hi("@tag",                        { fg = palette.patina })
 hi("@tag.builtin",                { fg = palette.patina })
@@ -374,7 +377,7 @@ hi("@diff.minus",                 { fg = palette.red })
 hi("@diff.delta",                 { fg = palette.blue })
 
 -- Lsp Semantic Tokens
--- Types / Structures
+-- Types
 hi("@lsp.type.class",           { fg = palette.glacial })
 hi("@lsp.type.enum",            { fg = palette.glacial })
 hi("@lsp.type.interface",       { fg = palette.glacial })
@@ -383,9 +386,11 @@ hi("@lsp.type.type",            { fg = palette.glacial })
 hi("@lsp.type.typeParameter", { fg = palette.glacial })
 hi("@lsp.type.namespace", { fg = palette.glacial })
 
+-- Functions
 hi("@lsp.type.function",        { fg = palette.glacial })
 hi("@lsp.type.method",          { fg = palette.glacial })
 
+-- Variables and Properties
 hi("@lsp.type.variable", { fg = palette.fg })
 hi("@lsp.type.parameter", { fg = palette.fg_muted })
 hi("@lsp.type.property", { fg = palette.fg })
