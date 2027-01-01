@@ -63,14 +63,23 @@ local palette = {
   fg_bright    = "#ECEFF4",
 
   -- Chromatic Base
-  red     = "#D78D92",
-  orange  = "#CF976A",
-  yellow  = "#ADA864",
-  green   = "#7BB587",
-  cyan    = "#57B6B6",
-  blue    = "#6EACD7",
-  violet  = "#9E9DDB",
-  magenta = "#C590C0",
+  -- red     = "#D78D92",
+  -- orange  = "#CF976A",
+  -- yellow  = "#ADA864",
+  -- green   = "#7BB587",
+  -- cyan    = "#57B6B6",
+  -- blue    = "#6EACD7",
+  -- violet  = "#9E9DDB",
+  -- magenta = "#C590C0",
+
+  red	    = "#DC7F87",
+  orange	= "#DA9B6A",
+  yellow	= "#D1BD79",
+  green	  = "#88BF7C",
+  cyan	  = "#50C5BE",
+  blue	  = "#5CB9EC",
+  violet	= "#A1A7EC",
+  magenta	= "#C88EC3",
 
 }
 
@@ -115,7 +124,10 @@ local derived = {
   cursor_line = blend( palette.fg, 0.035, palette.bg),
   cursor_column = blend( palette.fg, 0.035, palette.bg),
   selection = blend( palette.blue, 0.22, palette.bg),
-  keyword = oklch({ L = 0.682069208230, C = 0.047033781464, h = 33.984354113419 }),
+  -- keyword = oklch({ L = 0.682069208230, C = 0.047033781464, h = 33.984354113419 }),
+  keyword = oklch({ L = 0.682069208230, C = 0.057033781464, h = 34.984354113419 }),
+  -- keyword = oklch({ L = 0.680, C = 0.065, h = 35.0 }),
+  number = oklch({ L = 0.665, C = 0.030, h = 40.0 }),
 
   -- visual = blend( palette.blue_dim, 0.30, palette.bg),
   visual = blend( palette.blue, 0.30, palette.bg),
@@ -144,10 +156,10 @@ local derived = {
 
 -- Vim Syntax Highlights
 hi("Keyword",                           { fg = derived.keyword })
-hi("Statement",                         { fg = palette.heather })
-hi("Conditional",                       { fg = palette.heather })
-hi("Repeat",                            { fg = palette.heather })
-hi("StorageClass",                      { fg = palette.heather })
+hi("Statement",                         { fg = derived.keyword })
+hi("Conditional",                       { fg = derived.keyword })
+hi("Repeat",                            { fg = derived.keyword })
+hi("StorageClass",                      { fg = derived.keyword })
 
 hi("Function",                          { fg = palette.glacial })
 hi("Type",                              { fg = palette.glacial })
@@ -155,9 +167,9 @@ hi("Structure",                         { fg = palette.glacial })
 
 hi("Identifier",                        { fg = palette.fg })
 
-hi("Constant",                          { fg = palette.red })
-hi("Number",                            { fg = palette.red })
-hi("Boolean",                           { fg = palette.red })
+hi("Constant",                          { fg = palette.orange })
+hi("Number",                            { fg = palette.orange })
+hi("Boolean",                           { fg = palette.orange })
 
 hi("String",                            { fg = palette.lichen })
 hi("Character",                         { fg = palette.lichen })
@@ -282,16 +294,16 @@ hi("DiagnosticDeprecated",              { strikethrough = true, })
 
 -- Treesitter
 -- Keywords / Control flow
-hi("@keyword",                          { link = "keyword" })
-hi("@keyword.function",                 { link = "keyword" })
-hi("@keyword.return",                   { link = "keyword" })
-hi("@keyword.operator",                 { link = "keyword" })
-hi("@keyword.conditional",              { link = "keyword" })
-hi("@keyword.conditional.ternary",      { link = "keyword" })
-hi("@keyword.storage",                  { link = "keyword" })
-hi("@keyword.repeat",                   { link = "keyword" })
-hi("@keyword.exception",                { link = "keyword" })
-hi("@keyword.import",                   { link = "keyword" })
+hi("@keyword",                          { link = "Keyword" })
+hi("@keyword.function",                 { link = "Keyword" })
+hi("@keyword.return",                   { link = "Keyword" })
+hi("@keyword.operator",                 { link = "Keyword" })
+hi("@keyword.conditional",              { link = "Keyword" })
+hi("@keyword.conditional.ternary",      { link = "Keyword" })
+hi("@keyword.storage",                  { link = "Keyword" })
+hi("@keyword.repeat",                   { link = "Keyword" })
+hi("@keyword.exception",                { link = "Keyword" })
+hi("@keyword.import",                   { link = "Keyword" })
 
 -- Functions
 hi("@function",                         { fg = palette.glacial })
@@ -323,12 +335,12 @@ hi("@variable.member",                  { fg = palette.fg })
 hi("@variable.local",                   { fg = palette.fg })
 
 -- Constants and Numbers
-hi("@constant",                         { fg = palette.orange })
-hi("@constant.builtin",                 { fg = palette.orange })
+hi("@constant",                         { fg = palette.fg })
+hi("@constant.builtin",                 { fg = derived.number })
 hi("@constant.macro",                   { fg = palette.orange })
-hi("@boolean",                          { fg = palette.orange })
-hi("@number",                           { fg = palette.orange })
-hi("@number.float",                     { fg = palette.orange })
+hi("@boolean",                          { fg = derived.number })
+hi("@number",                           { fg = derived.number })
+hi("@number.float",                     { fg = derived.number })
 
 -- Strings
 hi("@string",                           { fg = palette.lichen })
@@ -413,7 +425,7 @@ hi("@lsp.typemod.class.defaultLibrary",               { link = "@type.builtin" }
 hi("@lsp.typemod.enum.defaultLibrary",                { link = "@type.builtin" })
 hi("@lsp.typemod.enumMember.defaultLibrary",          { link = "@constant.builtin" })
 hi("@lsp.typemod.function.defaultLibrary",            { link = "@function.builtin" })
-hi("@lsp.typemod.keyword.async",                      { link = "@keyword.coroutine" })
+-- hi("@lsp.typemod.keyword.async",                      { link = "@keyword.coroutine" })
 hi("@lsp.typemod.macro.defaultLibrary",               { link = "@function.builtin" })
 hi("@lsp.typemod.method.defaultLibrary",              { link = "@function.builtin" })
 hi("@lsp.typemod.operator.injected",                  { link = "@operator" })
