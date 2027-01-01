@@ -179,8 +179,8 @@ hi("Error",                             { fg = palette.red, bold = true, })
 
 -- Editor highlight groups
 hi("Normal",                            { bg = palette.bg, fg = palette.fg })
-hi("NormalNC" ,                         { fg = palette.fg, bg = palette.bg_sidebar, })
-hi("NormalFloat" ,                      { fg = palette.fg, bg = palette.bg_float, })
+hi("NormalNC" ,                         { bg = palette.bg_sidebar, fg = palette.fg })
+hi("NormalFloat" ,                      { bg = palette.bg, fg = palette.fg })
 hi("FloatBorder" ,                      { fg = palette.border, bg = palette.bg_float, })
 hi("EndOfBuffer" ,                      { fg = palette.bg_highlight, })
 hi("Cursor" ,                           { fg = palette.bg, bg = palette.fg_bright, })
