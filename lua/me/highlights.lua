@@ -310,14 +310,14 @@ hi("@label",                            {})
 
 -- Variables and Properties
 hi("@variable",                         { fg = palette.fg })
-hi("@variable.builtin",                 { fg = palette.fg })
-hi("@variable.parameter",               { fg = palette.fg_muted })
-hi("@variable.parameter.builtin",       { fg = palette.fg_muted })
-hi("@variable.member",                  { fg = palette.fg })
-hi("@variable.local",                   { fg = palette.fg })
+hi("@parameter",                        { fg = palette.fg })
 hi("@property",                         { fg = palette.fg })
 hi("@field",                            { fg = palette.fg })
-hi("@parameter",                        { fg = palette.fg_muted })
+hi("@variable.builtin",                 { fg = palette.fg })
+hi("@variable.parameter",               { fg = palette.fg })
+hi("@variable.parameter.builtin",       { fg = palette.fg })
+hi("@variable.member",                  { fg = palette.fg })
+hi("@variable.local",                   { fg = palette.fg })
 
 -- Constants and Numbers
 hi("@constant",                         { fg = palette.orange })
