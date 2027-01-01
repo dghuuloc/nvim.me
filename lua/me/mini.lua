@@ -10,7 +10,7 @@ require("mini.comment").setup({})
 -- require("mini.move").setup({})                   -- Alt-hjkl to move selection
 
 --- mini cursorword ---
--- require("mini.cursorword").setup({})             -- highlight word under cursor
+require("mini.cursorword").setup({})             -- highlight word under cursor
 
 --- mini surround ---
 -- Default Keymaps

@@ -45,10 +45,10 @@ for name, plugin in pairs(plugins) do
     if vim.fn.isdirectory(path) == 1 then
       vim.opt.runtimepath:prepend(path)
 
-      vim.notify(
-        ("Loaded local development plugin: %s"):format(name),
-        vim.log.levels.INFO
-      )
+      -- vim.notify(
+      --   ("Loaded local development plugin: %s"):format(name),
+      --   vim.log.levels.INFO
+      -- )
     else
       vim.notify(
         ("Development plugin directory not found: %s"):format(path),

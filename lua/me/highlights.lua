@@ -376,26 +376,58 @@ hi("@diff.minus",                       { fg = palette.red })
 hi("@diff.delta",                       { fg = palette.blue })
 
 -- Lsp Semantic Tokens
--- Types
-hi("@lsp.type.class",                   { fg = palette.glacial })
-hi("@lsp.type.enum",                    { fg = palette.glacial })
-hi("@lsp.type.interface",               { fg = palette.glacial })
-hi("@lsp.type.struct",                  { fg = palette.glacial })
-hi("@lsp.type.type",                    { fg = palette.glacial })
-hi("@lsp.type.typeParameter",           { fg = palette.glacial })
-hi("@lsp.type.namespace",               { fg = palette.glacial })
 
 -- Functions
-hi("@lsp.type.function",                { fg = palette.glacial })
-hi("@lsp.type.method",                  { fg = palette.glacial })
+-- hi("@lsp.type.function",                { fg = palette.glacial })
+-- hi("@lsp.type.function",                {})
 
 -- Variables and Properties
-hi("@lsp.type.variable",                { fg = palette.fg })
-hi("@lsp.type.parameter",               { fg = palette.fg_muted })
-hi("@lsp.type.property",                { fg = palette.fg })
+-- hi("@lsp.type.variable",                { fg = palette.fg })
+-- hi("@lsp.type.variable",                { })
+-- hi("@lsp.type.parameter",               { fg = palette.fg_muted })
+-- hi("@lsp.type.property",                { fg = palette.fg })
 
 -- Modifiers
 hi("@lsp.mod.deprecated",               { strikethrough = true, })
 hi("@lsp.typemod.variable.readonly",    { italic = true, })
 hi("@lsp.typemod.property.readonly",    { italic = true, })
 hi("@lsp.typemod.class.abstract",       { italic = true, })
+
+-- Types
+-- hi("@lsp.type.class",                   { fg = palette.glacial })
+-- hi("@lsp.type.struct",                  { fg = palette.glacial })
+-- hi("@lsp.type.type",                    { fg = palette.glacial })
+-- hi("@lsp.type.typeParameter",           { fg = palette.glacial })
+hi("@lsp.type.boolean",                               { link = "@boolean" })
+hi("@lsp.type.builtinType",                           { link = "@type.builtin" })
+hi("@lsp.type.comment",                               { link = "@comment" })
+hi("@lsp.type.enum",                                  { link = "@type" })
+hi("@lsp.type.enumMember",                            { link = "@constant" })
+hi("@lsp.type.escapeSequence",                        { link = "@string.escape" })
+hi("@lsp.type.formatSpecifier",                       { link = "@punctuation.special" })
+-- hi("@lsp.type.interface", { fg = spec.syntax.builtin3 }),
+hi("@lsp.type.keyword",                               { link = "@keyword" })
+hi("@lsp.type.namespace",                             { link = "@module" })
+hi("@lsp.type.number",                                { link = "@number" })
+hi("@lsp.type.operator",                              { link = "@operator" })
+hi("@lsp.type.parameter",                             { link = "@parameter" })
+hi("@lsp.type.property",                              { link = "@property" })
+hi("@lsp.type.selfKeyword",                           { link = "@variable.builtin" })
+hi("@lsp.type.typeAlias",                             { link = "@type.definition" })
+hi("@lsp.type.unresolvedReference",                   { link = "@error" })
+hi("@lsp.type.variable",                              {}) -- use treesitter styles for regular variables
+hi("@lsp.typemod.class.defaultLibrary",               { link = "@type.builtin" })
+hi("@lsp.typemod.enum.defaultLibrary",                { link = "@type.builtin" })
+hi("@lsp.typemod.enumMember.defaultLibrary",          { link = "@constant.builtin" })
+hi("@lsp.typemod.function.defaultLibrary",            { link = "@function.builtin" })
+hi("@lsp.typemod.keyword.async",                      { link = "@keyword.coroutine" })
+hi("@lsp.typemod.macro.defaultLibrary",               { link = "@function.builtin" })
+hi("@lsp.typemod.method.defaultLibrary",              { link = "@function.builtin" })
+hi("@lsp.typemod.operator.injected",                  { link = "@operator" })
+hi("@lsp.typemod.string.injected",                    { link = "@string" })
+hi("@lsp.typemod.type.defaultLibrary",                { link = "@type.builtin" })
+-- hi("@lsp.typemod.variable.defaultLibrary",            { link = "@variable.builtin" })
+hi("@lsp.typemod.variable.defaultLibrar",  {})
+hi("@lsp.typemod.variable.injected",                  { link = "@variable" })
+hi("@lsp.mod.defaultLibrar",  {})
+
