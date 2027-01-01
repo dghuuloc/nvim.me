@@ -95,21 +95,19 @@ palette.cyan_dim = oklch({ L = 0.730702625, C = 0.053743403, h = 194.506203136, 
 palette.blue_bright = oklch({L = 0.774643222098, C = 0.062248631023, h = 217.469016666673, })
 palette.blue_dim = oklch({L = 0.594359321197, C = 0.077246154812, h = 254.027773660871, })
 
--- for name, hex in pairs(targets) do
---   local result = c.optimize_oklch(hex)
+-- local result = c.optimize_oklch("#B48F86")
 --
---   print(("\n%s"):format(name))
---   print("HEX:", result.hex)
---   print("Distance:", result.distance)
---   print("Exact:", result.exact)
+-- print(("\n%s"):format(name))
+-- print("HEX:", result.hex)
+-- print("Distance:", result.distance)
+-- print("Exact:", result.exact)
 --
---   print(string.format(
---     "L = %.12f, C = %.12f, h = %.12f",
---     result.L,
---     result.C,
---     result.h
---   ))
--- end
+-- print(string.format(
+--   "L = %.12f, C = %.12f, h = %.12f",
+--   result.L,
+--   result.C,
+--   result.h
+-- ))
 
 
 local derived = {
@@ -117,22 +115,27 @@ local derived = {
   cursor_line = blend( palette.fg, 0.035, palette.bg),
   cursor_column = blend( palette.fg, 0.035, palette.bg),
   selection = blend( palette.blue, 0.22, palette.bg),
+  keyword = oklch({ L = 0.682069208230, C = 0.047033781464, h = 33.984354113419 }),
+
   -- visual = blend( palette.blue_dim, 0.30, palette.bg),
   visual = blend( palette.blue, 0.30, palette.bg),
   search = blend(palette.yellow, 0.24, palette.bg),
   inc_search = blend( palette.orange, 0.28, palette.bg),
   match = blend( palette.cyan, 0.18, palette.bg),
+
   -- Foreground
   fg_disabled = blend( palette.fg, 0.35, palette.bg),
   fg_nontext = blend( palette.fg, 0.20, palette.bg),
   fg_line_nr = blend( palette.fg, 0.30, palette.bg),
   fg_line_nr_active = blend( palette.fg, 0.65, palette.bg),
+
   -- Semantic backgrounds
   error_bg = blend( palette.red, 0.12, palette.bg),
   warning_bg = blend( palette.yellow, 0.12, palette.bg),
   info_bg = blend( palette.cyan, 0.12, palette.bg),
   hint_bg = blend(palette.blue, 0.12, palette.bg),
   success_bg = blend( palette.green, 0.12, palette.bg),
+
   -- Diff
   diff_add = blend( palette.green, 0.13, palette.bg),
   diff_change = blend( palette.blue, 0.13, palette.bg),
@@ -140,10 +143,10 @@ local derived = {
 }
 
 -- Vim Syntax Highlights
+hi("Keyword",                           { fg = derived.keyword })
 hi("Statement",                         { fg = palette.heather })
 hi("Conditional",                       { fg = palette.heather })
 hi("Repeat",                            { fg = palette.heather })
-hi("Keyword",                           { fg = palette.heather })
 hi("StorageClass",                      { fg = palette.heather })
 
 hi("Function",                          { fg = palette.glacial })
@@ -279,16 +282,16 @@ hi("DiagnosticDeprecated",              { strikethrough = true, })
 
 -- Treesitter
 -- Keywords / Control flow
-hi("@keyword",                          { fg = palette.heather })
-hi("@keyword.function",                 { fg = palette.heather })
-hi("@keyword.return",                   { fg = palette.heather })
-hi("@keyword.operator",                 { fg = palette.heather })
-hi("@keyword.conditional",              { fg = palette.heather })
-hi("@keyword.conditional.ternary",      { fg = palette.heather })
-hi("@keyword.storage",                  {})
-hi("@keyword.repeat",                   { fg = palette.heather })
-hi("@keyword.exception",                { fg = palette.heather })
-hi("@keyword.import",                   { fg = palette.heather })
+hi("@keyword",                          { link = "keyword" })
+hi("@keyword.function",                 { link = "keyword" })
+hi("@keyword.return",                   { link = "keyword" })
+hi("@keyword.operator",                 { link = "keyword" })
+hi("@keyword.conditional",              { link = "keyword" })
+hi("@keyword.conditional.ternary",      { link = "keyword" })
+hi("@keyword.storage",                  { link = "keyword" })
+hi("@keyword.repeat",                   { link = "keyword" })
+hi("@keyword.exception",                { link = "keyword" })
+hi("@keyword.import",                   { link = "keyword" })
 
 -- Functions
 hi("@function",                         { fg = palette.glacial })
