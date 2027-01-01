@@ -155,9 +155,9 @@ hi("Structure",                         { fg = palette.glacial })
 
 hi("Identifier",                        { fg = palette.fg })
 
-hi("Constant",                          { fg = palette.orange })
-hi("Number",                            { fg = palette.orange })
-hi("Boolean",                           { fg = palette.orange })
+hi("Constant",                          { fg = palette.red })
+hi("Number",                            { fg = palette.red })
+hi("Boolean",                           { fg = palette.red })
 
 hi("String",                            { fg = palette.lichen })
 hi("Character",                         { fg = palette.lichen })
