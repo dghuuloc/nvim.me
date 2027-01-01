@@ -383,7 +383,7 @@ hi("@diff.delta",                       { fg = palette.blue })
 
 -- Lsp Semantic Tokens
 -- Types
--- hi("@lsp.type.function",                              { fg = palette.glacial })
+hi("@lsp.type.function",                              { }) -- fg = palette.glacial
 -- hi("@lsp.type.class",                                 { fg = palette.glacial })
 -- hi("@lsp.type.struct",                                { fg = palette.glacial })
 -- hi("@lsp.type.type",                                  { fg = palette.glacial })
