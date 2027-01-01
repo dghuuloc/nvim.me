@@ -376,28 +376,12 @@ hi("@diff.minus",                       { fg = palette.red })
 hi("@diff.delta",                       { fg = palette.blue })
 
 -- Lsp Semantic Tokens
-
--- Functions
--- hi("@lsp.type.function",                { fg = palette.glacial })
--- hi("@lsp.type.function",                {})
-
--- Variables and Properties
--- hi("@lsp.type.variable",                { fg = palette.fg })
--- hi("@lsp.type.variable",                { })
--- hi("@lsp.type.parameter",               { fg = palette.fg_muted })
--- hi("@lsp.type.property",                { fg = palette.fg })
-
--- Modifiers
-hi("@lsp.mod.deprecated",               { strikethrough = true, })
-hi("@lsp.typemod.variable.readonly",    { italic = true, })
-hi("@lsp.typemod.property.readonly",    { italic = true, })
-hi("@lsp.typemod.class.abstract",       { italic = true, })
-
 -- Types
--- hi("@lsp.type.class",                   { fg = palette.glacial })
--- hi("@lsp.type.struct",                  { fg = palette.glacial })
--- hi("@lsp.type.type",                    { fg = palette.glacial })
--- hi("@lsp.type.typeParameter",           { fg = palette.glacial })
+-- hi("@lsp.type.function",                              { fg = palette.glacial })
+-- hi("@lsp.type.class",                                 { fg = palette.glacial })
+-- hi("@lsp.type.struct",                                { fg = palette.glacial })
+-- hi("@lsp.type.type",                                  { fg = palette.glacial })
+-- hi("@lsp.type.typeParameter",                         { fg = palette.glacial })
 hi("@lsp.type.boolean",                               { link = "@boolean" })
 hi("@lsp.type.builtinType",                           { link = "@type.builtin" })
 hi("@lsp.type.comment",                               { link = "@comment" })
@@ -426,8 +410,14 @@ hi("@lsp.typemod.method.defaultLibrary",              { link = "@function.builti
 hi("@lsp.typemod.operator.injected",                  { link = "@operator" })
 hi("@lsp.typemod.string.injected",                    { link = "@string" })
 hi("@lsp.typemod.type.defaultLibrary",                { link = "@type.builtin" })
--- hi("@lsp.typemod.variable.defaultLibrary",            { link = "@variable.builtin" })
-hi("@lsp.typemod.variable.defaultLibrar",  {})
+hi("@lsp.typemod.variable.defaultLibrary",            {}) -- { link = "@variable.builtin" }
 hi("@lsp.typemod.variable.injected",                  { link = "@variable" })
-hi("@lsp.mod.defaultLibrar",  {})
+hi("@lsp.typemod.variable.globalScope",               { link = "Macro" })
+hi("@lsp.mod.defaultLibrary",                         {})
+
+-- Modifiers
+hi("@lsp.mod.deprecated",                             { strikethrough = true, })
+hi("@lsp.typemod.variable.readonly",                  { italic = true, })
+hi("@lsp.typemod.property.readonly",                  { italic = true, })
+hi("@lsp.typemod.class.abstract",                     { italic = true, })
 
